@@ -57,8 +57,9 @@ test("every article is written in every language", () => {
 
 test("an article that announces a release points to its notes", () => {
   for (const article of articles.filter((entry) => entry.release)) {
+    const product = products[article.product];
     expect(releaseNotes(article)).toBe(
-      products[article.product].latestRelease?.url,
+      `${product.source}/releases/tag/${article.product}-${article.release}`,
     );
   }
 });
