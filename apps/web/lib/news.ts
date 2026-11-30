@@ -210,12 +210,16 @@ export function articleUrl(article: Article): string {
   return `https://news.progmasoft.com/${article.slug}`;
 }
 
-/** The release notes an article points to, from the catalog. */
+/** The release notes an article points to, derived from the product repository and tag. */
 export function releaseNotes(article: Article): string | undefined {
-  const release = productFacts(article.product).latestRelease;
-  return release && release.version === article.release
-    ? release.url
-    : undefined;
+  if (!article.release) {
+    return undefined;
+  }
+  const product = productFacts(article.product);
+  if (product.latestRelease?.version === article.release) {
+    return product.latestRelease.url;
+  }
+  return `${product.source}/releases/tag/${article.product}-${article.release}`;
 }
 
 interface NewsMessages {

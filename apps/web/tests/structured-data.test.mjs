@@ -91,7 +91,7 @@ test("llms.txt lists every project with its facts and names no former project", 
       `${slug} license`,
     ).toBeTruthy();
   }
-  expect(text.includes("latest release 0.4.0")).toBeTruthy();
+  expect(text.includes("latest release 0.5.0")).toBeTruthy();
   expect(text.includes("latest release 0.2.0")).toBeTruthy();
   for (const word of [/\bTala\b/, /\bXide\b/, /\bTalac\b/, /\bX#/]) {
     expect(!word.test(text), String(word)).toBeTruthy();
