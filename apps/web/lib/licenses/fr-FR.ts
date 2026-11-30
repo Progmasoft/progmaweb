@@ -29,7 +29,7 @@ export const frFR: LicenseMessages = {
     description:
       "Des licences que Progmasoft a écrites pour ses propres logiciels. Chacune a un texte publié qui ne change pas ; une modification est une nouvelle version.",
     pmSpl:
-      "Pour les logiciels dont Progmasoft publie la source sans en faire de l’open source, comme le plugin IntelliJ IDEA d’Agenceland. Gratuit ; la source peut être lue, compilée, exécutée et modifiée pour son propre usage, et seul Progmasoft la distribue.",
+      "Pour les logiciels dont Progmasoft publie la source sans en faire de l’open source. Gratuit ; la source peut être lue, compilée, exécutée et modifiée pour son propre usage, et seul Progmasoft la distribue.",
   },
   information: {
     description:
@@ -38,7 +38,7 @@ export const frFR: LicenseMessages = {
       {
         heading: "Ce qu’elle est",
         paragraphs: [
-          "La PM-SPL est une licence à source disponible : la source du logiciel est publique, mais la licence n’est pas une licence open source. Le concédant est Progmasoft, et le logiciel est fourni gratuitement. Le même texte sert de licence d’utilisateur final du logiciel sur JetBrains Marketplace.",
+          "La PM-SPL est une licence à source disponible : la source du logiciel est publique, mais la licence n’est pas une licence open source. Le concédant est Progmasoft, et le logiciel est fourni gratuitement. Le même texte sert de licence d’utilisateur final du logiciel.",
         ],
       },
       {
@@ -105,7 +105,7 @@ export const frFR: LicenseMessages = {
       ],
       [
         "Puis-je partager un build ou le publier ?",
-        "Non. Seul Progmasoft distribue le logiciel, par exemple sur JetBrains Marketplace. Renvoyez les autres vers la publication de Progmasoft.",
+        "Non. Seul Progmasoft distribue le logiciel. Renvoyez les autres vers la publication de Progmasoft.",
       ],
       [
         "Puis-je forker le dépôt sur GitHub ?",

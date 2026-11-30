@@ -29,7 +29,7 @@ export const deDE: LicenseMessages = {
     description:
       "Lizenzen, die Progmasoft für seine eigene Software geschrieben hat. Jede hat einen festen veröffentlichten Text; eine Änderung ist eine neue Version.",
     pmSpl:
-      "Für Software, deren Quelltext Progmasoft veröffentlicht, ohne sie zu Open Source zu machen, etwa das IntelliJ-IDEA-Plugin von Agenceland. Kostenlos; der Quelltext darf gelesen, gebaut, ausgeführt und für den eigenen Gebrauch geändert werden, und nur Progmasoft verbreitet ihn.",
+      "Für Software, deren Quelltext Progmasoft veröffentlicht, ohne sie zu Open Source zu machen. Kostenlos; der Quelltext darf gelesen, gebaut, ausgeführt und für den eigenen Gebrauch geändert werden, und nur Progmasoft verbreitet ihn.",
   },
   information: {
     description:
@@ -38,7 +38,7 @@ export const deDE: LicenseMessages = {
       {
         heading: "Was sie ist",
         paragraphs: [
-          "Die PM-SPL ist eine Source-available-Lizenz: Der Quelltext der Software ist öffentlich, die Lizenz ist aber keine Open-Source-Lizenz. Lizenzgeber ist Progmasoft, und die Software wird kostenlos bereitgestellt. Derselbe Text dient als Endbenutzerlizenz der Software auf JetBrains Marketplace.",
+          "Die PM-SPL ist eine Source-available-Lizenz: Der Quelltext der Software ist öffentlich, die Lizenz ist aber keine Open-Source-Lizenz. Lizenzgeber ist Progmasoft, und die Software wird kostenlos bereitgestellt. Derselbe Text dient als Endbenutzerlizenz der Software.",
         ],
       },
       {
@@ -105,7 +105,7 @@ export const deDE: LicenseMessages = {
       ],
       [
         "Darf ich einen Build weitergeben oder veröffentlichen?",
-        "Nein. Nur Progmasoft verbreitet die Software, zum Beispiel auf JetBrains Marketplace. Verweisen Sie andere auf die Veröffentlichung von Progmasoft.",
+        "Nein. Nur Progmasoft verbreitet die Software. Verweisen Sie andere auf die Veröffentlichung von Progmasoft.",
       ],
       [
         "Darf ich das Repository auf GitHub forken?",
