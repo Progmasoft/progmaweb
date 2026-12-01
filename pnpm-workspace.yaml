@@ -23,7 +23,7 @@ overrides:
   # calls, which the fixed majors keep. Remove these once test-exclude
   # depends on fixed releases itself.
   "glob@>=9.0.0 <14.0.2": 14.0.4
-  "minimatch@>=7.0.0 <11.0.1": 11.0.5
+  "minimatch@>=7.0.0 <11.0.7": ">=11.0.7"
   # eslint resolves cross-spawn 7.0.x, which has a critical Windows batch-file
   # command injection advisory (GHSA-ghv9-86vm-4v8m, fixed in 7.1.0). Remove
   # this once eslint resolves >=7.1.0 itself.
