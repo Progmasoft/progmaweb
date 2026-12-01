@@ -3,15 +3,8 @@
 
 import type { Locale } from "./localization";
 
-type Slug =
-  "tazel" | "catch3" | "agenceland" | "archer" | "etincelle" | "opentala";
-type Category =
-  | "build"
-  | "testing"
-  | "ide"
-  | "data-format"
-  | "data-processing"
-  | "operating-system";
+type Slug = "tazel" | "catch3" | "opentala";
+type Category = "build" | "testing" | "operating-system";
 
 interface ProductText {
   tagline: string;
@@ -93,7 +86,7 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
   "en-US": {
     metadataTitle: "Products",
     metadataDescription:
-      "The projects of Progmasoft: Tazel, Catch3, Agenceland, Archer and Etincelle, by category, language and status.",
+      "The projects of Progmasoft: Tazel, Catch3 and OpenTala, by category, language and status.",
     eyebrow: "Progmasoft projects",
     title: "Products",
     description:
@@ -149,9 +142,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Build system",
       testing: "Testing",
-      ide: "IDE",
-      "data-format": "Data format",
-      "data-processing": "Data processing",
       "operating-system": "Operating system",
     },
     categoriesTitle: "Projects by category",
@@ -186,39 +176,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Its own runner with parallel workers, retries, history and per-test coverage, and mocks",
         ],
       },
-      agenceland: {
-        tagline: "An agentic IDE built on Code - OSS.",
-        description:
-          "Agenceland puts agents at the center of the editor: each session works in its own Git worktree and sandbox, under a permission mode you choose, and its record can be replayed.",
-        features: [
-          "Models from OpenAI, Anthropic, OpenRouter, Kimi and Z.ai, and local ones through LM Studio or Ollama",
-          "One Git worktree and one sandbox for every agent session",
-          "Live review of what an agent writes, and replay from the session record",
-          "Extensions from Open VSX",
-        ],
-      },
-      archer: {
-        tagline: "A columnar in-memory format for Java and the JVM.",
-        description:
-          "Archer lays out columnar data in memory outside the Java heap, for Java 21 and later and the JVM languages that call Java, such as Kotlin and Scala. It plays the part Apache Arrow plays.",
-        features: [
-          "Buffers outside the Java heap with checked, little-endian access",
-          "Allocators with a limit, a count of their memory and leak detection",
-          "An allocator on Netty's pooled buffers",
-          "Columnar vectors with validity bitmaps",
-        ],
-      },
-      etincelle: {
-        tagline: "An engine for large data on Java and the JVM.",
-        description:
-          "Etincelle processes large data on Java 21 and later and the JVM languages that call Java, in the part Apache Spark plays. It keeps its data in columns of its own.",
-        features: [
-          "Typed schemas and columns",
-          "Etincelle SQL",
-          "Columnar data of its own",
-          "For Java, Kotlin and Scala",
-        ],
-      },
       opentala: {
         tagline: "A kernel with Darwin's system call ABI.",
         description:
@@ -235,7 +192,7 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
   "de-DE": {
     metadataTitle: "Produkte",
     metadataDescription:
-      "Die Projekte von Progmasoft: Tazel, Catch3, Agenceland, Archer und Etincelle, nach Kategorie, Sprache und Stand.",
+      "Die Projekte von Progmasoft: Tazel, Catch3 und OpenTala, nach Kategorie, Sprache und Stand.",
     eyebrow: "Progmasoft-Projekte",
     title: "Produkte",
     description:
@@ -291,9 +248,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Build-System",
       testing: "Testen",
-      ide: "IDE",
-      "data-format": "Datenformat",
-      "data-processing": "Datenverarbeitung",
       "operating-system": "Betriebssystem",
     },
     categoriesTitle: "Projekte nach Kategorie",
@@ -328,40 +282,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Ein eigener Runner mit parallelen Workern, Wiederholungen, Historie und Abdeckung pro Test, dazu Mocks",
         ],
       },
-      agenceland: {
-        tagline: "Eine agentische IDE auf Basis von Code - OSS.",
-        description:
-          "Agenceland stellt Agenten in den Mittelpunkt des Editors: Jede Sitzung arbeitet in ihrem eigenen Git-Worktree und ihrer eigenen Sandbox, in einem Berechtigungsmodus Ihrer Wahl, und ihr Protokoll lässt sich wiedergeben.",
-        features: [
-          "Modelle von OpenAI, Anthropic, OpenRouter, Kimi und Z.ai sowie lokale über LM Studio oder Ollama",
-          "Ein Git-Worktree und eine Sandbox für jede Agentensitzung",
-          "Live-Review dessen, was ein Agent schreibt, und Wiedergabe aus dem Sitzungsprotokoll",
-          "Erweiterungen aus Open VSX",
-        ],
-      },
-      archer: {
-        tagline:
-          "Ein spaltenorientiertes In-Memory-Format für Java und die JVM.",
-        description:
-          "Archer legt spaltenorientierte Daten im Speicher außerhalb des Java-Heaps ab, für Java 21 und neuer und die JVM-Sprachen, die Java aufrufen, etwa Kotlin und Scala. Es übernimmt die Rolle von Apache Arrow.",
-        features: [
-          "Puffer außerhalb des Java-Heaps mit geprüftem Little-Endian-Zugriff",
-          "Allokatoren mit Limit, Zählung ihres Speichers und Leck-Erkennung",
-          "Ein Allokator auf den gepoolten Puffern von Netty",
-          "Spaltenvektoren mit Gültigkeits-Bitmaps",
-        ],
-      },
-      etincelle: {
-        tagline: "Eine Engine für große Datenmengen auf Java und der JVM.",
-        description:
-          "Etincelle verarbeitet große Datenmengen auf Java 21 und neuer und den JVM-Sprachen, die Java aufrufen, in der Rolle von Apache Spark. Seine Daten hält es in eigenen Spalten.",
-        features: [
-          "Typisierte Schemata und Spalten",
-          "Etincelle SQL",
-          "Eigene spaltenorientierte Daten",
-          "Für Java, Kotlin und Scala",
-        ],
-      },
       opentala: {
         tagline: "Ein Kernel mit Darwins Systemaufruf-ABI.",
         description:
@@ -378,7 +298,7 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
   "ru-RU": {
     metadataTitle: "Продукты",
     metadataDescription:
-      "Проекты Progmasoft: Tazel, Catch3, Agenceland, Archer и Etincelle — по категориям, языкам и состоянию.",
+      "Проекты Progmasoft: Tazel, Catch3 и OpenTala — по категориям, языкам и состоянию.",
     eyebrow: "Проекты Progmasoft",
     title: "Продукты",
     description:
@@ -434,9 +354,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Система сборки",
       testing: "Тестирование",
-      ide: "Среда разработки",
-      "data-format": "Формат данных",
-      "data-processing": "Обработка данных",
       "operating-system": "Операционная система",
     },
     categoriesTitle: "Проекты по категориям",
@@ -471,39 +388,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Свой запускатель с параллельными процессами, повторами, историей и покрытием по тестам, а также моки",
         ],
       },
-      agenceland: {
-        tagline: "Агентная среда разработки на основе Code - OSS.",
-        description:
-          "Agenceland ставит агентов в центр редактора: каждый сеанс работает в своём Git worktree и своей песочнице, в выбранном вами режиме разрешений, а его запись можно воспроизвести.",
-        features: [
-          "Модели OpenAI, Anthropic, OpenRouter, Kimi и Z.ai, а также локальные через LM Studio или Ollama",
-          "Отдельные Git worktree и песочница для каждого сеанса агента",
-          "Просмотр того, что пишет агент, в реальном времени и воспроизведение по записи сеанса",
-          "Расширения из Open VSX",
-        ],
-      },
-      archer: {
-        tagline: "Колоночный формат данных в памяти для Java и JVM.",
-        description:
-          "Archer размещает колоночные данные в памяти вне кучи Java — для Java 21 и новее и языков JVM, вызывающих Java, таких как Kotlin и Scala. Он играет ту же роль, что и Apache Arrow.",
-        features: [
-          "Буферы вне кучи Java с проверяемым доступом в порядке little-endian",
-          "Распределители памяти с лимитом, учётом памяти и обнаружением утечек",
-          "Распределитель на пулах буферов Netty",
-          "Колоночные векторы с битовыми картами значимости",
-        ],
-      },
-      etincelle: {
-        tagline: "Движок для больших данных на Java и JVM.",
-        description:
-          "Etincelle обрабатывает большие данные на Java 21 и новее и языках JVM, вызывающих Java, — в той же роли, что и Apache Spark. Данные он хранит в собственных колонках.",
-        features: [
-          "Типизированные схемы и столбцы",
-          "Etincelle SQL",
-          "Собственные колоночные данные",
-          "Для Java, Kotlin и Scala",
-        ],
-      },
       opentala: {
         tagline: "Ядро с ABI системных вызовов Darwin.",
         description:
@@ -520,7 +404,7 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
   "fr-FR": {
     metadataTitle: "Produits",
     metadataDescription:
-      "Les projets de Progmasoft : Tazel, Catch3, Agenceland, Archer et Etincelle, par catégorie, langage et état.",
+      "Les projets de Progmasoft : Tazel, Catch3 et OpenTala, par catégorie, langage et état.",
     eyebrow: "Projets de Progmasoft",
     title: "Produits",
     description:
@@ -576,9 +460,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Système de build",
       testing: "Tests",
-      ide: "IDE",
-      "data-format": "Format de données",
-      "data-processing": "Traitement de données",
       "operating-system": "Système d’exploitation",
     },
     categoriesTitle: "Projets par catégorie",
@@ -611,40 +492,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Tests de propriétés, tests à état et tests métamorphiques, avec réduction",
           "Instantanés de texte et résultats XML au format JUnit",
           "Son propre runner avec des workers parallèles, des reprises, un historique et la couverture par test, ainsi que des mocks",
-        ],
-      },
-      agenceland: {
-        tagline: "Un IDE agentique bâti sur Code - OSS.",
-        description:
-          "Agenceland place les agents au centre de l’éditeur : chaque session travaille dans son propre worktree Git et son propre bac à sable, dans le mode d’autorisation que vous choisissez, et son journal peut être rejoué.",
-        features: [
-          "Des modèles d’OpenAI, d’Anthropic, d’OpenRouter, de Kimi et de Z.ai, et des modèles locaux via LM Studio ou Ollama",
-          "Un worktree Git et un bac à sable pour chaque session d’agent",
-          "Relecture en direct de ce qu’écrit un agent, et rejeu depuis le journal de la session",
-          "Des extensions depuis Open VSX",
-        ],
-      },
-      archer: {
-        tagline: "Un format en colonnes, en mémoire, pour Java et la JVM.",
-        description:
-          "Archer dispose les données en colonnes en mémoire, hors du tas Java, pour Java 21 et plus et pour les langages de la JVM qui appellent Java, comme Kotlin et Scala. Il joue le rôle que joue Apache Arrow.",
-        features: [
-          "Des tampons hors du tas Java, avec un accès vérifié et little-endian",
-          "Des allocateurs avec une limite, un décompte de leur mémoire et la détection des fuites",
-          "Un allocateur sur les tampons mutualisés de Netty",
-          "Des vecteurs en colonnes avec des bitmaps de validité",
-        ],
-      },
-      etincelle: {
-        tagline:
-          "Un moteur pour les grands volumes de données sur Java et la JVM.",
-        description:
-          "Etincelle traite de grands volumes de données sur Java 21 et plus et sur les langages de la JVM qui appellent Java, dans le rôle que joue Apache Spark. Il garde ses données dans ses propres colonnes.",
-        features: [
-          "Des schémas et des colonnes typés",
-          "Etincelle SQL",
-          "Ses propres données en colonnes",
-          "Pour Java, Kotlin et Scala",
         ],
       },
       opentala: {

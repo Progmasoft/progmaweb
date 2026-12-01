@@ -79,9 +79,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       tazel: "Builds C, C++ and Zig. Redoes only what changed.",
       opentala: "A kernel that speaks Darwin. It boots today.",
       catch3: "C++ tests that hunt for the failing case.",
-      agenceland: "An IDE where every agent works in its own worktree.",
-      etincelle: "SQL over large data, on the JVM.",
-      archer: "Columnar data in memory, for Java.",
     },
     principles: {
       title: "How we work",
@@ -156,10 +153,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       tazel: "Baut C, C++ und Zig. Und nur, was sich geändert hat.",
       opentala: "Ein Kernel, der Darwin spricht. Er bootet schon heute.",
       catch3: "C++-Tests, die den fehlschlagenden Fall aufspüren.",
-      agenceland:
-        "Eine IDE, in der jeder Agent in seinem eigenen Worktree arbeitet.",
-      etincelle: "SQL über große Datenmengen, auf der JVM.",
-      archer: "Spaltenorientierte Daten im Speicher, für Java.",
     },
     principles: {
       title: "Wie wir arbeiten",
@@ -234,10 +227,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       tazel: "Собирает C, C++ и Zig. Пересобирает только изменённое.",
       opentala: "Ядро, говорящее на языке Darwin. Оно уже загружается.",
       catch3: "Тесты C++, которые находят случай, где всё ломается.",
-      agenceland:
-        "Среда разработки, где каждый агент работает в своём worktree.",
-      etincelle: "SQL над большими данными, на JVM.",
-      archer: "Колоночные данные в памяти, для Java.",
     },
     principles: {
       title: "Как мы работаем",
@@ -312,9 +301,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       tazel: "Construit C, C++ et Zig. Ne refait que ce qui a changé.",
       opentala: "Un noyau qui parle Darwin. Il démarre déjà.",
       catch3: "Des tests C++ qui traquent le cas qui échoue.",
-      agenceland: "Un IDE où chaque agent travaille dans son propre worktree.",
-      etincelle: "Du SQL sur de grands volumes de données, sur la JVM.",
-      archer: "Des données en colonnes en mémoire, pour Java.",
     },
     principles: {
       title: "Notre façon de travailler",

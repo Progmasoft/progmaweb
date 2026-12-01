@@ -88,10 +88,9 @@ internal static class PolicyNotice
                 Hello {account.AccountName},
 
                 The Privacy Policy and the Security Policy of Progmasoft change on {english}. ViGet was closed, and the
-                new version names the Agenceland MCP Marketplace (agencelandmcp.progmasoft.com) in its place: once the
-                marketplace takes uploads, the IP address an upload came from is kept with it, malicious software is
-                taken off and the account that uploaded it is closed, and every server it serves is listed with its
-                SHA-256 digest, which Agenceland checks. Nothing else changes.
+                new version removes ViGet along with the IP-address storage and malware rules that existed only for
+                package uploads. Progmasoft does not store IP addresses with accounts, sessions or web-server logs.
+                Nothing else changes.
 
                 The new version:
                 {privacy}
@@ -105,23 +104,26 @@ internal static class PolicyNotice
                 --
 
                 Die Datenschutzerklärung und die Sicherheitsrichtlinie von Progmasoft ändern sich am {effective.ToString("d. MMMM yyyy", CultureInfo.GetCultureInfo("de-DE"))}.
-                ViGet wurde geschlossen; an seiner Stelle nennt die neue Fassung den Agenceland MCP Marketplace
-                (agencelandmcp.progmasoft.com). Sonst ändert sich nichts. Die neue Fassung: {privacy} und {security}.
+                ViGet wurde geschlossen; die neue Fassung entfernt ViGet sowie die IP-Speicherung und
+                Schadsoftware-Regeln, die nur für Paket-Uploads galten. Sonst ändert sich nichts. Die neue Fassung:
+                {privacy} und {security}.
                 Wenn Sie nicht einverstanden sind, schreiben Sie von der Adresse Ihres Kontos an support@progmasoft.com,
                 und wir löschen das Konto.
 
                 --
 
                 Политика конфиденциальности и Политика безопасности Progmasoft меняются {effective.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("ru-RU"))} г.
-                ViGet закрыт; вместо него новая версия называет Agenceland MCP Marketplace
-                (agencelandmcp.progmasoft.com). Больше ничего не меняется. Новая версия: {privacy} и {security}.
+                ViGet закрыт; новая версия убирает ViGet, а также хранение IP-адресов и правила о вредоносном ПО,
+                которые относились только к загрузке пакетов. Больше ничего не меняется. Новая версия: {privacy} и
+                {security}.
                 Если вы не согласны, напишите на support@progmasoft.com с адреса вашей учётной записи, и мы её удалим.
 
                 --
 
                 La Politique de confidentialité et la Politique de sécurité de Progmasoft changent le {effective.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("fr-FR"))}.
-                ViGet a été fermé ; à sa place, la nouvelle version nomme l’Agenceland MCP Marketplace
-                (agencelandmcp.progmasoft.com). Rien d’autre ne change. La nouvelle version : {privacy} et {security}.
+                ViGet a été fermé ; la nouvelle version retire ViGet ainsi que la conservation des adresses IP et les
+                règles relatives aux logiciels malveillants, qui ne concernaient que l’envoi de paquets. Rien d’autre
+                ne change. La nouvelle version : {privacy} et {security}.
                 Si vous n’êtes pas d’accord, écrivez à support@progmasoft.com depuis l’adresse de votre compte, et nous
                 supprimons le compte.
                 """

@@ -11,7 +11,6 @@ import {
   products,
 } from "../lib/products.ts";
 import { productRoute } from "../lib/sites.ts";
-import { mcpMessages, mcpRoute } from "../lib/mcp-messages.ts";
 import { gitMessages, gitRoute } from "../lib/git-messages.ts";
 
 function shape(value) {
@@ -38,14 +37,7 @@ test("every language has the same home and catalog text", () => {
 });
 
 test("the catalog lists the projects, each with its repository", () => {
-  expect([...productSlugs]).toStrictEqual([
-    "tazel",
-    "catch3",
-    "agenceland",
-    "archer",
-    "etincelle",
-    "opentala",
-  ]);
+  expect([...productSlugs]).toStrictEqual(["tazel", "catch3", "opentala"]);
   for (const slug of productSlugs) {
     const product = products[slug];
     if (product.site !== undefined) {
@@ -83,16 +75,6 @@ test("the product hosts map to their internal routes", () => {
   expect(productRoute("/catch3/")).toBe("/products/catch3");
   expect(productRoute("/tazel/extra")).toBe(null);
   expect(productRoute("/../x")).toBe(null);
-});
-
-test("the MCP Marketplace has its root alone, in every language", () => {
-  expect(mcpRoute("/")).toBe("/mcp");
-  expect(mcpRoute("/servers")).toBe(null);
-  expect(mcpRoute("/upload")).toBe(null);
-  const english = shape(mcpMessages["en-US"]);
-  for (const locale of supportedLocales) {
-    expect(shape(mcpMessages[locale]), locale).toStrictEqual(english);
-  }
 });
 
 test("git.progmasoft.com has its listing and the views of each repository", () => {
