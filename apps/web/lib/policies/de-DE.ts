@@ -15,7 +15,7 @@ export const deDE: PolicyMessages = {
       {
         heading: "Wer wir sind",
         paragraphs: [
-          "Progmasoft betreibt progmasoft.com, Progmasoft Account, Progmasoft Credentials und die Progmasoft Console, den Agenceland MCP Marketplace und die Produktseiten von Progmasoft. Diese Erklärung gilt für all diese Angebote. Fragen dazu richten Sie an support@progmasoft.com.",
+          "Progmasoft betreibt progmasoft.com, Progmasoft Account, Progmasoft Credentials, die Progmasoft Console und die Produktseiten von Progmasoft. Diese Erklärung gilt für all diese Angebote. Fragen dazu richten Sie an support@progmasoft.com.",
         ],
       },
       {
@@ -29,7 +29,6 @@ export const deDE: PolicyMessages = {
       {
         heading: "Ihre IP-Adresse",
         paragraphs: [
-          "Wir speichern Ihre IP-Adresse nur zu einem einzigen Zweck. Der Agenceland MCP Marketplace nimmt noch keine Uploads von Konten an. Sobald er das tut, speichert der Marketplace die IP-Adresse, von der ein Upload kam, zusammen mit dem Upload. Stellt sich heraus, dass ein Upload Schadsoftware enthält, verwenden wir diese Adresse, um festzustellen, woher er kam, und übergeben sie den zuständigen Behörden. Für nichts anderes verwenden wir sie.",
           "Wir speichern keine IP-Adressen zu Ihrem Konto, zu Ihren Sitzungen oder in den Zugriffsprotokollen unserer Webserver.",
           "Um das Erraten von Passwörtern zu bremsen, zählt der Anmeldedienst einige Minuten lang Anfragen je Adresse. Diese Zählung liegt nur im Arbeitsspeicher und wird nie gespeichert.",
         ],
@@ -37,7 +36,7 @@ export const deDE: PolicyMessages = {
       {
         heading: "Wir verkaufen Ihre Daten nicht",
         paragraphs: [
-          "Wir verkaufen, vermieten oder tauschen Ihre Daten an niemanden, auch nicht Ihre IP-Adresse. Wir verwenden sie nicht für Werbung und erstellen kein Profil von Ihnen.",
+          "Wir verkaufen, vermieten oder tauschen Ihre Daten an niemanden. Wir verwenden sie nicht für Werbung und erstellen kein Profil von Ihnen.",
         ],
       },
       {
@@ -56,7 +55,7 @@ export const deDE: PolicyMessages = {
       {
         heading: "Wie lange wir speichern",
         paragraphs: [
-          "Kontodaten bleiben gespeichert, solange das Konto besteht. Eine Sitzung wird entfernt, sobald sie beendet ist. Die IP-Adresse eines Uploads in den Agenceland MCP Marketplace wird gespeichert, solange der Upload im Marketplace liegt, und ein Jahr nach seiner Entfernung, damit auch einer spät eingehenden Meldung noch nachgegangen werden kann.",
+          "Kontodaten bleiben gespeichert, solange das Konto besteht. Eine Sitzung wird entfernt, sobald sie beendet ist.",
         ],
       },
       {
@@ -76,7 +75,7 @@ export const deDE: PolicyMessages = {
   security: {
     title: "Sicherheitsrichtlinie",
     description:
-      "Wie Progmasoft Ihr Konto und den Agenceland MCP Marketplace schützt, was im Marketplace verboten ist und wie Sie eine Schwachstelle melden.",
+      "Wie Progmasoft Ihr Konto und Ihre Verbindungen schützt und wie Sie eine Schwachstelle melden.",
     sections: [
       {
         heading: "Ihr Konto",
@@ -89,14 +88,6 @@ export const deDE: PolicyMessages = {
         heading: "Verbindungen",
         paragraphs: [
           "Jede Seite von Progmasoft wird nur über HTTPS ausgeliefert, und Browser werden angewiesen, dabei zu bleiben (HSTS). Jede Seite trägt eine Content Security Policy, die nur die Skripte zulässt, die die Seite selbst nennt, und das Analyseskript von Cloudflare.",
-        ],
-      },
-      {
-        heading: "Schadsoftware im Agenceland MCP Marketplace",
-        paragraphs: [
-          "Es ist verboten, Schadsoftware in den Agenceland MCP Marketplace hochzuladen: Software, die den Computern, auf denen sie läuft, schadet, sie ausspäht oder die Kontrolle über sie übernimmt, oder die etwas anderes tut, als sie angibt.",
-          "Wenn wir solche Software finden oder auf sie hingewiesen werden, nehmen wir sie aus dem Marketplace: Ihre Dateien werden nicht mehr ausgeliefert und nur noch als Beweismittel unzugänglich aufbewahrt. Wir schließen das Konto, das sie hochgeladen hat, und übergeben die IP-Adresse des Uploads den zuständigen Behörden, wie es die Datenschutzerklärung beschreibt.",
-          "Jeder MCP-Server, den der Marketplace ausliefert, ist mit seiner festen Version und seinem SHA-256-Digest verzeichnet, und Agenceland prüft den Digest, bevor es den Server installiert.",
         ],
       },
       {

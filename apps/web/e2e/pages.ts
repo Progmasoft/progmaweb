@@ -19,7 +19,6 @@ export const layoutPages = [
   "console.progmasoft.com/",
   "news.progmasoft.com/",
   "news.progmasoft.com/tazel-0-2-0-shares-results-through-a-remote-cache",
-  "agencelandmcp.progmasoft.com/",
   "git.progmasoft.com/",
   "git.progmasoft.com/example-with-a-rather-long-repository-name",
   "git.progmasoft.com/example-with-a-rather-long-repository-name/tree?path=src/main.c",

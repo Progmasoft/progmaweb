@@ -48,13 +48,11 @@ test("every project has its data in every language", () => {
   }
 });
 
-test("a released project names its version, one in development does not", () => {
+test("a released project names its version", () => {
   expect(productData("catch3", "en-US").creativeWorkStatus).toBe("Released");
   expect(productData("tazel", "en-US").version).toBe("0.3.0");
-  expect(productData("archer", "en-US").creativeWorkStatus).toBe(
-    "In development",
-  );
-  expect(productData("archer", "en-US").version).toBe(undefined);
+  expect(productData("opentala", "en-US").creativeWorkStatus).toBe("Released");
+  expect(productData("opentala", "en-US").version).toBe("0.1.0");
 });
 
 test("the catalog lists every project in order", () => {

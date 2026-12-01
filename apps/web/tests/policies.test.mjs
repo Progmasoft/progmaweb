@@ -53,21 +53,15 @@ test("every language has both policies, part for part", () => {
   }
 });
 
-test("the privacy policy keeps the IP address for marketplace uploads only and sells nothing", () => {
+test("the privacy policy does not store IP addresses and sells nothing", () => {
   const privacy = enUS.privacy.sections.map((section) =>
     section.paragraphs.join(" "),
   );
   const address = privacy.find((text) =>
-    text.startsWith("We keep your IP address for one purpose only."),
+    text.startsWith("We do not keep IP addresses with your account"),
   );
   expect(address).toBeTruthy();
-  expect(address).toMatch(
-    /the marketplace will record the IP address each upload came from/,
-  );
-  expect(address).toMatch(
-    /The Agenceland MCP Marketplace does not yet take uploads from accounts/,
-  );
-  expect(address).toMatch(/competent authorities/);
+  expect(address).toMatch(/held in memory and never written down/);
   expect(
     privacy.some((text) =>
       text.startsWith("We do not sell, rent or trade your data"),
@@ -89,11 +83,10 @@ test("registration names the policies in every language", () => {
   });
 });
 
-test("the newest version names the Agenceland MCP Marketplace and no closed service", () => {
+test("the newest version names no closed service or marketplace", () => {
   for (const locale of supportedLocales) {
     const text = JSON.stringify(policies[locale]);
-    expect(text, locale).not.toMatch(/ViGet|Tazel/);
-    expect(text, locale).toMatch(/Agenceland MCP Marketplace/);
+    expect(text, locale).not.toMatch(/ViGet|Tazel|Agenceland|Marketplace/);
   }
   // The version of 2026-11-06 stays as it was published.
   expect(JSON.stringify(enUS20261106)).toMatch(

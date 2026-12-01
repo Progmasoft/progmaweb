@@ -12,7 +12,6 @@ import {
 } from "@/lib/localization";
 import { authorizeRoute, consoleRoute, issuerRoute } from "@/lib/credentials";
 import { productRoute } from "@/lib/sites";
-import { mcpRoute } from "@/lib/mcp-messages";
 import { gitRoute } from "@/lib/git-messages";
 import { newsRoute } from "@/lib/news";
 import {
@@ -70,12 +69,6 @@ const ownSites: OwnSite[] = [
     hosts: hostsOf("git"),
     root: "/git",
     route: gitRoute,
-    api: false,
-  },
-  {
-    hosts: hostsOf("agencelandmcp"),
-    root: "/mcp",
-    route: mcpRoute,
     api: false,
   },
 ];

@@ -16,7 +16,6 @@ the ASP.NET Core API.
 - `credentials.progmasoft.com`, `authorize.progmasoft.com` and `console.progmasoft.com` serve Progmasoft OAuth: the
   issuer, the pages people sign in and consent on, and the Progmasoft Console. See [Progmasoft OAuth](docs/OAUTH.md).
 - `product.progmasoft.com` serves the product catalog, and `license.progmasoft.com` the Progmasoft Source License.
-- `agencelandmcp.progmasoft.com` serves the Agenceland MCP Marketplace, which lists no server and takes no uploads.
 - `git.progmasoft.com` serves the read-only mirrors of the repositories: pages from Next.js, raw files and archives from
   the API, clones from git-http-backend.
 

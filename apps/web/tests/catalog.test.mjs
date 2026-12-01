@@ -21,15 +21,11 @@ test("an empty search finds every project in catalog order", () => {
 });
 
 test("the query matches names, categories and text without regard to case", () => {
-  expect(filterProducts("en-US", { query: "ARCHER" })).toStrictEqual([
-    "archer",
+  expect(filterProducts("en-US", { query: "OPENTALA" })).toStrictEqual([
+    "opentala",
   ]);
-  expect(filterProducts("en-US", { query: "jvm" })).toStrictEqual([
-    "archer",
-    "etincelle",
-  ]);
-  expect(filterProducts("en-US", { query: "spark" })).toStrictEqual([
-    "etincelle",
+  expect(filterProducts("en-US", { query: "darwin" })).toStrictEqual([
+    "opentala",
   ]);
   expect(filterProducts("en-US", { query: "build system" })).toStrictEqual([
     "tazel",
@@ -44,24 +40,24 @@ test("the query matches names, categories and text without regard to case", () =
 });
 
 test("category, language and status narrow the search together", () => {
-  expect(
-    filterProducts("en-US", { query: "", language: "Java" }),
-  ).toStrictEqual(["archer", "etincelle"]);
+  expect(filterProducts("en-US", { query: "", language: "C#" })).toStrictEqual([
+    "tazel",
+  ]);
   expect(
     filterProducts("en-US", { query: "", status: "released" }),
   ).toStrictEqual(["tazel", "catch3", "opentala"]);
   expect(
     filterProducts("en-US", {
       query: "",
-      language: "Java",
-      category: "data-format",
+      language: "C++",
+      category: "testing",
     }),
-  ).toStrictEqual(["archer"]);
+  ).toStrictEqual(["catch3"]);
   expect(
     filterProducts("en-US", {
       query: "",
-      language: "Java",
-      status: "released",
+      language: "C#",
+      status: "development",
     }),
   ).toStrictEqual([]);
 });
@@ -69,15 +65,15 @@ test("category, language and status narrow the search together", () => {
 test("the query string becomes a filter; unknown values ask for anything", () => {
   expect(
     parseProductFilter({
-      q: "  ide ",
-      category: "ide",
-      language: "Java",
+      q: "  build ",
+      category: "build",
+      language: "C#",
       status: "released",
     }),
   ).toStrictEqual({
-    query: "ide",
-    category: "ide",
-    language: "Java",
+    query: "build",
+    category: "build",
+    language: "C#",
     status: "released",
   });
   expect(

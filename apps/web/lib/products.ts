@@ -10,14 +10,7 @@ export { catalogMessages, type CatalogMessages } from "./catalog-messages.ts";
  * The projects of product.progmasoft.com, in the order the catalog lists
  * them. Each has a page there; the catalog introduces it and leads on.
  */
-export const productSlugs = [
-  "tazel",
-  "catch3",
-  "agenceland",
-  "archer",
-  "etincelle",
-  "opentala",
-] as const;
+export const productSlugs = ["tazel", "catch3", "opentala"] as const;
 export type ProductSlug = (typeof productSlugs)[number];
 
 export function isProductSlug(value: string): value is ProductSlug {
@@ -27,21 +20,11 @@ export function isProductSlug(value: string): value is ProductSlug {
 export const productCategories = [
   "build",
   "testing",
-  "ide",
-  "data-format",
-  "data-processing",
   "operating-system",
 ] as const;
 export type ProductCategory = (typeof productCategories)[number];
 
-export const productLanguages = [
-  "C",
-  "C#",
-  "C++",
-  "Java",
-  "Kotlin",
-  "TypeScript",
-] as const;
+export const productLanguages = ["C", "C#", "C++"] as const;
 export type ProductLanguage = (typeof productLanguages)[number];
 
 /** `released` once a version is out; `development` before the first one. */
@@ -115,36 +98,6 @@ export const products: Record<ProductSlug, ProductFacts> = {
       url: "https://github.com/Progmasoft/catch3/releases/tag/catch3-0.5.0",
     },
     accent: "green",
-  },
-  agenceland: {
-    name: "Agenceland",
-    ...github("agenceland"),
-    license: "MIT",
-    language: "TypeScript",
-    category: "ide",
-    status: "development",
-    started: "2026-11-13",
-    accent: "violet",
-  },
-  archer: {
-    name: "Archer",
-    ...github("archer"),
-    license: "MIT",
-    language: "Java",
-    category: "data-format",
-    status: "development",
-    started: "2026-11-14",
-    accent: "blue",
-  },
-  etincelle: {
-    name: "Etincelle",
-    ...github("etincelle"),
-    license: "MIT",
-    language: "Java",
-    category: "data-processing",
-    status: "development",
-    started: "2026-11-14",
-    accent: "teal",
   },
   opentala: {
     name: "OpenTala",

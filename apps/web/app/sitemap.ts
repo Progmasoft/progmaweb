@@ -33,9 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (host === "git.progmasoft.com") {
     return [{ url: "https://git.progmasoft.com/" }];
   }
-  if (host === "agencelandmcp.progmasoft.com") {
-    return [{ url: "https://agencelandmcp.progmasoft.com/" }];
-  }
   if (host === "product.progmasoft.com") {
     return [
       {
