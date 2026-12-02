@@ -77,7 +77,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     showcase: { title: "What we make", learnMore: "Learn more" },
     lines: {
       tazel: "Builds C, C++ and Zig. Redoes only what changed.",
-      opentala: "A kernel that speaks Darwin. It boots today.",
       catch3: "C++ tests that hunt for the failing case.",
     },
     principles: {
@@ -151,7 +150,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     showcase: { title: "Was wir machen", learnMore: "Mehr erfahren" },
     lines: {
       tazel: "Baut C, C++ und Zig. Und nur, was sich geändert hat.",
-      opentala: "Ein Kernel, der Darwin spricht. Er bootet schon heute.",
       catch3: "C++-Tests, die den fehlschlagenden Fall aufspüren.",
     },
     principles: {
@@ -225,7 +223,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     showcase: { title: "Что мы делаем", learnMore: "Подробнее" },
     lines: {
       tazel: "Собирает C, C++ и Zig. Пересобирает только изменённое.",
-      opentala: "Ядро, говорящее на языке Darwin. Оно уже загружается.",
       catch3: "Тесты C++, которые находят случай, где всё ломается.",
     },
     principles: {
@@ -299,7 +296,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     showcase: { title: "Ce que nous faisons", learnMore: "En savoir plus" },
     lines: {
       tazel: "Construit C, C++ et Zig. Ne refait que ce qui a changé.",
-      opentala: "Un noyau qui parle Darwin. Il démarre déjà.",
       catch3: "Des tests C++ qui traquent le cas qui échoue.",
     },
     principles: {

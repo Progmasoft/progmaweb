@@ -91,53 +91,6 @@ const sources: ArticleSource[] = [
     },
   },
   {
-    date: "2026-11-20",
-    product: "opentala",
-    release: "0.1.0",
-    text: {
-      "en-US": {
-        title: "OpenTala 0.1.0 boots on amd64 and arm64",
-        summary:
-          "The first release of OpenTala runs programs in user mode through Darwin's system call ABI and Mach IPC, on QEMU for both architectures.",
-        body: [
-          "OpenTala 0.1.0 is the first release of the kernel. It boots on amd64 through Multiboot and on arm64 on QEMU's virt machine, enters user mode, runs a program and gives every page back when the program ends.",
-          "Programs speak Darwin's system call ABI: syscall on amd64 and svc #0x80 on arm64, the BSD table and the Mach trap table with XNU's numbers, and the carry flag with errno on an error. Mach IPC has ports, a space of names per task with its rights, and mach_msg. A call that is not there ends in SIGSYS, and an exception kills the process with its signal instead of stopping the kernel.",
-          "User pages are no-execute, the kernel's memory is closed to user mode, and SMEP and SMAP are on from the start on amd64, PXN, UXN and PAN on arm64. Every boot in CI checks the kernel on both machines, and the release carries the two kernels with their SHA-256 sums.",
-        ],
-      },
-      "de-DE": {
-        title: "OpenTala 0.1.0 bootet auf amd64 und arm64",
-        summary:
-          "Die erste Version von OpenTala führt Programme im Benutzermodus über Darwins Systemaufruf-ABI und Mach IPC aus, in QEMU für beide Architekturen.",
-        body: [
-          "OpenTala 0.1.0 ist die erste Version des Kernels. Er bootet auf amd64 über Multiboot und auf arm64 auf der virt-Maschine von QEMU, wechselt in den Benutzermodus, führt ein Programm aus und gibt jede Seite zurück, wenn das Programm endet.",
-          "Programme sprechen Darwins Systemaufruf-ABI: syscall auf amd64 und svc #0x80 auf arm64, die BSD-Tabelle und die Mach-Trap-Tabelle mit den Nummern von XNU, und bei einem Fehler das Carry-Flag mit errno. Mach IPC bietet Ports, einen Namensraum je Task mit seinen Rechten und mach_msg. Ein fehlender Aufruf endet mit SIGSYS, und eine Ausnahme beendet den Prozess mit seinem Signal, statt den Kernel anzuhalten.",
-          "Benutzerseiten sind nicht ausführbar, der Speicher des Kernels ist für den Benutzermodus gesperrt, und SMEP und SMAP sind auf amd64 von Anfang an aktiv, PXN, UXN und PAN auf arm64. Jeder Bootvorgang in der CI prüft den Kernel auf beiden Maschinen, und die Version enthält beide Kernel mit ihren SHA-256-Summen.",
-        ],
-      },
-      "ru-RU": {
-        title: "OpenTala 0.1.0 загружается на amd64 и arm64",
-        summary:
-          "Первый выпуск OpenTala запускает программы в пользовательском режиме через ABI системных вызовов Darwin и Mach IPC, в QEMU для обеих архитектур.",
-        body: [
-          "OpenTala 0.1.0 — первый выпуск ядра. Оно загружается на amd64 через Multiboot и на arm64 на машине virt в QEMU, переходит в пользовательский режим, запускает программу и возвращает каждую страницу, когда программа завершается.",
-          "Программы говорят на ABI системных вызовов Darwin: syscall на amd64 и svc #0x80 на arm64, таблица BSD и таблица ловушек Mach с номерами XNU, а при ошибке — флаг переноса и errno. Mach IPC даёт порты, пространство имён каждой задачи с её правами и mach_msg. Отсутствующий вызов завершается сигналом SIGSYS, а исключение завершает процесс его сигналом, не останавливая ядро.",
-          "Пользовательские страницы не исполняемы, память ядра закрыта для пользовательского режима, SMEP и SMAP включены с самого начала на amd64, PXN, UXN и PAN — на arm64. Каждая загрузка в CI проверяет ядро на обеих машинах, а выпуск содержит оба ядра с их суммами SHA-256.",
-        ],
-      },
-      "fr-FR": {
-        title: "OpenTala 0.1.0 démarre sur amd64 et arm64",
-        summary:
-          "La première version d'OpenTala exécute des programmes en mode utilisateur par l'ABI d'appels système de Darwin et Mach IPC, sous QEMU pour les deux architectures.",
-        body: [
-          "OpenTala 0.1.0 est la première version du noyau. Il démarre sur amd64 par Multiboot et sur arm64 sur la machine virt de QEMU, passe en mode utilisateur, exécute un programme et rend chaque page quand le programme se termine.",
-          "Les programmes parlent l'ABI d'appels système de Darwin : syscall sur amd64 et svc #0x80 sur arm64, la table BSD et la table des traps Mach avec les numéros de XNU, et en cas d'erreur le drapeau de retenue avec errno. Mach IPC offre des ports, un espace de noms par tâche avec ses droits, et mach_msg. Un appel absent se termine par SIGSYS, et une exception tue le processus avec son signal au lieu d'arrêter le noyau.",
-          "Les pages utilisateur ne sont pas exécutables, la mémoire du noyau est fermée au mode utilisateur, SMEP et SMAP sont actifs dès le départ sur amd64, PXN, UXN et PAN sur arm64. Chaque démarrage en CI vérifie le noyau sur les deux machines, et la version fournit les deux noyaux avec leurs sommes SHA-256.",
-        ],
-      },
-    },
-  },
-  {
     date: "2026-11-15",
     product: "catch3",
     release: "0.4.0",

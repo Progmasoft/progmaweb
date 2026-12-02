@@ -37,7 +37,7 @@ test("every language has the same home and catalog text", () => {
 });
 
 test("the catalog lists the projects, each with its repository", () => {
-  expect([...productSlugs]).toStrictEqual(["tazel", "catch3", "opentala"]);
+  expect([...productSlugs]).toStrictEqual(["tazel", "catch3"]);
   for (const slug of productSlugs) {
     const product = products[slug];
     if (product.site !== undefined) {
