@@ -3,8 +3,8 @@
 
 import type { Locale } from "./localization";
 
-type Slug = "tazel" | "catch3" | "opentala";
-type Category = "build" | "testing" | "operating-system";
+type Slug = "tazel" | "catch3";
+type Category = "build" | "testing";
 
 interface ProductText {
   tagline: string;
@@ -86,7 +86,7 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
   "en-US": {
     metadataTitle: "Products",
     metadataDescription:
-      "The projects of Progmasoft: Tazel, Catch3 and OpenTala, by category, language and status.",
+      "The projects of Progmasoft: Tazel and Catch3, by category, language and status.",
     eyebrow: "Progmasoft projects",
     title: "Products",
     description:
@@ -142,7 +142,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Build system",
       testing: "Testing",
-      "operating-system": "Operating system",
     },
     categoriesTitle: "Projects by category",
     categoriesDescription: "What each project is for.",
@@ -176,23 +175,12 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Its own runner with parallel workers, retries, history and per-test coverage, and mocks",
         ],
       },
-      opentala: {
-        tagline: "A kernel with Darwin's system call ABI.",
-        description:
-          "OpenTala is the independent hybrid kernel of TalaOS. It loads as Mach-O, takes Darwin's system calls with XNU's numbers, and runs on amd64 and arm64.",
-        features: [
-          "Boots on amd64 through Multiboot and on arm64 on QEMU's virt machine",
-          "User mode with Darwin's BSD system calls and Mach traps",
-          "Mach IPC: ports, rights and mach_msg",
-          "Every boot checked in QEMU on both machines",
-        ],
-      },
     },
   },
   "de-DE": {
     metadataTitle: "Produkte",
     metadataDescription:
-      "Die Projekte von Progmasoft: Tazel, Catch3 und OpenTala, nach Kategorie, Sprache und Stand.",
+      "Die Projekte von Progmasoft: Tazel und Catch3, nach Kategorie, Sprache und Stand.",
     eyebrow: "Progmasoft-Projekte",
     title: "Produkte",
     description:
@@ -248,7 +236,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Build-System",
       testing: "Testen",
-      "operating-system": "Betriebssystem",
     },
     categoriesTitle: "Projekte nach Kategorie",
     categoriesDescription: "Wofür jedes Projekt da ist.",
@@ -282,23 +269,12 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Ein eigener Runner mit parallelen Workern, Wiederholungen, Historie und Abdeckung pro Test, dazu Mocks",
         ],
       },
-      opentala: {
-        tagline: "Ein Kernel mit Darwins Systemaufruf-ABI.",
-        description:
-          "OpenTala ist der eigenständige Hybridkernel von TalaOS. Er wird als Mach-O geladen, nimmt Darwins Systemaufrufe mit den Nummern von XNU entgegen und läuft auf amd64 und arm64.",
-        features: [
-          "Startet auf amd64 über Multiboot und auf arm64 auf QEMUs virt-Maschine",
-          "Benutzermodus mit Darwins BSD-Systemaufrufen und Mach-Traps",
-          "Mach-IPC: Ports, Rechte und mach_msg",
-          "Jeder Start in QEMU auf beiden Maschinen geprüft",
-        ],
-      },
     },
   },
   "ru-RU": {
     metadataTitle: "Продукты",
     metadataDescription:
-      "Проекты Progmasoft: Tazel, Catch3 и OpenTala — по категориям, языкам и состоянию.",
+      "Проекты Progmasoft: Tazel и Catch3 — по категориям, языкам и состоянию.",
     eyebrow: "Проекты Progmasoft",
     title: "Продукты",
     description:
@@ -354,7 +330,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Система сборки",
       testing: "Тестирование",
-      "operating-system": "Операционная система",
     },
     categoriesTitle: "Проекты по категориям",
     categoriesDescription: "Для чего нужен каждый проект.",
@@ -388,23 +363,12 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Свой запускатель с параллельными процессами, повторами, историей и покрытием по тестам, а также моки",
         ],
       },
-      opentala: {
-        tagline: "Ядро с ABI системных вызовов Darwin.",
-        description:
-          "OpenTala — независимое гибридное ядро TalaOS. Оно загружается как Mach-O, принимает системные вызовы Darwin с номерами XNU и работает на amd64 и arm64.",
-        features: [
-          "Загружается на amd64 через Multiboot и на arm64 на машине virt в QEMU",
-          "Пользовательский режим с системными вызовами BSD и ловушками Mach из Darwin",
-          "Mach IPC: порты, права и mach_msg",
-          "Каждая загрузка проверяется в QEMU на обеих машинах",
-        ],
-      },
     },
   },
   "fr-FR": {
     metadataTitle: "Produits",
     metadataDescription:
-      "Les projets de Progmasoft : Tazel, Catch3 et OpenTala, par catégorie, langage et état.",
+      "Les projets de Progmasoft : Tazel et Catch3, par catégorie, langage et état.",
     eyebrow: "Projets de Progmasoft",
     title: "Produits",
     description:
@@ -460,7 +424,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
     categories: {
       build: "Système de build",
       testing: "Tests",
-      "operating-system": "Système d’exploitation",
     },
     categoriesTitle: "Projets par catégorie",
     categoriesDescription: "À quoi sert chaque projet.",
@@ -492,17 +455,6 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
           "Tests de propriétés, tests à état et tests métamorphiques, avec réduction",
           "Instantanés de texte et résultats XML au format JUnit",
           "Son propre runner avec des workers parallèles, des reprises, un historique et la couverture par test, ainsi que des mocks",
-        ],
-      },
-      opentala: {
-        tagline: "Un noyau avec l’ABI des appels système de Darwin.",
-        description:
-          "OpenTala est le noyau hybride indépendant de TalaOS. Il se charge en Mach-O, reçoit les appels système de Darwin avec les numéros de XNU et fonctionne sur amd64 et arm64.",
-        features: [
-          "Démarre sur amd64 par Multiboot et sur arm64 sur la machine virt de QEMU",
-          "Mode utilisateur avec les appels système BSD et les traps Mach de Darwin",
-          "IPC Mach : ports, droits et mach_msg",
-          "Chaque démarrage vérifié dans QEMU sur les deux machines",
         ],
       },
     },

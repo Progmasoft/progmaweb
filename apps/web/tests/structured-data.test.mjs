@@ -51,8 +51,6 @@ test("every project has its data in every language", () => {
 test("a released project names its version", () => {
   expect(productData("catch3", "en-US").creativeWorkStatus).toBe("Released");
   expect(productData("tazel", "en-US").version).toBe("0.4.0");
-  expect(productData("opentala", "en-US").creativeWorkStatus).toBe("Released");
-  expect(productData("opentala", "en-US").version).toBe("0.1.0");
 });
 
 test("the catalog lists every project in order", () => {

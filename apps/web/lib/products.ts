@@ -10,21 +10,17 @@ export { catalogMessages, type CatalogMessages } from "./catalog-messages.ts";
  * The projects of product.progmasoft.com, in the order the catalog lists
  * them. Each has a page there; the catalog introduces it and leads on.
  */
-export const productSlugs = ["tazel", "catch3", "opentala"] as const;
+export const productSlugs = ["tazel", "catch3"] as const;
 export type ProductSlug = (typeof productSlugs)[number];
 
 export function isProductSlug(value: string): value is ProductSlug {
   return productSlugs.includes(value as ProductSlug);
 }
 
-export const productCategories = [
-  "build",
-  "testing",
-  "operating-system",
-] as const;
+export const productCategories = ["build", "testing"] as const;
 export type ProductCategory = (typeof productCategories)[number];
 
-export const productLanguages = ["C", "C#", "C++"] as const;
+export const productLanguages = ["C#", "C++"] as const;
 export type ProductLanguage = (typeof productLanguages)[number];
 
 /** `released` once a version is out; `development` before the first one. */
@@ -98,21 +94,6 @@ export const products: Record<ProductSlug, ProductFacts> = {
       url: "https://github.com/Progmasoft/catch3/releases/tag/catch3-0.5.0",
     },
     accent: "green",
-  },
-  opentala: {
-    name: "OpenTala",
-    ...github("opentala"),
-    license: "MIT",
-    language: "C",
-    category: "operating-system",
-    status: "released",
-    started: "2026-11-18",
-    latestRelease: {
-      version: "0.1.0",
-      date: "2026-11-20",
-      url: "https://github.com/Progmasoft/opentala/releases/tag/opentala-0.1.0",
-    },
-    accent: "slate",
   },
 };
 

@@ -21,12 +21,7 @@ test("an empty search finds every project in catalog order", () => {
 });
 
 test("the query matches names, categories and text without regard to case", () => {
-  expect(filterProducts("en-US", { query: "OPENTALA" })).toStrictEqual([
-    "opentala",
-  ]);
-  expect(filterProducts("en-US", { query: "darwin" })).toStrictEqual([
-    "opentala",
-  ]);
+  expect(filterProducts("en-US", { query: "TAZEL" })).toStrictEqual(["tazel"]);
   expect(filterProducts("en-US", { query: "build system" })).toStrictEqual([
     "tazel",
   ]);
@@ -45,7 +40,7 @@ test("category, language and status narrow the search together", () => {
   ]);
   expect(
     filterProducts("en-US", { query: "", status: "released" }),
-  ).toStrictEqual(["tazel", "catch3", "opentala"]);
+  ).toStrictEqual(["tazel", "catch3"]);
   expect(
     filterProducts("en-US", {
       query: "",
