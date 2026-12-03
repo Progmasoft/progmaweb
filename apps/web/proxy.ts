@@ -193,9 +193,11 @@ function internalRoute(request: NextRequest, pathname: string): URL {
   return destination;
 }
 
+// Static files skip the proxy on every host: public/media/ holds the products'
+// hero clips, which the catalog host would otherwise route as a product page.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt).*)",
+    "/((?!_next/static|_next/image|media/|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt).*)",
   ],
 };
 

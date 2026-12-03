@@ -58,6 +58,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       view="all"
       title={product.name}
       description={text.description}
+      hero={product.hero}
     >
       <JsonLd data={productData(slug, locale)} />
       <section className="pm-section">
