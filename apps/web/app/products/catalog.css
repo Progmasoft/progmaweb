@@ -58,7 +58,7 @@
   object-fit: cover;
 }
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .pm-catalog .pm-hero-with-media {
     grid-template-columns: minmax(0, 1fr);
   }
