@@ -71,9 +71,9 @@ export const products: Record<ProductSlug, ProductFacts> = {
     status: "released",
     started: "2026-11-20",
     latestRelease: {
-      version: "0.4.0",
-      date: "2026-12-02",
-      url: "https://github.com/Progmasoft/tazel/releases/tag/tazel-0.4.0",
+      version: "0.5.0",
+      date: "2026-12-03",
+      url: "https://github.com/Progmasoft/tazel/releases/tag/tazel-0.5.0",
     },
     accent: "orange",
   },
