@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import { accentStyle } from "@/lib/brand-colours";
 import { Footer } from "@/components/Footer";
+import { HeroVideo } from "@/components/HeroVideo";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { Locale } from "@/lib/localization";
 import {
@@ -48,13 +49,17 @@ export function StatusBadge({
   );
 }
 
-/** The page of one catalog view: header, hero, the links between views, content. */
+/**
+ * The page of one catalog view: header, hero, the links between views, content.
+ * A product with a hero clip shows it beside the hero's text.
+ */
 export function CatalogPage({
   locale,
   catalog,
   view,
   title,
   description,
+  hero,
   children,
 }: {
   locale: Locale;
@@ -62,6 +67,8 @@ export function CatalogPage({
   view: CatalogView;
   title: string;
   description: string;
+  /** The product's hero clip, as `ProductFacts.hero`. */
+  hero?: string;
   children: ReactNode;
 }) {
   return (
@@ -69,7 +76,13 @@ export function CatalogPage({
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
-          <div className="pm-shell pm-product-hero">
+          <div
+            className={
+              hero
+                ? "pm-shell pm-product-hero pm-hero-with-media"
+                : "pm-shell pm-product-hero"
+            }
+          >
             <p className="eyebrow">{catalog.eyebrow}</p>
             <h1 className="pm-serif">{title}</h1>
             <p className="pm-lede">{description}</p>
@@ -84,6 +97,7 @@ export function CatalogPage({
                 </a>
               ))}
             </nav>
+            {hero ? <HeroVideo name={hero} /> : null}
           </div>
         </section>
         {children}

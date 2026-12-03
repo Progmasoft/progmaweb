@@ -51,6 +51,12 @@ export interface ProductFacts {
   /** The newest release, when there is one. */
   latestRelease?: ProductRelease;
   accent: "violet" | "blue" | "green" | "orange" | "teal" | "slate";
+  /**
+   * The clip of its page's hero, when it has one: the name of the files under
+   * public/media/, `<hero>.webm` (AV1), `<hero>.mp4` (H.264) and
+   * `<hero>-poster.webp` (its last frame).
+   */
+  hero?: string;
 }
 
 function github(name: string) {
@@ -76,6 +82,7 @@ export const products: Record<ProductSlug, ProductFacts> = {
       url: "https://github.com/Progmasoft/tazel/releases/tag/tazel-0.5.0",
     },
     accent: "orange",
+    hero: "tazel-hero",
   },
   catch3: {
     name: "Catch3",
