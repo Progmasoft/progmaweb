@@ -13,7 +13,7 @@ Every page of Progmaweb is published in four languages. All of them live in `app
 | `fr-FR` | French |
 
 Hebrew (`he-IL`) was published until 2026-11-18 and is retired. A link that still asks for it with `?lang=he-IL` is
-redirected for good (308) to the address without the parameter, and the cookie is set to `en-US`. A browser that
+redirected for good (308) to the address without the parameter, and the cookie is set to `fr-FR`, the fallback. A browser that
 prefers Hebrew gets the fallback.
 
 A page has one URL in every language. There are no language-specific paths and no `hreflang` alternatives, because a
@@ -27,7 +27,7 @@ For each request the server decides in this order (`apps/web/lib/locale.server.t
 2. **The browser.** Without that cookie the `Accept-Language` header is negotiated: the published language with the
    highest quality wins, and the order of the header breaks ties. Only the primary language is compared, so `de-AT`
    selects German.
-3. **The fallback.** A browser that prefers no published language gets `en-US`.
+3. **The fallback.** A browser that prefers no published language, or sends no `Accept-Language` at all, gets `fr-FR`.
 
 Examples of the negotiation:
 
@@ -36,9 +36,9 @@ Examples of the negotiation:
 | `fr-CA,fr;q=0.9,en;q=0.8` | French |
 | `de-AT,de;q=0.9` | German |
 | `tr-TR,tr;q=0.9,de;q=0.5` | German, the first preference that is published |
-| `tr-TR,tr;q=0.9` | English, the fallback |
+| `tr-TR,tr;q=0.9` | French, the fallback |
 | `en;q=0.3,ru;q=0.9` | Russian; quality decides, not position |
-| absent | English |
+| absent | French, the fallback |
 
 The header comes from the browser and is not trusted: only its first 1024 characters are read, and a malformed or
 zero quality never selects a language.

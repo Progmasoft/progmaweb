@@ -5,7 +5,7 @@ export const supportedLocales = ["en-US", "de-DE", "ru-RU", "fr-FR"] as const;
 export type Locale = (typeof supportedLocales)[number];
 
 /** The language of a visitor whose browser asks for none that is published. */
-export const fallbackLocale: Locale = "en-US";
+export const fallbackLocale: Locale = "fr-FR";
 
 export function isLocale(value: string | undefined): value is Locale {
   return supportedLocales.includes(value as Locale);
