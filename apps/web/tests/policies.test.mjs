@@ -134,6 +134,9 @@ test("the newest version says what GDPR article 13 asks and what the code does",
     "portable",
     "the French text prevails",
     "Cookie settings",
+    "scroll to its end",
+    "start or send a form (not what you type in it)",
+    "download a file",
   ]) {
     expect(privacy, words).toContain(words);
   }
