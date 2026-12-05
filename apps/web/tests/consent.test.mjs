@@ -58,7 +58,7 @@ test("a refusal finds the cookies of Google Analytics and no others", () => {
 });
 
 test("the container is the one of Progmasoft", () => {
-  expect(tagManagerContainer).toMatch(/^GTM-[A-Z0-9]+$/);
+  expect(tagManagerContainer).toBe("GTM-TBS4SMR9");
 });
 
 test("the prompt speaks every published language and names Google, the US and 14 months", () => {
