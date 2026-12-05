@@ -197,7 +197,7 @@ test("a ?lang= link stores a published language, and the fallback for a retired 
     status: 307,
   });
   expect(languageRequest("he-IL")).toStrictEqual({
-    locale: "en-US",
+    locale: "fr-FR",
     status: 308,
   });
   for (const value of [undefined, "", "he", "fr", "tr-TR", "constructor"]) {
@@ -208,10 +208,10 @@ test("a ?lang= link stores a published language, and the fallback for a retired 
 test("the browser preference selects the language when nothing was chosen", async () => {
   const { fallbackLocale, negotiateLocale } =
     await import("../lib/localization.ts");
-  expect(fallbackLocale).toBe("en-US");
+  expect(fallbackLocale).toBe("fr-FR");
   const cases = [
-    [null, "en-US"],
-    ["", "en-US"],
+    [null, "fr-FR"],
+    ["", "fr-FR"],
     ["de", "de-DE"],
     ["de-AT,de;q=0.9,en;q=0.8", "de-DE"],
     ["ru-RU,ru;q=0.9", "ru-RU"],
@@ -219,7 +219,10 @@ test("the browser preference selects the language when nothing was chosen", asyn
     ["FR", "fr-FR"],
     // Hebrew is no longer published.
     ["he-IL,he;q=0.9,en-US;q=0.8", "en-US"],
-    ["iw", "en-US"],
+    ["iw", "fr-FR"],
+    // A browser that prefers no published language gets the fallback.
+    ["tr-TR,tr;q=0.9", "fr-FR"],
+    ["en-GB", "en-US"],
     // Quality decides, not position.
     ["en;q=0.3,ru;q=0.9", "ru-RU"],
     // The first of equally preferred languages wins.
@@ -227,16 +230,16 @@ test("the browser preference selects the language when nothing was chosen", asyn
     // An unpublished first choice falls through to a published one.
     ["tr-TR,tr;q=0.9,de;q=0.5", "de-DE"],
     ["tr-TR,fr;q=0.9", "fr-FR"],
-    ["*", "en-US"],
+    ["*", "fr-FR"],
     // A refused or malformed quality never selects a language.
-    ["de;q=0", "en-US"],
+    ["de;q=0", "fr-FR"],
     ["de;q=abc,ru;q=0.1", "ru-RU"],
-    ["de;q=5", "en-US"],
-    ["constructor,__proto__", "en-US"],
+    ["de;q=5", "fr-FR"],
+    ["constructor,__proto__", "fr-FR"],
   ];
   for (const [header, expected] of cases) {
     expect(negotiateLocale(header), String(header)).toBe(expected);
   }
   // Only the beginning of an oversized header is read.
-  expect(negotiateLocale(`${"x,".repeat(2000)}de`)).toBe("en-US");
+  expect(negotiateLocale(`${"x,".repeat(2000)}de`)).toBe("fr-FR");
 });

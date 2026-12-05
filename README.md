@@ -29,7 +29,7 @@ duplicates. Email uniqueness is also evaluated case-insensitively by the API.
 ## Languages
 
 Every page is published in English, German, Russian and French. A visitor who has not chosen a language gets the
-language their browser prefers, and English when the browser prefers none of the four. A choice made in the language
+language their browser prefers, and French when the browser prefers none of the four. A choice made in the language
 menu is remembered across the three hosts. See [Localization](docs/LOCALIZATION.md).
 
 ## Documentation
