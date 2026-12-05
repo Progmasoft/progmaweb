@@ -169,12 +169,13 @@ public sealed class AccountCommandTests
         Assert.Equal("support@progmasoft.com", notice.ReplyTo.Mailboxes.Single().Address);
         Assert.Equal("olderholder1@example.com", notice.To.Mailboxes.Single().Address);
         Assert.Equal("auto-generated", notice.Headers["Auto-Submitted"]);
-        Assert.Contains("6 December 2026", notice.Subject, StringComparison.Ordinal);
+        Assert.Contains("7 December 2026", notice.Subject, StringComparison.Ordinal);
         string body = notice.TextBody ?? string.Empty;
-        Assert.Contains("https://progmasoft.com/privacy/2026-12-06", body, StringComparison.Ordinal);
-        Assert.Contains("ViGet was closed", body, StringComparison.Ordinal);
+        Assert.Contains("https://progmasoft.com/privacy/2026-12-07", body, StringComparison.Ordinal);
+        Assert.Contains("Google Analytics", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("ViGet", body, StringComparison.Ordinal);
         Assert.DoesNotContain("Agenceland", body, StringComparison.Ordinal);
-        Assert.Contains("6 November 2026", body, StringComparison.Ordinal);
+        Assert.Contains("6 December 2026", body, StringComparison.Ordinal);
 
         (code, output, _) = await RunAsync(services, new Input(false), "notify-policies");
         Assert.Equal(0, code);

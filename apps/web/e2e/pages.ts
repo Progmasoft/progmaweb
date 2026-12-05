@@ -7,6 +7,8 @@ export const layoutPages = [
   "progmasoft.com/privacy",
   "progmasoft.com/security",
   "progmasoft.com/privacy/2026-12-06",
+  "progmasoft.com/privacy/2026-12-07",
+  "progmasoft.com/legal",
   "account.progmasoft.com/",
   "account.progmasoft.com/login",
   "account.progmasoft.com/register",

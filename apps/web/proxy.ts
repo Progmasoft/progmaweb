@@ -203,7 +203,7 @@ function internalRoute(request: NextRequest, pathname: string): URL {
 // hero clips, which the catalog host would otherwise route as a product page.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|media/|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt).*)",
+    "/((?!_next/static|_next/image|media/|\\.well-known/security\\.txt|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt).*)",
   ],
 };
 
