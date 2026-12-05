@@ -50,29 +50,26 @@ const localeByLanguage = new Map<string, Locale>([
 ]);
 
 /**
- * Chooses the published locale a browser prefers.
+ * Chooses the locale of a browser's first preference.
  *
  * The argument is an `Accept-Language` header: a list of language ranges,
- * each with an optional quality. The range with the highest quality whose
- * primary language is published wins, and the order of the header breaks
- * ties. A missing header, a header without a published language and a range
- * the visitor refuses with quality zero all give the fallback locale. The
- * header comes from the browser and is not trusted, so only its beginning is
- * read.
+ * each with an optional quality. Only the visitor's first preference counts:
+ * the range with the highest quality, the order of the header breaking ties.
+ * When its primary language is published, that locale is chosen, so `de-AT`
+ * gives German; otherwise the fallback is, even when a published language
+ * comes later in the list, as English does in `tr-TR,tr;q=0.9,en-US;q=0.8`.
+ * A missing header, `*`, and ranges refused with quality zero or with a
+ * malformed quality give the fallback or are passed over. The header comes
+ * from the browser and is not trusted, so only its beginning is read.
  */
 export function negotiateLocale(acceptLanguage: string | null): Locale {
   if (!acceptLanguage) {
     return fallbackLocale;
   }
-  let selected: Locale = fallbackLocale;
-  let selectedQuality = 0;
+  let first = "";
+  let firstQuality = 0;
   for (const range of acceptLanguage.slice(0, 1024).split(",")) {
     const [tag = "", ...parameters] = range.trim().split(";");
-    const language = tag.trim().split("-", 1)[0] ?? "";
-    const locale = localeByLanguage.get(language.toLowerCase());
-    if (!locale) {
-      continue;
-    }
     let quality = 1;
     for (const parameter of parameters) {
       const [name, value] = parameter.trim().split("=");
@@ -82,12 +79,13 @@ export function negotiateLocale(acceptLanguage: string | null): Locale {
           : 0;
       }
     }
-    if (quality > selectedQuality) {
-      selected = locale;
-      selectedQuality = quality;
+    if (quality > firstQuality) {
+      first = tag.trim();
+      firstQuality = quality;
     }
   }
-  return selected;
+  const language = first.split("-", 1)[0] ?? "";
+  return localeByLanguage.get(language.toLowerCase()) ?? fallbackLocale;
 }
 
 export const localeCookieName = "progmasoft_locale";

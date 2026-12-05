@@ -218,7 +218,7 @@ test("the browser preference selects the language when nothing was chosen", asyn
     ["fr-CA,fr;q=0.9,en-US;q=0.8", "fr-FR"],
     ["FR", "fr-FR"],
     // Hebrew is no longer published.
-    ["he-IL,he;q=0.9,en-US;q=0.8", "en-US"],
+    ["he-IL,he;q=0.9,en-US;q=0.8", "fr-FR"],
     ["iw", "fr-FR"],
     // A browser that prefers no published language gets the fallback.
     ["tr-TR,tr;q=0.9", "fr-FR"],
@@ -227,9 +227,14 @@ test("the browser preference selects the language when nothing was chosen", asyn
     ["en;q=0.3,ru;q=0.9", "ru-RU"],
     // The first of equally preferred languages wins.
     ["de,ru", "de-DE"],
-    // An unpublished first choice falls through to a published one.
-    ["tr-TR,tr;q=0.9,de;q=0.5", "de-DE"],
+    // Only the first preference counts: an unpublished one gives the
+    // fallback, even with a published language behind it.
+    ["tr-TR,tr;q=0.9,de;q=0.5", "fr-FR"],
+    ["tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7", "fr-FR"],
+    ["es-ES,es;q=0.9,en;q=0.8", "fr-FR"],
     ["tr-TR,fr;q=0.9", "fr-FR"],
+    // Quality decides which preference is first, not position.
+    ["tr;q=0.5,de", "de-DE"],
     ["*", "fr-FR"],
     // A refused or malformed quality never selects a language.
     ["de;q=0", "fr-FR"],
