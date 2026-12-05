@@ -7,7 +7,7 @@ import type { Locale } from "./localization";
  * Every published version of the policies, oldest first. A version is the
  * date it takes effect, at midnight UTC.
  */
-export const policyVersions = ["2026-11-06", "2026-12-06"] as const;
+export const policyVersions = ["2026-11-06", "2026-12-05"] as const;
 
 /** One published version. */
 export type PolicyVersion = (typeof policyVersions)[number];
@@ -18,7 +18,7 @@ export type PolicyVersion = (typeof policyVersions)[number];
  * (PolicyAcceptance.CurrentVersion); the two change together. Account holders
  * who accepted an earlier one are told before it takes effect.
  */
-export const policyVersion: PolicyVersion = "2026-12-06";
+export const policyVersion: PolicyVersion = "2026-12-05";
 
 /** Whether a text names a published version. */
 export function isPolicyVersion(text: string): text is PolicyVersion {

@@ -27,7 +27,7 @@ export const policyMessagesByVersion: Record<
     "ru-RU": ruRU20261106,
     "fr-FR": frFR20261106,
   },
-  "2026-12-06": {
+  "2026-12-05": {
     "en-US": enUS,
     "de-DE": deDE,
     "ru-RU": ruRU,

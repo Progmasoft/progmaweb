@@ -93,24 +93,68 @@ test("the newest version names no closed service or marketplace", () => {
     /ViGet does not yet take uploads/,
   );
   expect(enUS20261106.versionDate).toBe("6 November 2026");
-  expect(enUS.versionDate).toBe("6 December 2026");
+  expect(enUS.versionDate).toBe("5 December 2026");
 });
 
 test("the version in effect is the newest whose date has come", () => {
-  expect([...policyVersions]).toStrictEqual(["2026-11-06", "2026-12-06"]);
+  expect([...policyVersions]).toStrictEqual(["2026-11-06", "2026-12-05"]);
   expect(policyVersion).toBe(policyVersions.at(-1));
   expect(policyInEffect(new Date("2026-11-21T12:00:00Z"))).toBe("2026-11-06");
-  expect(policyInEffect(new Date("2026-12-05T23:59:59Z"))).toBe("2026-11-06");
-  expect(policyInEffect(new Date("2026-12-06T00:00:00Z"))).toBe("2026-12-06");
-  expect(policyInEffect(new Date("2030-01-01T00:00:00Z"))).toBe("2026-12-06");
-  expect(policyAfter("2026-11-06")).toBe("2026-12-06");
-  expect(policyAfter("2026-12-06")).toBe(undefined);
+  expect(policyInEffect(new Date("2026-12-04T23:59:59Z"))).toBe("2026-11-06");
+  expect(policyInEffect(new Date("2026-12-05T00:00:00Z"))).toBe("2026-12-05");
+  expect(policyInEffect(new Date("2030-01-01T00:00:00Z"))).toBe("2026-12-05");
+  expect(policyAfter("2026-11-06")).toBe("2026-12-05");
+  expect(policyAfter("2026-12-05")).toBe(undefined);
   expect(isPolicyVersion("2026-11-06")).toBeTruthy();
   expect(!isPolicyVersion("2026-11-07")).toBeTruthy();
   expect(!isPolicyVersion("latest")).toBeTruthy();
   for (const locale of supportedLocales) {
     for (const word of Object.values(policyVersionWords[locale])) {
       expect(word.length > 0, locale).toBeTruthy();
+    }
+  }
+});
+
+test("the newest version says what GDPR article 13 asks and what the code does", () => {
+  const privacy = JSON.stringify(enUS.privacy);
+  for (const words of [
+    "article 6(1)(b)",
+    "article 6(1)(a)",
+    "article 6(1)(f)",
+    "Google Analytics",
+    "Hosting Dünyam",
+    "Contabo GmbH",
+    "Türkiye",
+    "Data Privacy Framework",
+    "up to 12 months",
+    "14 months",
+    "13 months",
+    "CNIL",
+    "after your death",
+    "portable",
+    "the French text prevails",
+    "Cookie settings",
+  ]) {
+    expect(privacy, words).toContain(words);
+  }
+  for (const locale of supportedLocales) {
+    const text = JSON.stringify(policies[locale].privacy);
+    expect(text, locale).toContain("CNIL");
+    expect(text, locale).toContain("Google Analytics");
+    expect(text, locale).toContain("Contabo GmbH");
+  }
+});
+
+test("the legal notice names the publisher's contact and every host in every language", async () => {
+  const { legalMessages, legalUrl } = await import("../lib/legal-messages.ts");
+  expect(legalUrl).toBe("https://progmasoft.com/legal");
+  const shape = legalMessages["en-US"].sections.map((section) => section.lines.length);
+  for (const locale of supportedLocales) {
+    const legal = legalMessages[locale];
+    expect(legal.sections.map((section) => section.lines.length), locale).toStrictEqual(shape);
+    const text = JSON.stringify(legal);
+    for (const words of ["support@progmasoft.com", "Hosting Dünyam", "Contabo GmbH", "HRB 180722", "Cloudflare, Inc.", "LCEN"]) {
+      expect(text, `${locale} ${words}`).toContain(words);
     }
   }
 });

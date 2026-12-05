@@ -87,10 +87,11 @@ internal static class PolicyNotice
             Text = $"""
                 Hello {account.AccountName},
 
-                The Privacy Policy and the Security Policy of Progmasoft change on {english}. ViGet was closed, and the
-                new version removes ViGet along with the IP-address storage and malware rules that existed only for
-                package uploads. Progmasoft does not store IP addresses with accounts, sessions or web-server logs.
-                Nothing else changes.
+                The Privacy Policy and the Security Policy of Progmasoft change on {english}. The new version says
+                on what basis each piece of data is used, who hosts it and where, how long it is kept (backups
+                included), and every right you have, including a complaint to the CNIL. It adds audience measurement
+                with Google Analytics on the public pages, which runs only if you accept it in the cookie prompt.
+                Your account is used as before, and Progmasoft still does not store IP addresses.
 
                 The new version:
                 {privacy}
@@ -104,8 +105,10 @@ internal static class PolicyNotice
                 --
 
                 Die Datenschutzerklärung und die Sicherheitsrichtlinie von Progmasoft ändern sich am {effective.ToString("d. MMMM yyyy", CultureInfo.GetCultureInfo("de-DE"))}.
-                ViGet wurde geschlossen; die neue Fassung entfernt ViGet sowie die IP-Speicherung und
-                Schadsoftware-Regeln, die nur für Paket-Uploads galten. Sonst ändert sich nichts. Die neue Fassung:
+                Die neue Fassung nennt die Rechtsgrundlage jeder Verarbeitung, wer die Daten wo hostet, wie lange sie
+                aufbewahrt werden (Sicherungen eingeschlossen) und alle Ihre Rechte, auch die Beschwerde bei der CNIL.
+                Sie fügt eine Reichweitenmessung mit Google Analytics auf den öffentlichen Seiten hinzu, die nur läuft,
+                wenn Sie ihr in der Cookie-Abfrage zustimmen. Ihr Konto wird wie bisher genutzt. Die neue Fassung:
                 {privacy} und {security}.
                 Wenn Sie nicht einverstanden sind, schreiben Sie von der Adresse Ihres Kontos an support@progmasoft.com,
                 und wir löschen das Konto.
@@ -113,17 +116,21 @@ internal static class PolicyNotice
                 --
 
                 Политика конфиденциальности и Политика безопасности Progmasoft меняются {effective.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("ru-RU"))} г.
-                ViGet закрыт; новая версия убирает ViGet, а также хранение IP-адресов и правила о вредоносном ПО,
-                которые относились только к загрузке пакетов. Больше ничего не меняется. Новая версия: {privacy} и
+                Новая редакция указывает основание каждой обработки, кто и где хранит данные, как долго они хранятся
+                (включая резервные копии) и все ваши права, в том числе жалобу в CNIL. Она добавляет измерение
+                аудитории с Google Analytics на публичных страницах, которое работает, только если вы согласитесь в
+                запросе о cookie. Ваш аккаунт используется как прежде. Новая версия: {privacy} и
                 {security}.
                 Если вы не согласны, напишите на support@progmasoft.com с адреса вашей учётной записи, и мы её удалим.
 
                 --
 
                 La Politique de confidentialité et la Politique de sécurité de Progmasoft changent le {effective.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("fr-FR"))}.
-                ViGet a été fermé ; la nouvelle version retire ViGet ainsi que la conservation des adresses IP et les
-                règles relatives aux logiciels malveillants, qui ne concernaient que l’envoi de paquets. Rien d’autre
-                ne change. La nouvelle version : {privacy} et {security}.
+                La nouvelle version indique la base de chaque traitement, qui héberge les données et où, combien de
+                temps elles sont conservées (sauvegardes comprises) et tous vos droits, y compris la réclamation auprès
+                de la CNIL. Elle ajoute une mesure d’audience avec Google Analytics sur les pages publiques, qui ne
+                fonctionne que si vous l’acceptez dans le bandeau des cookies. Votre compte est utilisé comme avant.
+                La nouvelle version : {privacy} et {security}.
                 Si vous n’êtes pas d’accord, écrivez à support@progmasoft.com depuis l’adresse de votre compte, et nous
                 supprimons le compte.
                 """

@@ -17,7 +17,7 @@ internal static class PolicyAcceptance
     /// published, and the account holders who accepted an earlier one are told before that date
     /// (<c>accounts notify-policies</c>).
     /// </summary>
-    public const string CurrentVersion = "2026-12-06";
+    public const string CurrentVersion = "2026-12-05";
 
     /// <summary>The version before it, which applies until <see cref="CurrentVersion"/> takes effect.</summary>
     public const string PreviousVersion = "2026-11-06";

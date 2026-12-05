@@ -48,3 +48,13 @@ test("the page of an unknown address speaks the visitor's language", async ({
     "Es tut uns leid, die angeforderte Seite wurde nicht gefunden.",
   );
 });
+
+test("security.txt names the address for reports", async ({ page }) => {
+  // The browser resolves the test hosts to the local server; a bare request
+  // context would reach the live site.
+  const response = await page.goto("http://progmasoft.com/.well-known/security.txt");
+  expect(response?.status()).toBe(200);
+  const text = (await response?.text()) ?? "";
+  expect(text).toContain("Contact: mailto:support@progmasoft.com");
+  expect(text).toMatch(/^Expires: \d{4}-\d{2}-\d{2}T/m);
+});

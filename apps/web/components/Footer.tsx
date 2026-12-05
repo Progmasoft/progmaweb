@@ -1,14 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import { headers } from "next/headers";
 import { Brand } from "./Brand";
+import { ConsentSettingsLink } from "./ConsentManager";
+import { analyticsAllowed } from "@/lib/consent";
+import { getConsentMessages } from "@/lib/consent-messages";
+import { getLegalMessages, legalUrl } from "@/lib/legal-messages";
 import { getHomeMessages } from "@/lib/home-messages";
-import { getMessages, type Locale } from "@/lib/localization";
+import { getMessages, requestHost, type Locale } from "@/lib/localization";
 import { policyUrls } from "@/lib/policies";
 import { getPolicyMessages } from "@/lib/policy-messages";
 import { getCatalogMessages } from "@/lib/products";
 
-export function Footer({ locale }: { locale: Locale }) {
+export async function Footer({ locale }: { locale: Locale }) {
+  const requestHeaders = await headers();
+  const analytics = analyticsAllowed(
+    requestHost(requestHeaders.get("x-forwarded-host"), requestHeaders.get("host")),
+  );
   const { footer } = getMessages(locale);
   const policies = getPolicyMessages(locale);
   const site = getHomeMessages(locale).navigation;
@@ -36,6 +45,10 @@ export function Footer({ locale }: { locale: Locale }) {
           </a>
           <a href={policyUrls.privacy}>{policies.privacy.title}</a>
           <a href={policyUrls.security}>{policies.security.title}</a>
+          <a href={legalUrl}>{getLegalMessages(locale).title}</a>
+          {analytics ? (
+            <ConsentSettingsLink label={getConsentMessages(locale).settings} />
+          ) : null}
         </div>
       </div>
       <div className="shell footer-bottom">
