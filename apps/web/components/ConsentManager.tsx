@@ -39,11 +39,13 @@ const consentChangeEvent = "progmasoft-consent-change";
 
 function subscribe(onChange: () => void) {
   window.addEventListener(consentChangeEvent, onChange);
-  return () => window.removeEventListener(consentChangeEvent, onChange);
+  return () => {
+    window.removeEventListener(consentChangeEvent, onChange);
+  };
 }
 
 /** The answer, "unanswered" before one, and "server" while the server renders. */
-type Answer = Consent | "unanswered" | "server";
+type Answer = "granted" | "denied" | "unanswered" | "server";
 
 function readAnswer(): Answer {
   return consentFromCookies(document.cookie) ?? "unanswered";
@@ -51,6 +53,12 @@ function readAnswer(): Answer {
 
 function serverAnswer(): Answer {
   return "server";
+}
+
+/** The Arguments object of a call, which is what Google's tag reads. */
+function argumentsOf(): IArguments {
+  // eslint-disable-next-line prefer-rest-params
+  return arguments;
 }
 
 /**
@@ -65,16 +73,18 @@ function loadTagManager(nonce: string | undefined) {
   loaded = true;
   const layer = (window.dataLayer = window.dataLayer ?? []);
   // The consent API of Google reads an Arguments object, not an array.
-  const gtag: (...parameters: unknown[]) => void = function () {
-    // eslint-disable-next-line prefer-rest-params
-    layer.push(arguments);
-  };
-  gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "granted",
-  });
+  layer.push(
+    Reflect.apply(argumentsOf, undefined, [
+      "consent",
+      "default",
+      {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      },
+    ]) as IArguments,
+  );
   layer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   const script = document.createElement("script");
   script.async = true;
@@ -111,9 +121,13 @@ export function ConsentManager({ locale, nonce, messages, labels }: ConsentManag
   }, [current, nonce]);
 
   useEffect(() => {
-    const reopen = () => setReopened(true);
+    const reopen = () => {
+      setReopened(true);
+    };
     window.addEventListener(consentOpenEvent, reopen);
-    return () => window.removeEventListener(consentOpenEvent, reopen);
+    return () => {
+      window.removeEventListener(consentOpenEvent, reopen);
+    };
   }, []);
 
   function answer(consent: Consent) {
@@ -147,10 +161,14 @@ export function ConsentManager({ locale, nonce, messages, labels }: ConsentManag
         ) : null}
       </div>
       <div className="consent-actions">
-        <button type="button" className="button consent-button" onClick={() => answer("denied")}>
+        <button type="button" className="button consent-button" onClick={() => {
+            answer("denied");
+          }}>
           {messages.reject}
         </button>
-        <button type="button" className="button consent-button" onClick={() => answer("granted")}>
+        <button type="button" className="button consent-button" onClick={() => {
+            answer("granted");
+          }}>
           {messages.accept}
         </button>
       </div>
@@ -164,7 +182,9 @@ export function ConsentSettingsLink({ label }: { label: string }) {
     <button
       type="button"
       className="footer-link-button"
-      onClick={() => window.dispatchEvent(new Event(consentOpenEvent))}
+      onClick={() => {
+        window.dispatchEvent(new Event(consentOpenEvent));
+      }}
     >
       {label}
     </button>

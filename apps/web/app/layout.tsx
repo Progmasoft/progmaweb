@@ -7,7 +7,7 @@ import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { ConsentManager } from "@/components/ConsentManager";
 import { analyticsAllowed } from "@/lib/consent";
-import { consentMessages } from "@/lib/consent-messages";
+import { getConsentMessages } from "@/lib/consent-messages";
 import { nonceHeader } from "@/lib/content-security-policy";
 import { getLocale } from "@/lib/locale.server";
 import { getMessages, requestHost } from "@/lib/localization";
@@ -72,7 +72,7 @@ export default async function RootLayout({
           <ConsentManager
             locale={locale}
             nonce={nonce}
-            messages={consentMessages[locale]}
+            messages={getConsentMessages(locale)}
             labels={getMessages(locale).navigation}
           />
         ) : null}

@@ -36,6 +36,11 @@ const cloudflare = [
   "+1 650 319 8930",
 ];
 
+/** The legal notice in one language. */
+export function getLegalMessages(locale: Locale): LegalMessages {
+  return legalMessages[locale];
+}
+
 export const legalMessages: Record<Locale, LegalMessages> = {
   "en-US": {
     title: "Legal notice",

@@ -4,13 +4,13 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
-import { legalMessages, legalUrl } from "@/lib/legal-messages";
+import { getLegalMessages, legalUrl } from "@/lib/legal-messages";
 import { getLocale } from "@/lib/locale.server";
 import { policyUrls } from "@/lib/policies";
 import { getPolicyMessages } from "@/lib/policy-messages";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const legal = legalMessages[await getLocale()];
+  const legal = getLegalMessages(await getLocale());
   return {
     title: legal.title,
     description: legal.description,
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** progmasoft.com/legal: who publishes the sites and who hosts them. */
 export default async function Page() {
   const locale = await getLocale();
-  const legal = legalMessages[locale];
+  const legal = getLegalMessages(locale);
   const policies = getPolicyMessages(locale);
   return (
     <div className="pm-page">

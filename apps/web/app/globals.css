@@ -1817,7 +1817,7 @@ textarea {
   color: rgb(240 238 230);
 }
 
-@media (max-width: 520px) {
+@media (width <= 520px) {
   .consent {
     inset: auto 8px 8px;
     padding: 16px;

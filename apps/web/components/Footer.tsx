@@ -5,8 +5,8 @@ import { headers } from "next/headers";
 import { Brand } from "./Brand";
 import { ConsentSettingsLink } from "./ConsentManager";
 import { analyticsAllowed } from "@/lib/consent";
-import { consentMessages } from "@/lib/consent-messages";
-import { legalMessages, legalUrl } from "@/lib/legal-messages";
+import { getConsentMessages } from "@/lib/consent-messages";
+import { getLegalMessages, legalUrl } from "@/lib/legal-messages";
 import { getHomeMessages } from "@/lib/home-messages";
 import { getMessages, requestHost, type Locale } from "@/lib/localization";
 import { policyUrls } from "@/lib/policies";
@@ -45,9 +45,9 @@ export async function Footer({ locale }: { locale: Locale }) {
           </a>
           <a href={policyUrls.privacy}>{policies.privacy.title}</a>
           <a href={policyUrls.security}>{policies.security.title}</a>
-          <a href={legalUrl}>{legalMessages[locale].title}</a>
+          <a href={legalUrl}>{getLegalMessages(locale).title}</a>
           {analytics ? (
-            <ConsentSettingsLink label={consentMessages[locale].settings} />
+            <ConsentSettingsLink label={getConsentMessages(locale).settings} />
           ) : null}
         </div>
       </div>

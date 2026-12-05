@@ -9,7 +9,11 @@ test.use({ storageState: { cookies: [], origins: [] } });
 /** Every request to Google, answered empty so nothing leaves the test. */
 async function watchGoogle(page: Page): Promise<string[]> {
   const requests: string[] = [];
-  await page.route(/googletagmanager\.com|google-analytics\.com|analytics\.google\.com/, async (route) => {
+  const google = (url: URL) =>
+    ["googletagmanager.com", "google-analytics.com", "analytics.google.com"].some(
+      (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`),
+    );
+  await page.route(google, async (route) => {
     requests.push(route.request().url());
     await route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
   });

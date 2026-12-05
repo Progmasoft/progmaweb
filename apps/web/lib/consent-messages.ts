@@ -18,6 +18,11 @@ export interface ConsentMessages {
   settings: string;
 }
 
+/** The words of the prompt in one language. */
+export function getConsentMessages(locale: Locale): ConsentMessages {
+  return consentMessages[locale];
+}
+
 export const consentMessages: Record<Locale, ConsentMessages> = {
   "en-US": {
     title: "May we measure how this site is used?",
