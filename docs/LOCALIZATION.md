@@ -24,10 +24,12 @@ language is a preference of the visitor, not a second address of the page.
 For each request the server decides in this order (`apps/web/lib/locale.server.ts`):
 
 1. **The visitor's choice.** A valid `progmasoft_locale` cookie always wins.
-2. **The browser.** Without that cookie the `Accept-Language` header is negotiated: the published language with the
-   highest quality wins, and the order of the header breaks ties. Only the primary language is compared, so `de-AT`
-   selects German.
-3. **The fallback.** A browser that prefers no published language, or sends no `Accept-Language` at all, gets `fr-FR`.
+2. **The browser.** Without that cookie the browser's first preference decides: the range of the `Accept-Language`
+   header with the highest quality, the order of the header breaking ties. If its primary language is published, the
+   page is in that language, so `de-AT` selects German. If not, the page is in the fallback, even when a published
+   language comes later in the header.
+3. **The fallback.** A browser whose first preference is not published, or that sends no `Accept-Language` at all, gets
+   `fr-FR`.
 
 Examples of the negotiation:
 
@@ -35,7 +37,8 @@ Examples of the negotiation:
 | --- | --- |
 | `fr-CA,fr;q=0.9,en;q=0.8` | French |
 | `de-AT,de;q=0.9` | German |
-| `tr-TR,tr;q=0.9,de;q=0.5` | German, the first preference that is published |
+| `tr-TR,tr;q=0.9,de;q=0.5` | French, the fallback: the first preference, Turkish, is not published |
+| `tr-TR,tr;q=0.9,en-US;q=0.8` | French, for the same reason |
 | `tr-TR,tr;q=0.9` | French, the fallback |
 | `en;q=0.3,ru;q=0.9` | Russian; quality decides, not position |
 | absent | French, the fallback |

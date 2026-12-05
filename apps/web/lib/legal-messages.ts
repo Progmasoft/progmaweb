@@ -49,7 +49,7 @@ export const legalMessages: Record<Locale, LegalMessages> = {
       {
         heading: "Publisher",
         lines: [
-          "Progmasoft, a non-commercial open-source project run by one person.",
+          "Progmasoft, a non-commercial open-source project, published by the person who runs it.",
           "Contact: support@progmasoft.com",
           "As a non-professional publisher, the publisher has given its identity to the hosting providers, as French law no. 2004-575 of 21 June 2004 (LCEN) allows.",
         ],
@@ -79,7 +79,7 @@ export const legalMessages: Record<Locale, LegalMessages> = {
       {
         heading: "Herausgeber",
         lines: [
-          "Progmasoft, ein nicht kommerzielles Open-Source-Projekt, das von einer einzelnen Person betrieben wird.",
+          "Progmasoft, ein nicht kommerzielles Open-Source-Projekt, herausgegeben von der Person, die es betreibt.",
           "Kontakt: support@progmasoft.com",
           "Als nicht beruflicher Herausgeber hat der Herausgeber seine Identität den Hosting-Anbietern mitgeteilt, wie es das französische Gesetz Nr. 2004-575 vom 21. Juni 2004 (LCEN) erlaubt.",
         ],
@@ -109,7 +109,7 @@ export const legalMessages: Record<Locale, LegalMessages> = {
       {
         heading: "Издатель",
         lines: [
-          "Progmasoft — некоммерческий проект с открытым исходным кодом, который ведёт один человек.",
+          "Progmasoft — некоммерческий проект с открытым исходным кодом; его издаёт человек, который ведёт проект.",
           "Контакт: support@progmasoft.com",
           "Как непрофессиональный издатель, издатель сообщил свои данные хостинг-провайдерам, как это допускает французский закон № 2004-575 от 21 июня 2004 г. (LCEN).",
         ],
@@ -139,7 +139,7 @@ export const legalMessages: Record<Locale, LegalMessages> = {
       {
         heading: "Éditeur",
         lines: [
-          "Progmasoft, projet open source non commercial mené par une seule personne.",
+          "Progmasoft, projet open source non commercial, publié par la personne qui le mène.",
           "Contact : support@progmasoft.com",
           "En qualité d’éditeur non professionnel, l’éditeur a communiqué son identité aux hébergeurs, comme le permet la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN).",
         ],
