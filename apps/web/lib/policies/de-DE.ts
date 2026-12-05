@@ -5,7 +5,7 @@ import type { PolicyMessages } from "../policies";
 
 export const deDE: PolicyMessages = {
   versionLabel: "Fassung vom",
-  versionDate: "7. Dezember 2026",
+  versionDate: "5. Dezember 2026",
   seeAlso: "Siehe auch",
   privacy: {
     title: "Datenschutzerklärung",

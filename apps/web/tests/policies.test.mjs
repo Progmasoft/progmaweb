@@ -14,7 +14,6 @@ import {
   policyVersionWords,
 } from "../lib/policies.ts";
 import { enUS as enUS20261106 } from "../lib/policies/v2026-11-06/en-US.ts";
-import { enUS as enUS20261206 } from "../lib/policies/v2026-12-06/en-US.ts";
 import { deDE } from "../lib/policies/de-DE.ts";
 import { enUS } from "../lib/policies/en-US.ts";
 import { frFR } from "../lib/policies/fr-FR.ts";
@@ -94,26 +93,18 @@ test("the newest version names no closed service or marketplace", () => {
     /ViGet does not yet take uploads/,
   );
   expect(enUS20261106.versionDate).toBe("6 November 2026");
-  expect(enUS20261206.versionDate).toBe("6 December 2026");
-  expect(enUS.versionDate).toBe("7 December 2026");
+  expect(enUS.versionDate).toBe("5 December 2026");
 });
 
 test("the version in effect is the newest whose date has come", () => {
-  expect([...policyVersions]).toStrictEqual([
-    "2026-11-06",
-    "2026-12-06",
-    "2026-12-07",
-  ]);
+  expect([...policyVersions]).toStrictEqual(["2026-11-06", "2026-12-05"]);
   expect(policyVersion).toBe(policyVersions.at(-1));
   expect(policyInEffect(new Date("2026-11-21T12:00:00Z"))).toBe("2026-11-06");
-  expect(policyInEffect(new Date("2026-12-05T23:59:59Z"))).toBe("2026-11-06");
-  expect(policyInEffect(new Date("2026-12-06T00:00:00Z"))).toBe("2026-12-06");
-  expect(policyInEffect(new Date("2026-12-06T23:59:59Z"))).toBe("2026-12-06");
-  expect(policyInEffect(new Date("2026-12-07T00:00:00Z"))).toBe("2026-12-07");
-  expect(policyInEffect(new Date("2030-01-01T00:00:00Z"))).toBe("2026-12-07");
-  expect(policyAfter("2026-11-06")).toBe("2026-12-06");
-  expect(policyAfter("2026-12-06")).toBe("2026-12-07");
-  expect(policyAfter("2026-12-07")).toBe(undefined);
+  expect(policyInEffect(new Date("2026-12-04T23:59:59Z"))).toBe("2026-11-06");
+  expect(policyInEffect(new Date("2026-12-05T00:00:00Z"))).toBe("2026-12-05");
+  expect(policyInEffect(new Date("2030-01-01T00:00:00Z"))).toBe("2026-12-05");
+  expect(policyAfter("2026-11-06")).toBe("2026-12-05");
+  expect(policyAfter("2026-12-05")).toBe(undefined);
   expect(isPolicyVersion("2026-11-06")).toBeTruthy();
   expect(!isPolicyVersion("2026-11-07")).toBeTruthy();
   expect(!isPolicyVersion("latest")).toBeTruthy();

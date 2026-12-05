@@ -5,7 +5,7 @@ import type { PolicyMessages } from "../policies";
 
 export const ruRU: PolicyMessages = {
   versionLabel: "Редакция от",
-  versionDate: "7 декабря 2026 г.",
+  versionDate: "5 декабря 2026 г.",
   seeAlso: "См. также",
   privacy: {
     title: "Политика конфиденциальности",

@@ -5,7 +5,7 @@ import type { PolicyMessages } from "../policies";
 
 export const enUS: PolicyMessages = {
   versionLabel: "Version of",
-  versionDate: "7 December 2026",
+  versionDate: "5 December 2026",
   seeAlso: "See also",
   privacy: {
     title: "Privacy Policy",
