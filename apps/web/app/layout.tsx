@@ -5,8 +5,12 @@ import type { Metadata } from "next";
 import { Source_Serif_4 } from "next/font/google";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
+import { ConsentManager } from "@/components/ConsentManager";
+import { analyticsAllowed } from "@/lib/consent";
+import { consentMessages } from "@/lib/consent-messages";
 import { nonceHeader } from "@/lib/content-security-policy";
 import { getLocale } from "@/lib/locale.server";
+import { getMessages, requestHost } from "@/lib/localization";
 import { themeBootstrap } from "@/lib/theme";
 import "./globals.css";
 
@@ -40,7 +44,12 @@ export default async function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   const locale = await getLocale();
   // The proxy gives each page a nonce; its policy admits no other inline script.
-  const nonce = (await headers()).get(nonceHeader) ?? undefined;
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get(nonceHeader) ?? undefined;
+  const host = requestHost(
+    requestHeaders.get("x-forwarded-host"),
+    requestHeaders.get("host"),
+  );
   return (
     <html
       lang={locale}
@@ -57,7 +66,17 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeBootstrap }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {analyticsAllowed(host) ? (
+          <ConsentManager
+            locale={locale}
+            nonce={nonce}
+            messages={consentMessages[locale]}
+            labels={getMessages(locale).navigation}
+          />
+        ) : null}
+      </body>
     </html>
   );
 }

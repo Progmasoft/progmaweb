@@ -3,6 +3,7 @@
 
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { analyticsAllowed } from "@/lib/consent";
 import { expireShadowingCookies } from "@/lib/shared-cookies";
 import {
   languageRequest,
@@ -77,9 +78,14 @@ function handle(request: NextRequest) {
   // Every page gets its own nonce. Next reads the policy from the request to
   // mark its scripts, and the layout reads the nonce for the theme bootstrap.
   const nonce = createNonce();
+  const host = requestHost(
+    request.headers.get("x-forwarded-host"),
+    request.headers.get("host"),
+  );
   const policy = contentSecurityPolicy(
     nonce,
     process.env.NODE_ENV === "development",
+    analyticsAllowed(host),
   );
   const headers = new Headers(request.headers);
   headers.set(nonceHeader, nonce);

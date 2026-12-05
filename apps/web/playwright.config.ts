@@ -30,6 +30,24 @@ export default defineConfig({
     : "list",
   use: {
     browserName: "chromium",
+    // The tests of the layout answer the analytics prompt in advance, so the
+    // panel does not cover what they look at; e2e/consent.spec.ts starts
+    // without an answer.
+    storageState: {
+      cookies: [
+        {
+          name: "progmasoft_consent",
+          value: "denied",
+          domain: ".progmasoft.com",
+          path: "/",
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: "Lax",
+        },
+      ],
+      origins: [],
+    },
     launchOptions: { args: [`--host-resolver-rules=${hostRules}`] },
     screenshot: "only-on-failure",
     trace: "retain-on-failure",

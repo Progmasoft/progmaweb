@@ -24,17 +24,11 @@ test("a nonce is 128 random bits and differs on every call", () => {
   }
 });
 
-test("scripts run from this host, with the nonce, or from Cloudflare's beacon", () => {
+test("scripts run from this host or with the nonce, and nothing reaches Cloudflare", () => {
   const policy = directives(contentSecurityPolicy("abc", false));
-  expect(policy.get("script-src")).toStrictEqual([
-    "'self'",
-    "'nonce-abc'",
-    "https://static.cloudflareinsights.com",
-  ]);
-  expect(policy.get("connect-src")).toStrictEqual([
-    "'self'",
-    "https://cloudflareinsights.com",
-  ]);
+  expect(policy.get("script-src")).toStrictEqual(["'self'", "'nonce-abc'"]);
+  expect(policy.get("connect-src")).toStrictEqual(["'self'"]);
+  expect(policy.get("img-src")).toStrictEqual(["'self'", "data:"]);
   expect(policy.get("object-src")).toStrictEqual(["'none'"]);
   expect(policy.get("frame-ancestors")).toStrictEqual(["'none'"]);
   expect(policy.get("base-uri")).toStrictEqual(["'self'"]);
@@ -43,7 +37,30 @@ test("scripts run from this host, with the nonce, or from Cloudflare's beacon", 
   for (const values of policy.values()) {
     expect(values.includes("'unsafe-eval'")).toBe(false);
     expect(values.includes("'strict-dynamic'")).toBe(false);
+    expect(values.some((value) => value.includes("cloudflareinsights"))).toBe(false);
   }
+  expect(policy.get("script-src").includes("'unsafe-inline'")).toBe(false);
+});
+
+test("a host where analytics may run admits Google Tag Manager and GA4, and no more", () => {
+  const policy = directives(contentSecurityPolicy("abc", false, true));
+  expect(policy.get("script-src")).toStrictEqual([
+    "'self'",
+    "'nonce-abc'",
+    "https://www.googletagmanager.com",
+  ]);
+  expect(policy.get("connect-src")).toStrictEqual([
+    "'self'",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://www.googletagmanager.com",
+  ]);
+  expect(policy.get("img-src")).toStrictEqual([
+    "'self'",
+    "data:",
+    "https://*.google-analytics.com",
+    "https://www.googletagmanager.com",
+  ]);
   expect(policy.get("script-src").includes("'unsafe-inline'")).toBe(false);
 });
 

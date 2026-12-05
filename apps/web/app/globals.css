@@ -1743,3 +1743,92 @@ textarea {
     animation: none;
   }
 }
+
+/* The analytics prompt (components/ConsentManager.tsx): a panel at the foot of
+   the window that leaves the page usable. Its two answers look alike, so
+   refusing is as easy as accepting. */
+.consent {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 960px;
+  margin-inline: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  background: var(--surface);
+  color: var(--ink-800);
+  box-shadow: var(--shadow-md);
+}
+
+.consent-body {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.consent h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.consent p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.consent-preferences {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.consent-button {
+  min-width: 120px;
+}
+
+.footer-link-button {
+  min-height: 24px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: rgb(176 174 165);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  transition: color 200ms ease;
+}
+
+.footer-link-button:hover {
+  color: rgb(240 238 230);
+}
+
+@media (max-width: 520px) {
+  .consent {
+    inset: auto 8px 8px;
+    padding: 16px;
+  }
+
+  .consent-actions,
+  .consent-button {
+    width: 100%;
+  }
+
+  .consent-button {
+    flex: 1 1 0;
+  }
+}
