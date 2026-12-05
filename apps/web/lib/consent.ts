@@ -24,7 +24,7 @@ export const consentCookieName = "progmasoft_consent";
 export const consentMaxAge = 60 * 60 * 24 * 182;
 
 /** The Google Tag Manager container that holds the GA4 tag. */
-export const tagManagerContainer = "GTM-M7NT5HJC";
+export const tagManagerContainer = "GTM-TBS4SMR9";
 
 /** The hosts Google Analytics may run on: the public content of the site. */
 const analyticsHosts = new Set([
