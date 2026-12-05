@@ -15,7 +15,7 @@ export const deDE: PolicyMessages = {
       {
         heading: "Wer wir sind",
         paragraphs: [
-          "Progmasoft ist ein nicht kommerzielles Open-Source-Projekt, das von einer einzelnen Person betrieben wird. Es verkauft nichts und zeigt keine Werbung. Es betreibt progmasoft.com, Progmasoft Account, Progmasoft Credentials, die Progmasoft Console und die Progmasoft-Produktseiten, die auf diese Erklärung verweisen, und entscheidet, was mit den hier beschriebenen Daten geschieht. Schreiben Sie mit jeder Frage dazu an support@progmasoft.com.",
+          "Progmasoft ist ein nicht kommerzielles Open-Source-Projekt. Es verkauft nichts und zeigt keine Werbung. Es betreibt progmasoft.com, Progmasoft Account, Progmasoft Credentials, die Progmasoft Console und die Progmasoft-Produktseiten, die auf diese Erklärung verweisen. Die Person, die es betreibt, entscheidet, was mit den hier beschriebenen Daten geschieht. Schreiben Sie mit jeder Frage dazu an support@progmasoft.com.",
         ],
       },
       {

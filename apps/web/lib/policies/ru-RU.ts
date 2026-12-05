@@ -15,7 +15,7 @@ export const ruRU: PolicyMessages = {
       {
         heading: "Кто мы",
         paragraphs: [
-          "Progmasoft — некоммерческий проект с открытым исходным кодом, который ведёт один человек. Он ничего не продаёт и не показывает рекламу. Он обслуживает progmasoft.com, Progmasoft Account, Progmasoft Credentials, Progmasoft Console и сайты продуктов Progmasoft, которые ссылаются на эту политику, и решает, что делается с описанными здесь данными. С любым вопросом о ней пишите на support@progmasoft.com.",
+          "Progmasoft — некоммерческий проект с открытым исходным кодом. Он ничего не продаёт и не показывает рекламу. Он обслуживает progmasoft.com, Progmasoft Account, Progmasoft Credentials, Progmasoft Console и сайты продуктов Progmasoft, которые ссылаются на эту политику. Что делается с описанными здесь данными, решает человек, который ведёт проект. С любым вопросом о ней пишите на support@progmasoft.com.",
         ],
       },
       {

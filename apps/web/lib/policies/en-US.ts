@@ -15,7 +15,7 @@ export const enUS: PolicyMessages = {
       {
         heading: "Who we are",
         paragraphs: [
-          "Progmasoft is a non-commercial open-source project run by one person. It sells nothing and shows no advertising. It runs progmasoft.com, Progmasoft Account, Progmasoft Credentials, the Progmasoft Console and the Progmasoft product sites that link to this policy, and it decides what is done with the data described here. Write to support@progmasoft.com with any question about it.",
+          "Progmasoft is a non-commercial open-source project. It sells nothing and shows no advertising. It runs progmasoft.com, Progmasoft Account, Progmasoft Credentials, the Progmasoft Console and the Progmasoft product sites that link to this policy. The person who runs it decides what is done with the data described here. Write to support@progmasoft.com with any question about it.",
         ],
       },
       {
