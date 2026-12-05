@@ -84,3 +84,29 @@ test("the hosts where people sign in never ask and never load Google", async ({ 
   await page.waitForTimeout(500);
   expect(google).toStrictEqual([]);
 });
+
+for (const locale of ["en-US", "de-DE", "ru-RU", "fr-FR"]) {
+  test(`the answers fit their buttons in ${locale}`, async ({ page, context }) => {
+    await context.addCookies([
+      { name: "progmasoft_locale", value: locale, domain: ".progmasoft.com", path: "/" },
+    ]);
+    await watchGoogle(page);
+    await page.goto("http://progmasoft.com/");
+    const buttons = page.getByRole("dialog").locator(".consent-button");
+    await expect(buttons).toHaveCount(2);
+    const overflowing = await buttons.evaluateAll((elements) =>
+      elements
+        .map((element) => {
+          const style = getComputedStyle(element);
+          const inner =
+            element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const text = range.getBoundingClientRect().width;
+          return text > inner + 0.5 ? `${element.textContent} ${text.toFixed(1)} > ${inner.toFixed(1)}` : "";
+        })
+        .filter(Boolean),
+    );
+    expect(overflowing).toStrictEqual([]);
+  });
+}

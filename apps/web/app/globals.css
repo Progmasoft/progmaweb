@@ -1796,8 +1796,13 @@ textarea {
   gap: 10px;
 }
 
+/* The words of the answers run long in Russian and German, and a phone may
+   enlarge its text: they wrap rather than run past the edge of the button. */
 .consent-button {
   min-width: 120px;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .footer-link-button {
@@ -1823,12 +1828,14 @@ textarea {
     padding: 16px;
   }
 
-  .consent-actions,
-  .consent-button {
+  /* One answer above the other, each the full width: alike, and wide enough
+     for the longest words. */
+  .consent-actions {
     width: 100%;
+    flex-direction: column;
   }
 
   .consent-button {
-    flex: 1 1 0;
+    width: 100%;
   }
 }
