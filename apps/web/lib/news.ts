@@ -58,6 +58,16 @@ const sources: ArticleSource[] = [
           "Project files are compiled once and kept, so a command whose MODULE.csx and BUILD.csx did not change no longer starts the C# compiler: on a module of a dozen packages, a build with nothing to do went from about three seconds to under half a second. Every message can now be written as rich terminal output, plain lines for scripts, JSON lines or XML, with --message-format.",
         ],
       },
+      "en-AU": {
+        title: "Tazel 0.2.0 shares results through a remote cache",
+        summary:
+          "Builds take the results of actions from a cache that speaks Bazel's HTTP protocol, and readers accept only results signed with their key.",
+        body: [
+          "Tazel 0.2.0 takes the results of actions from a remote cache that speaks Bazel's HTTP protocol, such as bazel-remote, and gives it the results of the actions it runs. Keys do not depend on where the module is checked out, so two machines share their work. Before a result is used, every header the compiler found is checked by its digest and every file by its SHA-256. A cache that cannot be reached is reported once, and the build goes on.",
+          "Results can be signed. A writer signs each result with Ed25519, RSA-4096 or ML-DSA-65, and a reader takes only results signed with its key's algorithm and verified by that key. tazel cache keygen makes a pair.",
+          "Project files are compiled once and kept, so a command whose MODULE.csx and BUILD.csx did not change no longer starts the C# compiler: on a module of a dozen packages, a build with nothing to do went from about three seconds to under half a second. Every message can now be written as rich terminal output, plain lines for scripts, JSON lines or XML, with --message-format.",
+        ],
+      },
       "de-DE": {
         title: "Tazel 0.2.0 teilt Ergebnisse über einen entfernten Cache",
         summary:
@@ -96,6 +106,16 @@ const sources: ArticleSource[] = [
     release: "0.4.0",
     text: {
       "en-US": {
+        title: "Catch3 0.4.0 maps every test to the lines it runs",
+        summary:
+          "The Catch3 runner records coverage per test, and keeps secrets out of the processes it starts.",
+        body: [
+          "With --coverage=DIR, the Catch3 runner runs every test in a process of its own and keeps what each one reached: coverage.json maps each test to the lines it ran, and coverage.lcov holds the whole run. It reads LLVM source-based coverage from Clang and gcov from GCC.",
+          "Workers and the processes the runner starts no longer inherit environment variables whose names look like secrets, such as TOKEN, SECRET or PASSWORD. A test that needs one names it with --pass-env, or with pass-env in the project configuration.",
+          "Versions of Catch3 have three numbers again from this release on, MAJOR.MINOR.PATCH, as Semantic Versioning writes them. The repository tools are now C++17 programs run through Bazel.",
+        ],
+      },
+      "en-AU": {
         title: "Catch3 0.4.0 maps every test to the lines it runs",
         summary:
           "The Catch3 runner records coverage per test, and keeps secrets out of the processes it starts.",
@@ -190,6 +210,17 @@ interface NewsMessages {
 
 const newsMessages: Record<Locale, NewsMessages> = {
   "en-US": {
+    title: "News",
+    description: "Releases and announcements from Progmasoft.",
+    latest: "Latest news",
+    previous: "Previous articles",
+    next: "Next articles",
+    back: "All news",
+    notes: "Release notes",
+    product: "About {name}",
+    read: "Read the announcement",
+  },
+  "en-AU": {
     title: "News",
     description: "Releases and announcements from Progmasoft.",
     latest: "Latest news",

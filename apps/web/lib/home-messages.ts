@@ -121,6 +121,79 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       ],
     },
   },
+  "en-AU": {
+    navigation: {
+      technology: "News",
+      products: "Products",
+      developers: "Developers",
+    },
+    statement: {
+      lead: "Tools that turn source into running software.",
+      rest: "Progmasoft is an independent software organisation. We build them to do exactly what they say, to explain what they did, and to stay maintained for as long as people rely on them.",
+    },
+    feature: {
+      readMore: "Read more",
+      get: "Get {name}",
+      follow: "Source on GitHub",
+      label: "Products",
+      pause: "Pause the animation",
+      play: "Play the animation",
+    },
+    news: {
+      title: "News",
+      category: "Release",
+      product: "Product",
+      notes: "Release notes",
+      read: "Read the announcement",
+      all: "All news",
+    },
+    showcase: { title: "What we make", learnMore: "Learn more" },
+    lines: {
+      tazel: "Builds C, C++ and Zig. Redoes only what changed.",
+      catch3: "C++ tests that hunt for the failing case.",
+    },
+    principles: {
+      title: "How we work",
+      items: [
+        [
+          "Our mission",
+          "Make building software dependable, from the first command to the last release.",
+        ],
+        [
+          "Transparent, always",
+          "We say what we decided, what changed and why, before and after every release.",
+        ],
+        [
+          "Secure by default",
+          "Signed results, checked downloads, and settings that start safe rather than open.",
+        ],
+        [
+          "Made to last",
+          "Each release names what it was tested on, and earlier versions stay documented.",
+        ],
+      ],
+    },
+    contact: {
+      title: "Get in touch",
+      items: [
+        [
+          "Ask us anything",
+          "Questions, problems and ideas reach the people who build the software.",
+          "Write to us",
+        ],
+        [
+          "Report a vulnerability",
+          "Tell us privately; we answer, fix it and say what happened.",
+          "Security Policy",
+        ],
+        [
+          "Follow the work",
+          "Releases, issues and discussions of our public projects.",
+          "GitHub",
+        ],
+      ],
+    },
+  },
   "de-DE": {
     navigation: {
       technology: "Neuigkeiten",

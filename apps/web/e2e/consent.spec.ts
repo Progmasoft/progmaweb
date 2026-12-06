@@ -85,7 +85,7 @@ test("the hosts where people sign in never ask and never load Google", async ({ 
   expect(google).toStrictEqual([]);
 });
 
-for (const locale of ["en-US", "de-DE", "ru-RU", "fr-FR"]) {
+for (const locale of ["fr-FR", "en-US", "de-DE", "en-AU", "ru-RU"]) {
   test(`the answers fit their buttons in ${locale}`, async ({ page, context }) => {
     await context.addCookies([
       { name: "progmasoft_locale", value: locale, domain: ".progmasoft.com", path: "/" },

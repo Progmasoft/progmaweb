@@ -15,7 +15,7 @@ import {
   policyUrls,
   policyVersionWords,
 } from "@/lib/policies";
-import { getPolicyMessages } from "@/lib/policy-messages";
+import { getPolicyMessages, hasPolicyLanguage } from "@/lib/policy-messages";
 
 /** The path of a policy, and of one of its versions. */
 function pathOf(kind: PolicyKind, version?: PolicyVersion): string {
@@ -70,6 +70,7 @@ export async function PolicyPage({
   const next = shown === inEffect ? policyAfter(inEffect) : undefined;
   const isFuture = shown > inEffect;
   const linkVersion = version && version !== inEffect ? version : undefined;
+  const inFrench = !hasPolicyLanguage(locale, shown);
   return (
     <div className="pm-page">
       <SiteHeader locale={locale} />
@@ -98,10 +99,16 @@ export async function PolicyPage({
                 <a href={pathOf(kind)}>{words.inEffect}</a>
               </p>
             ) : null}
+            {inFrench ? (
+              <p className="pm-policy-version">{words.inFrench}</p>
+            ) : null}
           </div>
         </section>
         <section className="pm-section">
-          <article className="pm-shell pm-policy">
+          <article
+            className="pm-shell pm-policy"
+            lang={inFrench ? "fr-FR" : undefined}
+          >
             {policy.sections.map((section) => (
               <section key={section.heading}>
                 <h2>{section.heading}</h2>

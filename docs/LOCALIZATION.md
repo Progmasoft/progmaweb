@@ -3,14 +3,21 @@
 
 # Localization
 
-Every page of Progmaweb is published in four languages. All of them live in `apps/web/lib/localization.ts`.
+Every page of Progmaweb is published in the languages below, in the order the language menu lists them. All of them
+live in `apps/web/lib/localization.ts`.
 
 | Locale | Language |
 | --- | --- |
-| `en-US` | English |
-| `de-DE` | German |
-| `ru-RU` | Russian |
 | `fr-FR` | French |
+| `en-US` | English (United States) |
+| `de-DE` | German |
+| `en-AU` | English (Australia) |
+| `ru-RU` | Russian |
+
+`pt-BR`, `ko-KR` and `zu-ZA` follow, one language per change; the order of the menu is then `fr-FR`, `en-US`,
+`pt-BR`, `de-DE`, `ko-KR`, `zu-ZA`, `en-AU`, `ru-RU`.
+
+en-AU is written in Australian spelling (`-ise`, `licence` as the noun) and otherwise says what en-US says.
 
 Hebrew (`he-IL`) was published until 2026-11-18 and is retired. A link that still asks for it with `?lang=he-IL` is
 redirected for good (308) to the address without the parameter, and the cookie is set to `fr-FR`, the fallback. A browser that
@@ -25,8 +32,9 @@ For each request the server decides in this order (`apps/web/lib/locale.server.t
 
 1. **The visitor's choice.** A valid `progmasoft_locale` cookie always wins.
 2. **The browser.** Without that cookie the browser's first preference decides: the range of the `Accept-Language`
-   header with the highest quality, the order of the header breaking ties. If its primary language is published, the
-   page is in that language, so `de-AT` selects German. If not, the page is in the fallback, even when a published
+   header with the highest quality, the order of the header breaking ties. If that range is a published locale, such as
+   `en-AU`, the page is in it. Otherwise, if its primary language is published, the page is in that language, so
+   `de-AT` selects German and `en-GB` American English. If not, the page is in the fallback, even when a published
    language comes later in the header.
 3. **The fallback.** A browser whose first preference is not published, or that sends no `Accept-Language` at all, gets
    `fr-FR`.
@@ -37,6 +45,8 @@ Examples of the negotiation:
 | --- | --- |
 | `fr-CA,fr;q=0.9,en;q=0.8` | French |
 | `de-AT,de;q=0.9` | German |
+| `en-AU,en;q=0.9` | Australian English |
+| `en-GB,en;q=0.9` | American English |
 | `tr-TR,tr;q=0.9,de;q=0.5` | French, the fallback: the first preference, Turkish, is not published |
 | `tr-TR,tr;q=0.9,en-US;q=0.8` | French, for the same reason |
 | `tr-TR,tr;q=0.9` | French, the fallback |
@@ -96,3 +106,10 @@ The tests in `apps/web/tests/localization.test.mjs` enforce that
 
 Have a native speaker read the text before it is published. The French text has not had that review yet; see
 [Known limitations](LIMITATIONS.md).
+
+## Policies in a language added later
+
+The current version of the Privacy Policy and the Security Policy exists in every published language. A version
+published before a language was added is not translated afterwards: in that language its page shows the French text,
+which prevails over every translation, and says so above it (`hasPolicyLanguage` and `getPolicyMessages` in
+`apps/web/lib/policy-messages.ts`).

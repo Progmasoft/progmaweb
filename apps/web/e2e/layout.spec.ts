@@ -69,7 +69,7 @@ function smallControls(page: Page) {
 
 // Every page in every published language: German, Russian and French words
 // run longer than English ones and must fit as well.
-const locales = ["en-US", "de-DE", "ru-RU", "fr-FR"] as const;
+const locales = ["fr-FR", "en-US", "de-DE", "en-AU", "ru-RU"] as const;
 
 for (const locale of locales) {
   test.describe(locale, () => {

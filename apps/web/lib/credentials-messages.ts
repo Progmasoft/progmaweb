@@ -313,6 +313,185 @@ export const credentialsMessages: Record<Locale, CredentialsMessages> = {
       withdraw: "Withdraw",
     },
   },
+  "en-AU": {
+    metadata: {
+      home: "Progmasoft OAuth",
+      signIn: "Sign in to Progmasoft OAuth",
+      portal: "OAuth 2.1 tokens",
+      newToken: "New token",
+      application: "Application",
+      consent: "Allow access",
+      allowed: "Allowed applications",
+    },
+    common: {
+      product: "Progmasoft OAuth",
+      developers: "OAuth 2.1 tokens",
+      console: "Console",
+      allowedApplications: "Allowed applications",
+      organization: "Progmasoft",
+      back: "Back",
+      signIn: "Sign in",
+      signOut: "Sign out",
+      signedInAs: "Signed in as {name}.",
+      signInRequired:
+        "Sign in to your Progmasoft account to manage the tokens of your applications.",
+      signInAccount: "Sign in to Progmasoft",
+      loading: "Loading…",
+      unreachable: "Progmasoft OAuth could not be reached. Try again.",
+      notFound: "No application of yours has this client identifier.",
+    },
+    home: {
+      eyebrow: "OAuth 2.1 · OpenID Connect",
+      title: "Sign in with Progmasoft",
+      description:
+        "Let people sign in to your application with their Progmasoft account. Any developer can make a token.",
+      signedOut:
+        "Sign in to make OAuth 2.1 tokens for your applications or to review the applications you have allowed.",
+      developersText: "Make and manage the tokens of your applications.",
+      allowedText: "See and withdraw what applications may do for you.",
+      discovery: "Discovery document",
+    },
+    signIn: {
+      eyebrow: "Progmasoft OAuth",
+      title: "Sign in to Progmasoft",
+      description:
+        "Use your Progmasoft account. This sign-in stays on credentials.progmasoft.com; applications never see your password.",
+      email: "Email address",
+      password: "Password",
+      submit: "Sign in",
+      working: "Signing in…",
+      failed: "The email address or the password is not right.",
+      noAccount: "No account yet?",
+      createAccount: "Create a Progmasoft account",
+    },
+    overview: {
+      eyebrow: "Progmasoft Console",
+      title: "Build on Progmasoft",
+      description:
+        "Manage how your applications use Progmasoft: sign-in with Progmasoft accounts today, more Progmasoft services as they open.",
+      credentialsText:
+        "Tokens of your applications: web, single-page, desktop, mobile and service.",
+      allowedText: "Applications that may act for your own account.",
+      docs: "Developer guide",
+      docsText: "Flows, scopes, consent and limits of Progmasoft OAuth.",
+    },
+    portal: {
+      eyebrow: "Developers",
+      title: "OAuth 2.1 tokens",
+      description:
+        "Each token is one application: its client identifier, its secret if its type has one, and where people return after signing in.",
+      newToken: "New token",
+      empty: "You have no token yet.",
+      limit: "An account can have {count} tokens.",
+      endpoints:
+        "Applications that sign people in use the authorisation code flow with PKCE (S256). The discovery document lists every endpoint.",
+    },
+    kinds: {
+      chooseTitle: "New token",
+      chooseDescription:
+        "The type decides how the application proves itself and where Progmasoft OAuth may send people back. It cannot change later.",
+      label: "Application type",
+      web: {
+        title: "Web application",
+        description:
+          "A site with a server. Authorisation code flow with PKCE, and a client secret the server keeps.",
+      },
+      spa: {
+        title: "Single-page application",
+        description:
+          "A browser application without a server, such as React or Vue. Authorisation code flow with PKCE, no secret; the token endpoint answers its origin.",
+      },
+      desktop: {
+        title: "Desktop application",
+        description:
+          "A desktop or command-line program. Authorisation code flow with PKCE, no secret; returns through a loopback address or a private-use scheme.",
+      },
+      mobile: {
+        title: "Mobile application",
+        description:
+          "An iOS or Android application. Authorisation code flow with PKCE, no secret; returns through a private-use scheme or a claimed https:// address.",
+      },
+      service: {
+        title: "Service",
+        description:
+          "A server that acts as itself, not for a person. Client credentials grant with a client secret; no account scope and no sign-in page.",
+      },
+    },
+    form: {
+      name: "Name",
+      homepage: "Homepage (optional)",
+      redirectUris: "Redirection addresses, one per line",
+      postLogoutRedirectUris:
+        "Addresses after sign-out (optional), one per line",
+      scopes: "Scopes the application may request",
+      scopesNote:
+        "openid is always available. Each person still decides on the consent page.",
+      serviceNote:
+        "A service asks /connect/token with grant_type=client_credentials and its secret. The token names the application itself and carries no account scope.",
+      create: "Create",
+      save: "Save",
+      saved: "The application was saved.",
+      working: "Saving…",
+      hints: {
+        web: "https:// addresses; http:// only for a loopback address during development.",
+        spa: "https:// addresses of the application; http:// only for a loopback address during development. The token endpoint answers the origins of these addresses.",
+        desktop:
+          "http:// with a loopback address (http://127.0.0.1:8400/callback), or a private-use scheme (com.example.app:/callback).",
+        mobile:
+          "A private-use scheme (com.example.app:/callback), or an https:// address the app claims.",
+        service: "",
+      },
+    },
+    details: {
+      clientId: "Client identifier",
+      clientSecret: "Client secret",
+      created: "Created {date}",
+      copyNow:
+        "Copy the secret now. It is stored only as a hash and is never shown again; if it is lost, make a new one.",
+      noSecret: "This type has no secret: it proves itself with PKCE only.",
+      secretHeading: "Secret",
+      rotate: "Make a new client secret",
+      rotateNote: "The old secret stops working at once.",
+      deleteHeading: "Delete",
+      deleteNote:
+        "Deleting the application ends every authorisation and token it holds.",
+      delete: "Delete the application",
+      confirmDelete: "Delete this application and end all of its tokens?",
+      tokenCreated: "Token created",
+      newSecret: "New client secret",
+    },
+    scopes: {
+      account: "Know which Progmasoft account you use.",
+      profile: "Read your Progmasoft account name.",
+      email: "Read the email address you sign in and registered with.",
+      offline_access:
+        "Keep this access when you are not using the application.",
+    },
+    consent: {
+      eyebrow: "Progmasoft OAuth",
+      title: "Allow {name}?",
+      wants: "{name} wants to:",
+      registeredBy: "Registered by {owner}.",
+      returnTo: "You will be sent back to {origin}.",
+      signedInAs: "Signed in as {name}.",
+      withdrawLater:
+        "You can withdraw this at any time under Allowed applications.",
+      allow: "Allow",
+      deny: "Deny",
+      invalid:
+        "This request does not name a registered application, address and scopes. Go back to the application and try again.",
+    },
+    allowed: {
+      eyebrow: "Your account",
+      title: "Allowed applications",
+      description:
+        "Withdrawing ends the application's access and refresh tokens at once; it will have to ask you again.",
+      empty: "You have not allowed any application.",
+      since: "Since {date}",
+      deleted: "A deleted application",
+      withdraw: "Withdraw",
+    },
+  },
   "de-DE": {
     metadata: {
       home: "Progmasoft OAuth",
