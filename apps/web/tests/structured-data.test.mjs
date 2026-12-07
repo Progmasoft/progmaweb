@@ -50,7 +50,7 @@ test("every project has its data in every language", () => {
 
 test("a released project names its version", () => {
   expect(productData("catch3", "en-US").creativeWorkStatus).toBe("Released");
-  expect(productData("tazel", "en-US").version).toBe("0.6.0");
+  expect(productData("tazel", "en-US").version).toBe("0.7.0");
 });
 
 test("the catalog lists every project in order", () => {
@@ -87,7 +87,7 @@ test("llms.txt lists every project with its facts and names no former project", 
       `${slug} license`,
     ).toBeTruthy();
   }
-  expect(text.includes("latest release 0.6.0")).toBeTruthy();
+  expect(text.includes("latest release 0.7.0")).toBeTruthy();
   expect(text.includes("latest release 0.5.0")).toBeTruthy();
   for (const word of [/\bTala\b/, /\bXide\b/, /\bTalac\b/, /\bX#/]) {
     expect(!word.test(text), String(word)).toBeTruthy();
