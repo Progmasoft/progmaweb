@@ -177,6 +177,100 @@ export const catalogMessages: Record<Locale, CatalogMessages> = {
       },
     },
   },
+  "en-AU": {
+    metadataTitle: "Products",
+    metadataDescription:
+      "The projects of Progmasoft: Tazel and Catch3, by category, language and status.",
+    eyebrow: "Progmasoft projects",
+    title: "Products",
+    description:
+      "Every project of Progmasoft, with what it is, the language it is written in, where it stands and where it lives. Search them, or browse by category, by language or by release.",
+    site: "Visit the site",
+    source: "Source code",
+    issues: "Issues",
+    features: "What it does",
+    featuresPlanned: "What it is being built to do",
+    back: "All projects",
+    stats: {
+      projects: "Projects",
+      released: "Released",
+      development: "In development",
+      languages: "Languages",
+    },
+    search: {
+      label: "Search the projects",
+      placeholder: "Name or keyword",
+      category: "Category",
+      language: "Language",
+      status: "Status",
+      any: "Any",
+      submit: "Search",
+      reset: "Clear",
+      results: "{count} project(s)",
+      none: "No project matches this search.",
+    },
+    views: {
+      label: "Browse",
+      all: "All projects",
+      categories: "By category",
+      languages: "By language",
+      releases: "Releases",
+    },
+    table: {
+      name: "Project",
+      category: "Category",
+      language: "Language",
+      status: "Status",
+      release: "Latest release",
+    },
+    facts: {
+      status: "Status",
+      category: "Category",
+      language: "Language",
+      license: "Licence",
+      release: "Latest release",
+      started: "Started",
+      none: "None yet",
+    },
+    statuses: { released: "Released", development: "In development" },
+    categories: {
+      build: "Build system",
+      testing: "Testing",
+    },
+    categoriesTitle: "Projects by category",
+    categoriesDescription: "What each project is for.",
+    languagesTitle: "Projects by language",
+    languagesDescription: "The language each project is written in.",
+    releasesTitle: "Releases",
+    releasesDescription:
+      "The latest release of every project that has one, newest first.",
+    latestReleases: "Latest releases",
+    noReleases: "No releases yet.",
+    products: {
+      tazel: {
+        tagline: "Builds C, C++, Objective-C, Objective-C++ and Zig.",
+        description:
+          "Tazel reads a module from MODULE.csx and one BUILD.csx per package, compiles each translation unit on its own and builds again only what changed.",
+        features: [
+          "C# project files, MODULE.csx and BUILD.csx, with labels such as //app:greeter",
+          "Clang, GCC and zig from the machine, or toolchains declared as in Bazel",
+          "Incremental per action, by the content of every input",
+          "Tests, coverage, and custom commands in a MicroVM sandbox",
+        ],
+      },
+      catch3: {
+        tagline: "C++ testing beyond assertions.",
+        description:
+          "Catch3 keeps Catch2 compatibility and adds a runner of its own, property tests, mocks, snapshots and structured results.",
+        features: [
+          "Catch2-compatible tests",
+          "Property, stateful and metamorphic tests with shrinking",
+          "Text snapshots and JUnit-style XML results",
+          "Its own runner with parallel workers, retries, history and per-test coverage, and mocks",
+        ],
+      },
+    },
+  },
   "de-DE": {
     metadataTitle: "Produkte",
     metadataDescription:

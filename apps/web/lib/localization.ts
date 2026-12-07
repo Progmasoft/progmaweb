@@ -1,7 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export const supportedLocales = ["en-US", "de-DE", "ru-RU", "fr-FR"] as const;
+/**
+ * The published languages, in the order the language menu lists them. The
+ * order is a decision of the project and follows no alphabet.
+ */
+export const supportedLocales = [
+  "fr-FR",
+  "en-US",
+  "de-DE",
+  "en-AU",
+  "ru-RU",
+] as const;
 export type Locale = (typeof supportedLocales)[number];
 
 /** The language of a visitor whose browser asks for none that is published. */
@@ -13,10 +23,11 @@ export function isLocale(value: string | undefined): value is Locale {
 
 /** Each language named in that language, as a language menu shows it. */
 export const localeNames: Record<Locale, string> = {
-  "en-US": "English",
-  "de-DE": "Deutsch",
-  "ru-RU": "Русский",
   "fr-FR": "Français",
+  "en-US": "English (US)",
+  "de-DE": "Deutsch",
+  "en-AU": "English (Australia)",
+  "ru-RU": "Русский",
 };
 
 /**
@@ -41,7 +52,8 @@ export function languageRequest(
   return undefined;
 }
 
-// Primary language subtags and the published locale each one selects.
+// Primary language subtags and the published locale each one selects when the
+// whole tag is not published itself.
 const localeByLanguage = new Map<string, Locale>([
   ["en", "en-US"],
   ["de", "de-DE"],
@@ -55,9 +67,11 @@ const localeByLanguage = new Map<string, Locale>([
  * The argument is an `Accept-Language` header: a list of language ranges,
  * each with an optional quality. Only the visitor's first preference counts:
  * the range with the highest quality, the order of the header breaking ties.
- * When its primary language is published, that locale is chosen, so `de-AT`
- * gives German; otherwise the fallback is, even when a published language
- * comes later in the list, as English does in `tr-TR,tr;q=0.9,en-US;q=0.8`.
+ * When the range is a published locale, such as `en-AU`, that locale is
+ * chosen; otherwise, when its primary language is published, the locale of
+ * that language is, so `de-AT` gives German and `en-GB` American English;
+ * otherwise the fallback is, even when a published language comes later in
+ * the list, as English does in `tr-TR,tr;q=0.9,en-US;q=0.8`.
  * A missing header, `*`, and ranges refused with quality zero or with a
  * malformed quality give the fallback or are passed over. The header comes
  * from the browser and is not trusted, so only its beginning is read.
@@ -84,6 +98,10 @@ export function negotiateLocale(acceptLanguage: string | null): Locale {
       firstQuality = quality;
     }
   }
+  const exact = supportedLocales.find(
+    (locale) => locale.toLowerCase() === first.toLowerCase(),
+  );
+  if (exact) return exact;
   const language = first.split("-", 1)[0] ?? "";
   return localeByLanguage.get(language.toLowerCase()) ?? fallbackLocale;
 }
@@ -184,10 +202,170 @@ export const messages = {
       landingDescription:
         "Your account keeps profile, authentication, and service access under a dedicated security boundary.",
       identity: [
+        ["Account name", "Your durable public identity"],
+        ["Email", "Recovery and security notices"],
+        ["Session", "Secure, revocable browser access"],
+      ],
+      features: [
         [
-          "Account name",
-          "Your durable public identity",
+          "Deliberate security",
+          "Passwords are hashed server-side and session tokens are stored only as digests.",
         ],
+        [
+          "Predictable names",
+          "Canonical account names prevent ambiguous URLs and case-only impersonation.",
+        ],
+        [
+          "Service boundaries",
+          "Products request explicit account access instead of sharing hidden application state.",
+        ],
+      ],
+      loginEyebrow: "Progmasoft account",
+      loginTitle: "Sign in securely.",
+      loginDescription:
+        "Continue to your account dashboard and connected services.",
+      registerEyebrow: "Create an identity",
+      registerTitle: "Start with a durable account.",
+      registerDescription:
+        "Choose the name used in your Progmasoft account URL.",
+      recoveryEyebrow: "Account support",
+      recoveryTitle: "Recover your account.",
+      recoveryDescription:
+        "Use the verified support channel when you can no longer sign in.",
+      recoveryPanelEyebrow: "Account recovery",
+      recoveryPanelTitle: "Regain access safely",
+      recoveryPanelDescription:
+        "Automated password recovery is not available during the initial account-system rollout. Contact Progmasoft support from the email address registered to your account so ownership can be verified.",
+      recoveryEmailSubject: "Progmasoft account recovery",
+      contactSupport: "Contact support",
+      rememberedPassword: "Remembered your password?",
+      returnToSignIn: "Return to sign in",
+    },
+    auth: {
+      createHeading: "Create your account",
+      loginHeading: "Welcome back",
+      createDescription:
+        "Use one Progmasoft identity across supported services.",
+      loginDescription:
+        "Sign in with the email address attached to your Progmasoft account.",
+      accountName: "Account name",
+      accountHint:
+        "Use 8–128 ASCII letters or digits and begin with an uppercase letter.",
+      email: "Email address",
+      password: "Password",
+      forgotPassword: "Forgot password?",
+      passwordHint:
+        "Use at least 12 characters. Long passphrases are supported.",
+      confirmPassword: "Confirm password",
+      show: "Show",
+      hide: "Hide",
+      working: "Working…",
+      create: "Create account",
+      signIn: "Sign in",
+      or: "or",
+      google: "Continue with Google",
+      already: "Already have an account?",
+      newUser: "New to Progmasoft?",
+      createLink: "Create an account",
+      mismatch: "The password confirmation does not match.",
+      unreachable:
+        "The account service is temporarily unreachable. Try again shortly.",
+      missingName: "The server did not return an account name.",
+      unreadableName: "The Account name field could not be read.",
+      requestFailed: "The request could not be completed.",
+      googleSignInFailed: "Google sign-in could not be completed. Try again.",
+      googleAccountNameRequired:
+        "Choose an Account name before continuing with Google.",
+      googleAccountNameUnavailable:
+        "That Account name is unavailable. Choose another name.",
+      googleInvalidAccountName:
+        "Use a valid Account name before continuing with Google.",
+      googlePoliciesRequired:
+        "Accept the Privacy Policy and the Security Policy before continuing with Google.",
+      consentStart: "I have read and accept the ",
+      consentPrivacy: "Privacy Policy",
+      consentMiddle: " and the ",
+      consentSecurity: "Security Policy",
+      consentEnd: ".",
+      consentRequired:
+        "Accept the Privacy Policy and the Security Policy to create an account.",
+    },
+    dashboard: {
+      loading: "Loading account…",
+      loadFailed: "The dashboard could not be loaded.",
+      unreachable: "The account service is temporarily unreachable.",
+      navigation: "Dashboard navigation",
+      overview: "Overview",
+      security: "Security",
+      signOut: "Sign out",
+      eyebrow: "Account overview",
+      welcome: "Welcome",
+      description: "Manage the identity used by Progmasoft services.",
+      profile: "Profile",
+      identity: "Account identity",
+      accountName: "Account name",
+      email: "Email",
+      created: "Created",
+      passwordSessions: "Password and sessions",
+      securityDescription:
+        "Your browser uses an HttpOnly secure session cookie. Session secrets are never stored as plaintext.",
+      changePassword: "Change password",
+    },
+  },
+  "en-AU": {
+    metadata: {
+      homeTitle: "Progmasoft",
+      homeDescription:
+        "Progmasoft makes build systems, testing tools, an agentic IDE and data infrastructure for developers.",
+      accountTitle: "Account",
+      accountDescription: "Access and manage your Progmasoft account.",
+      loginTitle: "Sign in",
+      registerTitle: "Create account",
+      recoveryTitle: "Recover your account",
+      recoveryDescription: "Get help regaining access to a Progmasoft account.",
+      dashboardTitle: "Dashboard",
+    },
+    navigation: {
+      primary: "Primary navigation",
+      organization: "Organisation",
+      products: "Products",
+      principles: "Principles",
+      account: "Account",
+      dashboard: "Dashboard",
+      signIn: "Sign in",
+      createAccount: "Create account",
+      menu: "Menu",
+      closeMenu: "Close the menu",
+      theme: "Theme",
+      light: "Light",
+      dark: "Dark",
+      language: "Language",
+    },
+    notFound: {
+      title: "We are sorry, the page you requested cannot be found.",
+      text: "The address may be misspelled, or the page you are looking for is no longer available.",
+      pageTitle: "Page not found",
+    },
+    footer: {
+      products: "Products",
+      openSource: "Open source",
+      organization: "Organisation",
+      support: "Support",
+      websiteSource: "Website source",
+    },
+    account: {
+      securityLabel: "Account security properties",
+      trust: [
+        "Secure session cookie",
+        "Server-side password hashing",
+        "Rate-limited authentication",
+      ],
+      landingEyebrow: "Progmasoft account",
+      landingTitle: "One clear identity for every supported service.",
+      landingDescription:
+        "Your account keeps profile, authentication, and service access under a dedicated security boundary.",
+      identity: [
+        ["Account name", "Your durable public identity"],
         ["Email", "Recovery and security notices"],
         ["Session", "Secure, revocable browser access"],
       ],
@@ -351,10 +529,7 @@ export const messages = {
       landingDescription:
         "Ihr Konto hält Profil, Authentifizierung und Dienstzugriff in einem eigenen Sicherheitsbereich.",
       identity: [
-        [
-          "Kontoname",
-          "Ihre beständige öffentliche Identität",
-        ],
+        ["Kontoname", "Ihre beständige öffentliche Identität"],
         ["E-Mail", "Wiederherstellungs- und Sicherheitshinweise"],
         ["Sitzung", "Sicherer, widerrufbarer Browserzugriff"],
       ],
@@ -522,10 +697,7 @@ export const messages = {
       landingDescription:
         "Аккаунт хранит профиль, аутентификацию и доступ к сервисам в отдельном контуре безопасности.",
       identity: [
-        [
-          "Имя аккаунта",
-          "Ваше постоянное публичное имя",
-        ],
+        ["Имя аккаунта", "Ваше постоянное публичное имя"],
         ["Эл. почта", "Восстановление и уведомления безопасности"],
         ["Сеанс", "Защищённый отзываемый доступ из браузера"],
       ],
@@ -691,10 +863,7 @@ export const messages = {
       landingDescription:
         "Votre compte place le profil, l’authentification et l’accès aux services derrière une frontière de sécurité dédiée.",
       identity: [
-        [
-          "Nom de compte",
-          "Votre identité publique durable",
-        ],
+        ["Nom de compte", "Votre identité publique durable"],
         ["E-mail", "Récupération et avis de sécurité"],
         ["Session", "Accès navigateur sécurisé et révocable"],
       ],

@@ -72,6 +72,36 @@ export const legalMessages: Record<Locale, LegalMessages> = {
       },
     ],
   },
+  "en-AU": {
+    title: "Legal notice",
+    description: "Who publishes the Progmasoft sites and who hosts them.",
+    sections: [
+      {
+        heading: "Publisher",
+        lines: [
+          "Progmasoft, a non-commercial open-source project, published by the person who runs it.",
+          "Contact: support@progmasoft.com",
+          "As a non-professional publisher, the publisher has given its identity to the hosting providers, as French law no. 2004-575 of 21 June 2004 (LCEN) allows.",
+        ],
+      },
+      {
+        heading: "Hosting",
+        lines: [
+          ...hostingDunyam,
+          "Phone: 444 25 24 (from Türkiye)",
+          ...contabo,
+          "Commercial register: Amtsgericht München, HRB 180722; fax +49 89 216 658 62",
+        ],
+      },
+      { heading: "Delivery network", lines: cloudflare },
+      {
+        heading: "Personal data",
+        lines: [
+          "How Progmasoft uses personal data is described in the Privacy Policy, and how it protects the sites in the Security Policy.",
+        ],
+      },
+    ],
+  },
   "de-DE": {
     title: "Impressum",
     description: "Wer die Progmasoft-Seiten herausgibt und wer sie hostet.",

@@ -15,7 +15,14 @@ import {
 import { homeMessages } from "../lib/home-messages.ts";
 
 test("only the published locales are accepted", () => {
-  expect(supportedLocales).toStrictEqual(["en-US", "de-DE", "ru-RU", "fr-FR"]);
+  expect(supportedLocales).toStrictEqual([
+    "fr-FR",
+    "en-US",
+    "de-DE",
+    "en-AU",
+    "ru-RU",
+  ]);
+  expect(isLocale("en-AU")).toBe(true);
   expect(isLocale("en-US")).toBe(true);
   expect(isLocale("de-DE")).toBe(true);
   expect(isLocale("ru-RU")).toBe(true);
@@ -27,6 +34,8 @@ test("only the published locales are accepted", () => {
     "he",
     "he-IL",
     "en-us",
+    "en-au",
+    "en-GB",
     "tr-TR",
     "",
     undefined,
@@ -223,6 +232,11 @@ test("the browser preference selects the language when nothing was chosen", asyn
     // A browser that prefers no published language gets the fallback.
     ["tr-TR,tr;q=0.9", "fr-FR"],
     ["en-GB", "en-US"],
+    // A published locale is chosen by its whole tag, in any case.
+    ["en-AU,en;q=0.9", "en-AU"],
+    ["en-au", "en-AU"],
+    ["en-US,en-AU;q=0.9", "en-US"],
+    ["en", "en-US"],
     // Quality decides, not position.
     ["en;q=0.3,ru;q=0.9", "ru-RU"],
     // The first of equally preferred languages wins.
