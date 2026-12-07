@@ -1644,9 +1644,24 @@ textarea {
 .preference-controls select {
   border-color: var(--line);
   border-radius: 999px;
+  padding: 6px 12px;
   background: transparent;
   color: var(--ink-950);
   font-weight: 500;
+}
+
+.preference-controls button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.preference-controls .theme-icon {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.preference-controls select {
+  padding-inline: 12px 14px;
 }
 
 .preference-controls button:hover,
@@ -1744,62 +1759,68 @@ textarea {
   }
 }
 
-/* The analytics prompt (components/ConsentManager.tsx): a panel at the foot of
-   the window that leaves the page usable. Its two answers look alike, so
-   refusing is as easy as accepting. */
+/* The analytics prompt (components/ConsentManager.tsx): a compact bar at the
+   foot of the window that leaves the page usable. Its two answers look alike,
+   so refusing is as easy as accepting. */
 .consent {
   position: fixed;
-  inset: auto 16px 16px;
+  inset: auto 12px 12px;
   z-index: 60;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  max-width: 960px;
+  gap: 10px 16px;
+  max-width: 1080px;
   margin-inline: auto;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  padding: 20px 22px;
+  padding: 12px 16px;
   background: var(--surface);
   color: var(--ink-800);
   box-shadow: var(--shadow-md);
 }
 
 .consent-body {
-  flex: 1 1 420px;
+  flex: 1 1 360px;
   min-width: 0;
-}
-
-.consent h2 {
-  margin: 0 0 8px;
-  font-size: 18px;
 }
 
 .consent p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.consent-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 }
 
 .consent-preferences {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  margin-top: 12px;
+}
+
+.consent-preferences .preference-controls {
+  padding-left: 0;
 }
 
 .consent-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* The words of the answers run long in Russian and German, and a phone may
    enlarge its text: they wrap rather than run past the edge of the button. */
 .consent-button {
-  min-width: 120px;
+  min-height: 34px;
+  min-width: 96px;
+  padding: 6px 14px;
+  font-size: 13px;
   white-space: normal;
   text-align: center;
   overflow-wrap: anywhere;
@@ -1825,17 +1846,32 @@ textarea {
 @media (width <= 520px) {
   .consent {
     inset: auto 8px 8px;
-    padding: 16px;
+    padding: 12px;
   }
 
-  /* One answer above the other, each the full width: alike, and wide enough
-     for the longest words. */
-  .consent-actions {
+  .consent-controls {
     width: 100%;
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent-preferences .preference-controls {
+    width: 100%;
+  }
+
+  .consent-preferences .preference-controls select {
+    flex: 1 1 auto;
+  }
+
+  /* Equal-width answers side by side to keep the bar compact on phones. */
+  .consent-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .consent-button {
     width: 100%;
+    min-width: 0;
   }
 }

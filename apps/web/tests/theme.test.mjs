@@ -47,15 +47,19 @@ function boot({
       written.push(value);
     },
   };
+  const removed = [];
   const localStorage = {
     getItem: (name) => (name === "progmasoft_theme" ? stored : null),
+    removeItem: (name) => {
+      removed.push(name);
+    },
   };
   vm.runInNewContext(themeBootstrap, {
     document,
     localStorage,
     location: { hostname: host, protocol },
   });
-  return { theme: root.dataset.theme, scheme: root.style.colorScheme, written };
+  return { theme: root.dataset.theme, scheme: root.style.colorScheme, written, removed };
 }
 
 test("the page starts in the theme of the cookie", () => {
@@ -63,24 +67,26 @@ test("the page starts in the theme of the cookie", () => {
     theme: "dark",
     scheme: "dark",
     written: [],
+    removed: [],
   });
 });
 
-test("a choice of an earlier version moves from localStorage into the shared cookie", () => {
+test("a choice of an earlier version moves from localStorage into the shared cookie and removes the stale entry", () => {
   const result = boot({ stored: "dark" });
   expect(result.theme).toBe("dark");
   expect(result.written).toStrictEqual([
     themeCookie("dark", "account.progmasoft.com", true),
   ]);
+  expect(result.removed).toStrictEqual(["progmasoft_theme"]);
   expect(
     boot({ stored: "light", host: "localhost", protocol: "http:" }).written,
   ).toStrictEqual([themeCookie("light", "localhost", false)]);
 });
 
-test("the cookie wins over localStorage, and light is the default", () => {
-  expect(boot({ cookie: "progmasoft_theme=light", stored: "dark" }).theme).toBe(
-    "light",
-  );
+test("the cookie wins over localStorage, cleans stale localStorage, and light is the default", () => {
+  const withStale = boot({ cookie: "progmasoft_theme=light", stored: "dark" });
+  expect(withStale.theme).toBe("light");
+  expect(withStale.removed).toStrictEqual(["progmasoft_theme"]);
   expect(boot({}).theme).toBe("light");
   expect(boot({ stored: "blue" }).theme).toBe("light");
 });

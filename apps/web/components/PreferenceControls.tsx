@@ -137,7 +137,25 @@ export function PreferenceControls({
         aria-label={labels.theme}
         title={labels.theme}
       >
-        <span aria-hidden="true">{theme === "light" ? "◐" : "◑"}</span>
+        <svg
+          className="theme-icon"
+          viewBox="0 0 16 16"
+          width="14"
+          height="14"
+          aria-hidden="true"
+        >
+          {theme === "light" ? (
+            <path
+              fill="currentColor"
+              d="M6.2 2.1a6 6 0 1 0 7.7 7.7A5 5 0 0 1 6.2 2.1Z"
+            />
+          ) : (
+            <path
+              fill="currentColor"
+              d="M8 1.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 1.5Zm0 10.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 12ZM1.5 8a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1A.75.75 0 0 1 1.5 8Zm10.5 0a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1A.75.75 0 0 1 12 8ZM8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
+            />
+          )}
+        </svg>
         <span>{theme === "light" ? labels.dark : labels.light}</span>
       </button>
       <select

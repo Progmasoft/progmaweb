@@ -66,6 +66,11 @@ export const themeBootstrap = `(() => {
         document.cookie = "progmasoft_theme=" + theme + "; Path=/; Max-Age=31536000; SameSite=Lax" +
           (shared ? "; Domain=.progmasoft.com" : "") + (location.protocol === "https:" ? "; Secure" : "");
       }
+      if (stored !== null) {
+        localStorage.removeItem("progmasoft_theme");
+      }
+    } else if (localStorage.getItem("progmasoft_theme") !== null) {
+      localStorage.removeItem("progmasoft_theme");
     }
     theme = theme || "light";
     document.documentElement.dataset.theme = theme;
