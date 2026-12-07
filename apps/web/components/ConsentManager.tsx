@@ -37,10 +37,28 @@ let loaded = false;
 /** The event the prompt sends when the answer changes in this tab. */
 const consentChangeEvent = "progmasoft-consent-change";
 
+/** Cross-tab channel for propagating consent changes immediately on the same origin. */
+const consentChannelName = "progmasoft-consent";
+
 function subscribe(onChange: () => void) {
   window.addEventListener(consentChangeEvent, onChange);
+  const onVisible = () => {
+    if (document.visibilityState === "visible") {
+      onChange();
+    }
+  };
+  window.addEventListener("focus", onChange);
+  document.addEventListener("visibilitychange", onVisible);
+  let channel: BroadcastChannel | null = null;
+  if (typeof BroadcastChannel !== "undefined") {
+    channel = new BroadcastChannel(consentChannelName);
+    channel.addEventListener("message", onChange);
+  }
   return () => {
     window.removeEventListener(consentChangeEvent, onChange);
+    window.removeEventListener("focus", onChange);
+    document.removeEventListener("visibilitychange", onVisible);
+    channel?.close();
   };
 }
 
@@ -104,6 +122,38 @@ function removeAnalyticsCookies() {
   }
 }
 
+/** Immediately revokes Google Consent Mode and tears down analytics cookies in this tab. */
+function revokeTagManager() {
+  const layer = (window.dataLayer = window.dataLayer ?? []);
+  layer.push(
+    Reflect.apply(argumentsOf, undefined, [
+      "consent",
+      "update",
+      {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      },
+    ]) as IArguments,
+  );
+  removeAnalyticsCookies();
+}
+
+/** Broadcasts a consent change to other open tabs on the same origin. */
+function broadcastConsent(consent: Consent) {
+  if (typeof BroadcastChannel === "undefined") {
+    return;
+  }
+  try {
+    const channel = new BroadcastChannel(consentChannelName);
+    channel.postMessage(consent);
+    channel.close();
+  } catch {
+    // Ignore when BroadcastChannel is unavailable in restricted contexts.
+  }
+}
+
 /**
  * The prompt that asks whether Google Analytics may run, shown on the public
  * hosts when the visitor has not answered, and again from the footer link.
@@ -117,6 +167,9 @@ export function ConsentManager({ locale, nonce, messages, labels }: ConsentManag
   useEffect(() => {
     if (current === "granted") {
       loadTagManager(nonce);
+    } else if (current === "denied" && (loaded || analyticsCookieNames(document.cookie).length > 0)) {
+      revokeTagManager();
+      location.reload();
     }
   }, [current, nonce]);
 
@@ -133,11 +186,12 @@ export function ConsentManager({ locale, nonce, messages, labels }: ConsentManag
   function answer(consent: Consent) {
     document.cookie = consentCookie(consent, location.hostname, location.protocol === "https:");
     setReopened(false);
+    broadcastConsent(consent);
     window.dispatchEvent(new Event(consentChangeEvent));
     if (consent === "denied" && (loaded || analyticsCookieNames(document.cookie).length > 0)) {
-      // A refusal after an acceptance: the cookies go, and the page loads
-      // again without the tag that is already running.
-      removeAnalyticsCookies();
+      // A refusal after an acceptance: update consent state, remove cookies,
+      // and reload without the tag that is already running.
+      revokeTagManager();
       location.reload();
     }
   }
@@ -147,30 +201,30 @@ export function ConsentManager({ locale, nonce, messages, labels }: ConsentManag
     return null;
   }
   return (
-    <section className="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text">
+    <section className="consent" role="dialog" aria-label={messages.title} aria-describedby="consent-text">
       <div className="consent-body">
-        <h2 id="consent-title">{messages.title}</h2>
         <p id="consent-text">
           {messages.text} <a href={policyUrls.privacy}>{messages.more}</a>
         </p>
+      </div>
+      <div className="consent-controls">
         {firstVisit ? (
-          <div className="consent-preferences">
-            <p>{messages.preferences}</p>
+          <div className="consent-preferences" aria-label={messages.preferences}>
             <PreferenceControls locale={locale} labels={labels} />
           </div>
         ) : null}
-      </div>
-      <div className="consent-actions">
-        <button type="button" className="button consent-button" onClick={() => {
-            answer("denied");
-          }}>
-          {messages.reject}
-        </button>
-        <button type="button" className="button consent-button" onClick={() => {
-            answer("granted");
-          }}>
-          {messages.accept}
-        </button>
+        <div className="consent-actions">
+          <button type="button" className="button consent-button" onClick={() => {
+              answer("denied");
+            }}>
+            {messages.reject}
+          </button>
+          <button type="button" className="button consent-button" onClick={() => {
+              answer("granted");
+            }}>
+            {messages.accept}
+          </button>
+        </div>
       </div>
     </section>
   );

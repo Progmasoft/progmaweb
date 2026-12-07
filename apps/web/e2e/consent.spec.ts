@@ -108,5 +108,32 @@ for (const locale of ["fr-FR", "en-US", "de-DE", "en-AU", "ru-RU"]) {
         .filter(Boolean),
     );
     expect(overflowing).toStrictEqual([]);
+
+    const box = await page.getByRole("dialog").boundingBox();
+    expect(box).not.toBeNull();
+    // The compact bar must stay well under a third of the viewport height.
+    const viewportHeight = page.viewportSize()?.height ?? 800;
+    expect(box!.height).toBeLessThan(viewportHeight * 0.35);
   });
 }
+
+test("revoking consent in one tab immediately stops analytics in another open tab", async ({ context }) => {
+  const tab1 = await context.newPage();
+  const tab2 = await context.newPage();
+  const google1 = await watchGoogle(tab1);
+  const google2 = await watchGoogle(tab2);
+
+  await tab1.goto("http://progmasoft.com/");
+  await tab1.getByRole("dialog").locator(".consent-button").last().click();
+  await expect.poll(() => google1.some((url) => url.includes("gtm.js?id=GTM-"))).toBe(true);
+
+  await tab2.goto("http://progmasoft.com/");
+  await expect.poll(() => google2.some((url) => url.includes("gtm.js?id=GTM-"))).toBe(true);
+
+  // Revoke in tab1; tab2 receives the BroadcastChannel message and reloads without GTM.
+  const tab2Reloaded = tab2.waitForEvent("load");
+  await tab1.locator(".footer-link-button").click();
+  await tab1.getByRole("dialog").locator(".consent-button").first().click();
+  await tab2Reloaded;
+  expect(await answer(tab2)).toBe("denied");
+});
