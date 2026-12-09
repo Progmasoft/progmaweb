@@ -16,7 +16,10 @@ import { getCatalogMessages } from "@/lib/products";
 export async function Footer({ locale }: { locale: Locale }) {
   const requestHeaders = await headers();
   const analytics = analyticsAllowed(
-    requestHost(requestHeaders.get("x-forwarded-host"), requestHeaders.get("host")),
+    requestHost(
+      requestHeaders.get("x-forwarded-host"),
+      requestHeaders.get("host"),
+    ),
   );
   const { footer } = getMessages(locale);
   const policies = getPolicyMessages(locale);
@@ -53,7 +56,23 @@ export async function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="shell footer-bottom">
         <span>© 2026 Progmasoft</span>
-        <a href="mailto:support@progmasoft.com">support@progmasoft.com</a>
+        <div className="footer-bottom-links">
+          <a
+            href="https://x.com/Progmasoft"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            X
+          </a>
+          <a
+            href="https://mastodon.social/@Progmasoft"
+            rel="me noopener noreferrer"
+            target="_blank"
+          >
+            Mastodon
+          </a>
+          <a href="mailto:support@progmasoft.com">support@progmasoft.com</a>
+        </div>
       </div>
     </footer>
   );

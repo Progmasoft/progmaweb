@@ -64,6 +64,11 @@ test("the catalog lists every project in order", () => {
 test("the organization and the site point at each other", () => {
   expect(websiteData("en-US").publisher["@id"]).toBe(organizationData()["@id"]);
   expect(organizationData()["@type"]).toBe("Organization");
+  expect(organizationData().sameAs).toStrictEqual([
+    "https://github.com/Progmasoft",
+    "https://x.com/Progmasoft",
+    "https://mastodon.social/@Progmasoft",
+  ]);
 });
 
 test("JSON-LD text cannot close its script element", () => {

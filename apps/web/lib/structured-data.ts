@@ -25,7 +25,11 @@ export function organizationData() {
     url: "https://progmasoft.com/",
     logo: "https://progmasoft.com/apple-icon.png",
     email: "support@progmasoft.com",
-    sameAs: ["https://github.com/Progmasoft"],
+    sameAs: [
+      "https://github.com/Progmasoft",
+      "https://x.com/Progmasoft",
+      "https://mastodon.social/@Progmasoft",
+    ],
   };
 }
 
