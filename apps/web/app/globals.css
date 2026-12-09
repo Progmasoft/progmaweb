@@ -822,6 +822,7 @@ a {
 .footer-bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
   border-top: 1px solid rgb(58 65 72);
   padding-block: 22px;
@@ -829,7 +830,19 @@ a {
   font-size: 13px;
 }
 
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
 .footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   color: rgb(216 221 226);
 }
 
