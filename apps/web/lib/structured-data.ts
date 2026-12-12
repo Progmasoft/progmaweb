@@ -29,6 +29,7 @@ export function organizationData() {
       "https://github.com/Progmasoft",
       "https://x.com/Progmasoft",
       "https://mastodon.social/@Progmasoft",
+      "https://www.youtube.com/channel/UCJOROHP75rLJuMrtTb6DsqQ",
     ],
   };
 }
