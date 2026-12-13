@@ -71,6 +71,13 @@ export async function Footer({ locale }: { locale: Locale }) {
           >
             Mastodon
           </a>
+          <a
+            href="https://www.youtube.com/@Progmasoft"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            YouTube
+          </a>
           <a href="mailto:support@progmasoft.com">support@progmasoft.com</a>
         </div>
       </div>

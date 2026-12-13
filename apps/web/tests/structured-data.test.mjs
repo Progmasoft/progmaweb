@@ -68,6 +68,7 @@ test("the organization and the site point at each other", () => {
     "https://github.com/Progmasoft",
     "https://x.com/Progmasoft",
     "https://mastodon.social/@Progmasoft",
+    "https://www.youtube.com/channel/UCJOROHP75rLJuMrtTb6DsqQ",
   ]);
 });
 
