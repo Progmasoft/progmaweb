@@ -77,7 +77,7 @@ builder.Services.AddRateLimiter(options =>
     // The OAuth endpoints and the developer portal: generous for real clients, a ceiling for scripted abuse.
     options.AddPolicy("oauth", context =>
     {
-        string partition = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        string partition = RateLimitPartitions.ForClient(context.Connection.RemoteIpAddress);
         return RateLimitPartition.GetSlidingWindowLimiter(partition, _ => new SlidingWindowRateLimiterOptions
         {
             AutoReplenishment = true,
@@ -90,7 +90,7 @@ builder.Services.AddRateLimiter(options =>
     // git.progmasoft.com: every page is a few runs of Git; the limit keeps a crawler from starving the host.
     options.AddPolicy("git", context =>
     {
-        string partition = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        string partition = RateLimitPartitions.ForClient(context.Connection.RemoteIpAddress);
         return RateLimitPartition.GetSlidingWindowLimiter(partition, _ => new SlidingWindowRateLimiterOptions
         {
             AutoReplenishment = true,
@@ -102,7 +102,7 @@ builder.Services.AddRateLimiter(options =>
     });
     options.AddPolicy("account-auth", context =>
     {
-        string partition = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        string partition = RateLimitPartitions.ForClient(context.Connection.RemoteIpAddress);
         return RateLimitPartition.GetSlidingWindowLimiter(partition, _ => new SlidingWindowRateLimiterOptions
         {
             AutoReplenishment = true,
