@@ -19,20 +19,20 @@
     "test:layout": "playwright test"
   },
   "dependencies": {
-    "next": "16.4.5",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0",
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitest/coverage-v8": "5.1.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.5",
-    "prettier": "3.9.10",
+    "eslint-config-next": "16.5.0",
+    "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   }
 }
