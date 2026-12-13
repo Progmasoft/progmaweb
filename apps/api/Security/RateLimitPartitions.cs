@@ -13,7 +13,10 @@ namespace Progmasoft.Progmaweb.Api.Security;
 /// </remarks>
 internal static class RateLimitPartitions
 {
+    /// <summary>Byte length of an IPv6 address.</summary>
     private const int Ipv6ByteLength = 16;
+
+    /// <summary>Number of leading bytes preserved for an IPv6 <c>/64</c> prefix.</summary>
     private const int Ipv6PrefixByteLength = 8;
 
     /// <summary>Returns the partition key for <paramref name="address"/>.</summary>

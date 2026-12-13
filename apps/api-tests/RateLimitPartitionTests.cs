@@ -18,14 +18,16 @@ public sealed class RateLimitPartitionTests
         Assert.Equal("192.0.2.11", RateLimitPartitions.ForClient(IPAddress.Parse("192.0.2.11")));
 
         // IPv4-mapped IPv6 addresses must be unmapped so distinct IPv4 hosts do not share ::/64.
-        Assert.Equal("192.0.2.10", RateLimitPartitions.ForClient(IPAddress.Parse("::ffff:192.0.2.10")));
-        Assert.Equal("198.51.100.20", RateLimitPartitions.ForClient(IPAddress.Parse("::ffff:198.51.100.20")));
+        Assert.Equal("192.0.2.10", RateLimitPartitions.ForClient(IPAddress.Parse("192.0.2.10").MapToIPv6()));
+        Assert.Equal("198.51.100.20", RateLimitPartitions.ForClient(IPAddress.Parse("198.51.100.20").MapToIPv6()));
 
         // IPv6 addresses in the same /64 collapse to one prefix partition (including with scope IDs).
         Assert.Equal("2001:db8:abcd:12::/64", RateLimitPartitions.ForClient(IPAddress.Parse("2001:db8:abcd:12::1")));
         Assert.Equal("2001:db8:abcd:12::/64", RateLimitPartitions.ForClient(IPAddress.Parse("2001:db8:abcd:12:ffff:ffff:ffff:ffff")));
-        Assert.Equal("fe80::/64", RateLimitPartitions.ForClient(IPAddress.Parse("fe80::1%3")));
-        Assert.Equal("fe80::/64", RateLimitPartitions.ForClient(IPAddress.Parse("fe80::2%9")));
+        var scopedOne = new IPAddress([0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], scopeid: 3);
+        var scopedTwo = new IPAddress([0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], scopeid: 9);
+        Assert.Equal("fe80::/64", RateLimitPartitions.ForClient(scopedOne));
+        Assert.Equal("fe80::/64", RateLimitPartitions.ForClient(scopedTwo));
 
         // Different /64 subnets remain independent partitions.
         Assert.Equal("2001:db8:abcd:13::/64", RateLimitPartitions.ForClient(IPAddress.Parse("2001:db8:abcd:13::1")));
