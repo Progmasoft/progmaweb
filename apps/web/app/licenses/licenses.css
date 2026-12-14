@@ -195,22 +195,22 @@
   white-space: nowrap;
 }
 
-.pm-cat-A {
+.pm-cat-a {
   background: color-mix(in srgb, var(--green-600) 16%, transparent);
   color: var(--green-600);
 }
 
-.pm-cat-B {
+.pm-cat-b {
   background: color-mix(in srgb, var(--blue-600) 16%, transparent);
   color: var(--blue-600);
 }
 
-.pm-cat-R {
+.pm-cat-r {
   background: color-mix(in srgb, var(--violet-600) 16%, transparent);
   color: var(--violet-600);
 }
 
-.pm-cat-X {
+.pm-cat-x {
   background: color-mix(in srgb, var(--danger) 16%, transparent);
   color: var(--danger);
 }

@@ -147,7 +147,9 @@ export default async function LicenseSectionPage({
                   <div className="pm-compat-grid">
                     {compat.categories.map((cat) => (
                       <article key={cat.code} className="pm-compat-card">
-                        <span className={`pm-cat-badge pm-cat-${cat.code}`}>
+                        <span
+                          className={`pm-cat-badge pm-cat-${cat.code.toLowerCase()}`}
+                        >
                           {cat.code}
                         </span>
                         <h3>{cat.title}</h3>
@@ -183,7 +185,7 @@ export default async function LicenseSectionPage({
                             </td>
                             <td>
                               <span
-                                className={`pm-cat-badge pm-cat-${entry.category}`}
+                                className={`pm-cat-badge pm-cat-${entry.category.toLowerCase()}`}
                               >
                                 Category {entry.category}
                               </span>
