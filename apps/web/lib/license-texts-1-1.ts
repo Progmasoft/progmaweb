@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 export const pmpBssl11En = `Progmasoft Public BSD-style Source License, Version 1.1 (PMP-BsSL 1.1)
-SPDX-License-Identifier: LicenseRef-PMP-BsSL-1.1-only (or LicenseRef-PMP-BsSL-1.1-or-later)
 Canonical URL: https://license.progmasoft.com/pmp-bssl/1.1
 
 Copyright (c) <YEAR> <COPYRIGHT HOLDER>
@@ -69,7 +68,6 @@ You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a w
 `;
 
 export const pmpBssl11Fr = `Progmasoft Public BSD-style Source License, Version 1.1 (PMP-BsSL 1.1)
-Identifiant SPDX : LicenseRef-PMP-BsSL-1.1-only (ou LicenseRef-PMP-BsSL-1.1-or-later)
 URL canonique : https://license.progmasoft.com/pmp-bssl/1.1
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
@@ -138,7 +136,6 @@ Vous pouvez remplacer <ANNÉE> et <TITULAIRE DES DROITS D'AUTEUR> lors de l'adop
 `;
 
 export const pmpSbssl11En = `Progmasoft Public Simplified BSD-style Source License, Version 1.1 (PMP-SBsSL 1.1)
-SPDX-License-Identifier: LicenseRef-PMP-SBsSL-1.1-only (or LicenseRef-PMP-SBsSL-1.1-or-later)
 Canonical URL: https://license.progmasoft.com/pmp-sbssl/1.1
 
 Copyright (c) <YEAR> <COPYRIGHT HOLDER>
@@ -181,7 +178,6 @@ You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a w
 `;
 
 export const pmpSbssl11Fr = `Progmasoft Public Simplified BSD-style Source License, Version 1.1 (PMP-SBsSL 1.1)
-Identifiant SPDX : LicenseRef-PMP-SBsSL-1.1-only (ou LicenseRef-PMP-SBsSL-1.1-or-later)
 URL canonique : https://license.progmasoft.com/pmp-sbssl/1.1
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
