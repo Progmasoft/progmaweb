@@ -179,6 +179,9 @@ internal static class OAuthRegistration
         server.AddEncryptionKey(new SymmetricSecurityKey(encryption));
     }
 
+    /// <summary>Loads the PEM signing key and wraps it in an <see cref="RsaSecurityKey"/> with a deterministic key identifier.</summary>
+    /// <param name="signingKeyPath">Path to the PEM-encoded RSA private key.</param>
+    /// <returns>The signing key retained by OpenIddict.</returns>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "RSA instance ownership transfers to RsaSecurityKey retained by OpenIddict for process lifetime.")]
     private static RsaSecurityKey CreateSigningKey(string signingKeyPath)
     {
