@@ -10,7 +10,9 @@ import { accentStyle } from "@/lib/brand-colours";
 import { getLicenseUiMessages } from "@/lib/license-messages";
 import {
   isLicenseSlug,
+  latestLicenseVersion,
   licenseCopyFor,
+  licenseVersionIds,
   licenses,
 } from "@/lib/licenses";
 import { getLocale } from "@/lib/locale.server";
@@ -46,7 +48,8 @@ export default async function LicenseOverviewPage({
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   const def = licenses[license];
-  const latest = def.versions[def.latestVersion];
+  const latest = latestLicenseVersion(def);
+  const allVersions = licenseVersionIds(def);
   const copy = licenseCopyFor(def, locale);
   const m = def.matrix;
   const yesNo = (flag: boolean) => (flag ? ui.yes : ui.no);
@@ -137,7 +140,13 @@ export default async function LicenseOverviewPage({
                 <div>
                   <dt>{ui.latestVersion}</dt>
                   <dd>
-                    {def.latestVersion} ({latest.releasedAt})
+                    {allVersions.map((verId, index) => (
+                      <span key={verId}>
+                        {index > 0 ? " · " : null}
+                        <a href={`/${def.slug}/${verId}`}>{verId}</a>
+                      </span>
+                    ))}{" "}
+                    ({latest.releasedAt})
                   </dd>
                 </div>
                 <div>

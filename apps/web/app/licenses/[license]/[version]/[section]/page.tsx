@@ -14,6 +14,7 @@ import {
   isLicenseSlug,
   isLicenseVersion,
   licenseCopyFor,
+  licenseVersion,
   licenses,
 } from "@/lib/licenses";
 import { getLocale } from "@/lib/locale.server";
@@ -34,7 +35,7 @@ export async function generateMetadata({
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   const def = licenses[license];
-  const ver = def.versions[version];
+  const ver = licenseVersion(license, version);
   const copy = licenseCopyFor(def, locale);
   return {
     title: `${def.shortName} ${ver.id} · ${ui.tabs[section]}`,
@@ -61,7 +62,7 @@ export default async function LicenseSectionPage({
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   const def = licenses[license];
-  const ver = def.versions[version];
+  const ver = licenseVersion(license, version);
   const copy = licenseCopyFor(def, locale);
   const compat =
     section === "compatibility"

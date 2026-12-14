@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { accentStyle } from "@/lib/brand-colours";
 import { getLicenseUiMessages } from "@/lib/license-messages";
 import {
+  latestLicenseVersion,
   licenseCopyFor,
   licenseFormats,
   licenseSlugs,
@@ -66,7 +67,7 @@ export default async function LicensesCatalogPage() {
             <div className="pm-product-grid">
               {licenseSlugs.map((slug) => {
                 const def = licenses[slug];
-                const latest = def.versions[def.latestVersion];
+                const latest = latestLicenseVersion(def);
                 const copy = licenseCopyFor(def, locale);
                 return (
                   <article key={slug} className="pm-product-card">

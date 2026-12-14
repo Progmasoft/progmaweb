@@ -1,10 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {
+  pmpBssl11En,
+  pmpBssl11Fr,
+  pmpSbssl11En,
+  pmpSbssl11Fr,
+} from "./license-texts-1-1.ts";
 import type { Locale } from "./localization.ts";
 
 export type LicenseSlug = "pmp-bssl" | "pmp-sbssl" | "pmp-nrl";
-export type LicenseVersionId = "1.0";
+export type LicenseVersionId = "1.0" | "1.1";
 export type LicenseSection = "guide" | "faq" | "compatibility" | "adopt";
 export type LicenseTextLocale = "en-us" | "fr-fr";
 export type LicenseFormat = "txt" | "md" | "rst" | "texi" | "tex" | "odt";
@@ -77,7 +83,7 @@ export interface LicenseDefinition {
   textLicenseUrl: string;
   matrix: LicenseMatrix;
   copy: Record<"en-US" | "fr-FR", LicenseLocalizedCopy>;
-  versions: Record<LicenseVersionId, LicenseVersion>;
+  versions: Partial<Record<LicenseVersionId, LicenseVersion>>;
 }
 
 const pmpBsslEn = `Progmasoft Public BSD-style Source License, Version 1.0 (PMP-BsSL 1.0)
@@ -282,7 +288,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
     accent: "teal",
     shortName: "PMP-BsSL",
     fullName: "Progmasoft Public BSD-style Source License",
-    latestVersion: "1.0",
+    latestVersion: "1.1",
     repoUrl: "https://github.com/Progmasoft/pmp-bssl",
     textLicense: "CC-BY-ND-4.0",
     textLicenseUrl: "https://creativecommons.org/licenses/by-nd/4.0/",
@@ -402,6 +408,35 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
       },
     },
     versions: {
+      "1.1": {
+        id: "1.1",
+        spdx: "LicenseRef-PMP-BsSL-1.1-only",
+        spdxOrLater: "LicenseRef-PMP-BsSL-1.1-or-later",
+        releasedAt: "2026-12-14",
+        canonicalUrl: "https://license.progmasoft.com/pmp-bssl/1.1",
+        texts: {
+          "en-us": pmpBssl11En,
+          "fr-fr": pmpBssl11Fr,
+        },
+        checksums: {
+          "en-us": {
+            txt: "f6d00e1bbdcc86b8d6cda3b0b9c5d7b6a152c0e9e7fbb72da55c820785b5a4fb",
+            md: "505463bd087b43cf3480dba34eb294b21b9bd6c047b7221a2bc2d76c15326655",
+            rst: "e12360889b0559b4302ea339b0db78539f9e66e48f1cab90631e9624df083697",
+            texi: "6583ee66abf6543d86307852a858a318a0ecb7f0479b3b591c6d019107e18860",
+            tex: "9650e9ada8c94de82da05a1f614ae6b9b4112f720557910a56a792f9fa5c8a6c",
+            odt: "0cc30d721575f4ac6b13da1d6605306abc83734df7caa69956e50101cc980634",
+          },
+          "fr-fr": {
+            txt: "68499ef433fe92b8555f0ec68c75f0e41b129559e9ffff311f9663cf6c5955ac",
+            md: "714dfc47755e034bf9c7b152b3447202e3a8b4939b518436828b52e7e4954694",
+            rst: "7f9f5d4a82b4a5d6147597b724d8f293f1f85371785b35f46e3eccb473b5c8c0",
+            texi: "1b4f2ca56a5267c73e792b8e5f6bb58f0c94ee32b456844b8d496ab8f6b4be81",
+            tex: "83ad2f73d0b02b1f8da60108ee8eee62ca2cd05c5f4fd5e90427658de020ab10",
+            odt: "d5243dc45cc9f904565eec7fd302dbf7c268f89a376fe1c635e0a38c1d88fd98",
+          },
+        },
+      },
       "1.0": {
         id: "1.0",
         spdx: "LicenseRef-PMP-BsSL-1.0-only",
@@ -438,7 +473,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
     accent: "slate",
     shortName: "PMP-SBsSL",
     fullName: "Progmasoft Public Simplified BSD-style Source License",
-    latestVersion: "1.0",
+    latestVersion: "1.1",
     repoUrl: "https://github.com/Progmasoft/pmp-sbssl",
     textLicense: "CC-BY-ND-4.0",
     textLicenseUrl: "https://creativecommons.org/licenses/by-nd/4.0/",
@@ -550,6 +585,35 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
       },
     },
     versions: {
+      "1.1": {
+        id: "1.1",
+        spdx: "LicenseRef-PMP-SBsSL-1.1-only",
+        spdxOrLater: "LicenseRef-PMP-SBsSL-1.1-or-later",
+        releasedAt: "2026-12-14",
+        canonicalUrl: "https://license.progmasoft.com/pmp-sbssl/1.1",
+        texts: {
+          "en-us": pmpSbssl11En,
+          "fr-fr": pmpSbssl11Fr,
+        },
+        checksums: {
+          "en-us": {
+            txt: "41ddde81f10a2ae25eb5b8462d5bdc730fe5f556031ef3db07765fb8db41606c",
+            md: "30c51ce4f2cbd462ce20cc7d37f6f7a32184ac8d037be6612b0e3432802d0f82",
+            rst: "b2f2e3f9f83057607f44c8174aff79fa07d8dd375654ce61f52b9f30fed52b6c",
+            texi: "c464a112d90678715024e50cf82614941e282d379548b980a7fdbeaab3fdeca5",
+            tex: "ac2e630e746f23a7be05b32e2d85b4f8bfdfcf0a6f88c89e189ed6e3447e4293",
+            odt: "ed82f07f0d8f28ca95bb610eecc0af717ad031a4e37a68fa57e5f000430b084c",
+          },
+          "fr-fr": {
+            txt: "b170b6ff402d948d3a7c053529f18120af120b948cef80f9f80099ed91b608f7",
+            md: "c768c747e5943da8d10b7861bbf0e18fbd74d7dbed4a8350ce4009d784d434fc",
+            rst: "d67db3a898882eb04900554a48c715c7a83fd61d9fa0ef5f5ab05b9478a4c3e5",
+            texi: "fb7f9e2fcfb24031c2d8d5e5016c49b0d2740ab070719904ced42335867877b8",
+            tex: "01f4071600e13b349aa566f923183006d57050171620c1be36bb5cd5a55ff128",
+            odt: "d0333ef091814c5e7ad73386b2aa656d90d8e8273fab910a28c7ea7f044b365e",
+          },
+        },
+      },
       "1.0": {
         id: "1.0",
         spdx: "LicenseRef-PMP-SBsSL-1.0-only",
@@ -815,6 +879,25 @@ export function isLicenseVersion(
 
 export function isLicenseSection(value: string): value is LicenseSection {
   return (licenseSections as readonly string[]).includes(value);
+}
+
+export function licenseVersion(
+  slug: LicenseSlug,
+  version: LicenseVersionId,
+): LicenseVersion {
+  const found = licenses[slug].versions[version];
+  if (!found) {
+    throw new Error(`Unknown version ${version} for license ${slug}`);
+  }
+  return found;
+}
+
+export function latestLicenseVersion(def: LicenseDefinition): LicenseVersion {
+  return licenseVersion(def.slug, def.latestVersion);
+}
+
+export function licenseVersionIds(def: LicenseDefinition): LicenseVersionId[] {
+  return Object.keys(def.versions) as LicenseVersionId[];
 }
 
 export function licenseCopyFor(
