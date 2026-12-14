@@ -3,7 +3,7 @@
 
 import type { Locale } from "./localization.ts";
 
-export type LicenseSlug = "pmp-bssl" | "pmp-sbssl";
+export type LicenseSlug = "pmp-bssl" | "pmp-sbssl" | "pmp-nrl";
 export type LicenseVersionId = "1.0";
 export type LicenseSection = "guide" | "faq" | "adopt";
 export type LicenseTextLocale = "en-us" | "fr-fr";
@@ -31,7 +31,7 @@ export interface LicenseMatrix {
   redistribute: boolean;
   preserveCopyright: boolean;
   preserveLicense: boolean;
-  patentClause: "comprehensive" | "none";
+  patentClause: "comprehensive" | "unconditional" | "none";
   patentRetaliation: boolean;
   warrantyDisclaimer: boolean;
   stateChanges: boolean;
@@ -58,7 +58,7 @@ export interface LicenseLocalizedCopy {
 export interface LicenseVersion {
   id: LicenseVersionId;
   spdx: string;
-  spdxOrLater: string;
+  spdxOrLater?: string;
   releasedAt: string;
   canonicalUrl: string;
   texts: Record<LicenseTextLocale, string>;
@@ -577,9 +577,225 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
       },
     },
   },
+  "pmp-nrl": {
+    slug: "pmp-nrl",
+    shortName: "PMP-NRL",
+    fullName: "Progmasoft Public No Rights License",
+    latestVersion: "1.0",
+    repoUrl: "https://github.com/Progmasoft/pmp-nrl",
+    textLicense: "CC-BY-ND-4.0",
+    textLicenseUrl: "https://creativecommons.org/licenses/by-nd/4.0/",
+    matrix: {
+      commercial: true,
+      closedSource: true,
+      modify: true,
+      redistribute: true,
+      preserveCopyright: false,
+      preserveLicense: false,
+      patentClause: "unconditional",
+      patentRetaliation: false,
+      warrantyDisclaimer: true,
+      stateChanges: false,
+      nonEndorsement: false,
+    },
+    copy: {
+      "en-US": {
+        summary:
+          "Public domain dedication with an unconditional global copyright and patent fallback license — no attribution, notice, permission, or fee required.",
+        whenToChoose:
+          "Choose PMP-NRL 1.0 when you want to relinquish all copyright and patent restrictions globally (including jurisdictions where public domain waiver alone is unenforceable) while retaining warranty and liability disclaimers.",
+        guide: [
+          {
+            heading: "Public domain dedication + unconditional fallback",
+            body: "Section 1 waives copyright and related rights to the maximum extent permitted by law. Wherever a unilateral waiver is invalid or incomplete (such as many civil-law jurisdictions), Section 2 automatically grants an irrevocable, perpetual, worldwide, royalty-free, unconditional license to use, copy, modify, distribute, sell, and relicense the Software.",
+          },
+          {
+            heading: "Unconditional patent grant",
+            body: "Unlike CC0 1.0, Section 4 includes an explicit, irrevocable, worldwide, royalty-free patent license and covenant not to sue with no conditions or retaliation triggers.",
+          },
+          {
+            heading: "No notices, no copyleft, warranty disclaimed",
+            body: "Users do not need to preserve copyright notices, license texts, or state modifications, and may relicense under any open-source or proprietary license. Section 5 excludes trademarks, and Section 6 provides an AS IS warranty disclaimer and limitation of liability.",
+          },
+        ],
+        faq: [
+          {
+            question: "How does PMP-NRL 1.0 differ from CC0 1.0?",
+            answer:
+              "CC0 1.0 explicitly excludes any patent license. PMP-NRL 1.0 pairs a public domain dedication and civil-law fallback license with an explicit unconditional patent license and covenant not to sue.",
+          },
+          {
+            question: "How does PMP-NRL 1.0 differ from PMP-SBsSL 1.0?",
+            answer:
+              "PMP-SBsSL 1.0 retains a non-endorsement clause and does not include a patent grant. PMP-NRL 1.0 removes non-endorsement and adds an unconditional patent grant and public domain dedication.",
+          },
+          {
+            question: "Is a copyright notice required in LICENSE?",
+            answer:
+              "No. PMP-NRL 1.0 requires no copyright notice or attribution; simply include the unmodified license text verbatim and declare SPDX-License-Identifier: LicenseRef-PMP-NRL-1.0.",
+          },
+        ],
+      },
+      "fr-FR": {
+        summary:
+          "Versement au domaine public assorti d'une licence mondiale inconditionnelle de substitution (droit d'auteur et brevets) — sans attribution, mention, autorisation ni frais.",
+        whenToChoose:
+          "Choisissez PMP-NRL 1.0 lorsque vous souhaitez renoncer à toute restriction de droit d'auteur et de brevet dans le monde entier (y compris dans les juridictions où la renonciation seule est inapplicable), tout en conservant l'exclusion de garantie et de responsabilité.",
+        guide: [
+          {
+            heading: "Domaine public et licence de substitution inconditionnelle",
+            body: "L'article 1 renonce aux droits d'auteur et droits voisins dans toute la mesure permise par la loi. Là où une renonciation unilatérale est invalide ou incomplète (notamment en droit civil), l'article 2 accorde automatiquement une licence mondiale, perpétuelle, irrévocable, gratuite et sans condition.",
+          },
+          {
+            heading: "Licence de brevet inconditionnelle",
+            body: "Contrairement à CC0 1.0, l'article 4 accorde explicitement une licence de brevet mondiale, perpétuelle, irrévocable et gratuite accompagnée d'un engagement de non-poursuite, sans aucune condition ni clause de réciprocité.",
+          },
+          {
+            heading: "Aucune mention, aucun copyleft, garantie exclue",
+            body: "Aucune mention de droit d'auteur ni de licence n'est requise, et chacun peut replacer le logiciel sous toute licence libre ou propriétaire. L'article 5 exclut les marques et l'article 6 fournit l'exclusion de garantie et la limitation de responsabilité.",
+          },
+        ],
+        faq: [
+          {
+            question: "Quelle est la différence entre PMP-NRL 1.0 et CC0 1.0 ?",
+            answer:
+              "CC0 1.0 exclut explicitement toute licence de brevet. PMP-NRL 1.0 associe un versement au domaine public et une licence de substitution à une licence de brevet inconditionnelle et un engagement de non-poursuite.",
+          },
+          {
+            question: "Quelle est la différence entre PMP-NRL 1.0 et PMP-SBsSL 1.0 ?",
+            answer:
+              "PMP-SBsSL 1.0 conserve une clause de non-approbation et ne contient pas de licence de brevet. PMP-NRL 1.0 supprime la non-approbation et ajoute une licence de brevet inconditionnelle ainsi qu'un versement au domaine public.",
+          },
+          {
+            question: "Une mention de droit d'auteur est-elle requise dans LICENSE ?",
+            answer:
+              "Non. PMP-NRL 1.0 n'exige ni mention de droit d'auteur ni attribution ; il suffit d'inclure le texte de licence intact et de déclarer SPDX-License-Identifier: LicenseRef-PMP-NRL-1.0.",
+          },
+        ],
+      },
+    },
+    versions: {
+      "1.0": {
+        id: "1.0",
+        spdx: "LicenseRef-PMP-NRL-1.0",
+        releasedAt: "2026-12-14",
+        canonicalUrl: "https://license.progmasoft.com/pmp-nrl/1.0",
+        texts: {
+          "en-us": `Progmasoft Public No Rights License, Version 1.0 (PMP-NRL 1.0)
+SPDX-License-Identifier: LicenseRef-PMP-NRL-1.0
+Canonical URL: https://license.progmasoft.com/pmp-nrl/1.0
+
+1. Public Domain Dedication and Waiver
+
+To the maximum extent permitted by applicable law, the person or entity that associated this License with this software and associated documentation files (the "Software") hereby waives, abandons, and surrenders all copyright and related or neighboring rights in the Software worldwide, and dedicates the Software to the public domain. No ownership monopoly, exclusivity, or restriction based on copyright is claimed.
+
+2. Unconditional Public License Fallback
+
+To the extent that the dedication or waiver in Section 1 is legally invalid, ineffective, or unenforceable in any jurisdiction, the licensor hereby grants to any person obtaining a copy of the Software a worldwide, perpetual, irrevocable, royalty-free, non-exclusive, transferable, and sublicensable license to exercise all rights in the Software without any conditions or restrictions whatsoever.
+
+Without limitation, anyone may: (a) use, run, execute, study, perform, and display the Software; (b) copy, reproduce, publish, and distribute the Software, in source or object form; (c) modify, adapt, translate, and create derivative works of the Software; (d) sell, commercially exploit, or use the Software for any commercial or non-commercial purpose; and (e) relicense the Software or any derivative work under any license, whether open source or proprietary.
+
+No permission, attribution, copyright notice, license notice, source-code disclosure, copyleft obligation, or fee is required.
+
+3. Moral Rights
+
+To the maximum extent permitted by applicable law, the licensor waives all moral rights in the Software. Where moral rights cannot be waived or assigned under applicable law, the licensor covenants not to assert or enforce such moral rights in any manner that restricts, interferes with, or prevents the exercise of any right granted by this License, to the maximum extent permitted by applicable law.
+
+4. Unconditional Patent License and Covenant Not to Sue
+
+To the maximum extent permitted by applicable law, the licensor hereby grants to any person obtaining a copy of the Software a worldwide, perpetual, irrevocable, royalty-free, non-exclusive, transferable, and sublicensable patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Software, under all patent claims owned or licensable by the licensor that are necessarily infringed by the Software or by its use, modification, or distribution. The licensor further covenants not to assert any such patent claims against any person for exercising any right under this License. No conditions apply to this patent grant.
+
+5. Trademarks
+
+This License does not grant or waive any rights in any trademarks, service marks, trade names, or logos of the licensor or any third party.
+
+6. Disclaimer of Warranty and Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE LICENSOR OR ANY CONTRIBUTOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+7. Canonical Language and Severability
+
+The English (en-US) version of this License is the sole canonical and legally binding text. Any translation, including the official French (fr-FR) translation, is provided for informational convenience only. If any provision of this License is held to be invalid or unenforceable under applicable law, such invalidity shall not affect the validity or enforceability of the remaining provisions, which shall continue in full force and effect.
+
+---
+License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses/by-nd/4.0/).
+You may copy and distribute this license text verbatim, but you may not modify it.
+`,
+          "fr-fr": `Licence Publique Progmasoft Sans Droits, Version 1.0 (PMP-NRL 1.0)
+Identifiant SPDX : LicenseRef-PMP-NRL-1.0
+URL canonique : https://license.progmasoft.com/pmp-nrl/1.0
+
+AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
+
+1. Renonciation et versement au domaine public
+
+Dans toute la mesure permise par la loi applicable, la personne ou l'entité qui a associé la présente Licence à ce logiciel et aux fichiers de documentation associés (le « Logiciel ») renonce par les présentes à tous les droits d'auteur et droits voisins sur le Logiciel dans le monde entier, les abandonne et verse le Logiciel dans le domaine public. Aucun monopole de propriété, aucune exclusivité ni aucune restriction fondée sur le droit d'auteur n'est revendiqué.
+
+2. Licence publique inconditionnelle de substitution
+
+Dans la mesure où le versement au domaine public ou la renonciation prévus à l'article 1 seraient juridiquement invalides, inefficaces ou inapplicables dans une juridiction quelconque, le concédant accorde par les présentes à toute personne obtenant une copie du Logiciel une licence mondiale, perpétuelle, irrévocable, libre de redevances, non exclusive, transférable et pouvant faire l'objet de sous-licences pour exercer tous les droits sur le Logiciel sans aucune condition ni restriction d'aucune sorte.
+
+Sans limitation, toute personne peut : (a) utiliser, exécuter, étudier, représenter et afficher le Logiciel ; (b) copier, reproduire, publier et distribuer le Logiciel, sous forme de code source ou de code objet ; (c) modifier, adapter, traduire le Logiciel et créer des œuvres dérivées ; (d) vendre, exploiter commercialement ou utiliser le Logiciel à toute fin commerciale ou non commerciale ; et (e) placer le Logiciel ou toute œuvre dérivée sous une nouvelle licence de son choix, libre ou propriétaire.
+
+Aucune autorisation, attribution, mention de droit d'auteur, mention de licence, divulgation de code source, obligation de copyleft ni rémunération n'est requise.
+
+3. Droits moraux
+
+Dans toute la mesure permise par la loi applicable, le concédant renonce à tous les droits moraux sur le Logiciel. Lorsque les droits moraux ne peuvent faire l'objet d'une renonciation ou d'une cession en vertu de la loi applicable, le concédant s'engage à ne pas invoquer ni faire valoir ces droits moraux d'une manière qui restreigne, entrave ou empêche l'exercice de tout droit accordé par la présente Licence, dans toute la mesure permise par la loi applicable.
+
+4. Licence de brevet inconditionnelle et engagement de non-poursuite
+
+Dans toute la mesure permise par la loi applicable, le concédant accorde par les présentes à toute personne obtenant une copie du Logiciel une licence de brevet mondiale, perpétuelle, irrévocable, libre de redevances, non exclusive, transférable et pouvant faire l'objet de sous-licences pour fabriquer, faire fabriquer, utiliser, offrir à la vente, vendre, importer et transférer de toute autre manière le Logiciel, au titre de toutes les revendications de brevet détenues ou susceptibles d'être concédées sous licence par le concédant qui sont nécessairement contrefaites par le Logiciel ou par son utilisation, sa modification ou sa distribution. Le concédant s'engage en outre à ne faire valoir aucune de ces revendications de brevet contre quiconque exerce un droit au titre de la présente Licence. Aucune condition ne s'applique à cette concession de brevet.
+
+5. Marques
+
+La présente Licence n'accorde ni n'abandonne aucun droit sur les marques de fabrique, marques de service, noms commerciaux ou logos du concédant ou de tout tiers.
+
+6. Exclusion de garantie et limitation de responsabilité
+
+LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE OU IMPLICITE, Y COMPRIS, SANS S'Y LIMITER, LES GARANTIES DE QUALITÉ MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER, DE TITRE ET D'ABSENCE DE CONTREFAÇON.
+
+DANS TOUTE LA MESURE PERMISE PAR LA LOI APPLICABLE, LE CONCÉDANT OU TOUT CONTRIBUTEUR NE POURRA EN AUCUN CAS ÊTRE TENU RESPONSABLE DE TOUTE RÉCLAMATION, DE TOUT DOMMAGE OU DE TOUTE AUTRE RESPONSABILITÉ, QUE CE SOIT DANS LE CADRE D'UNE ACTION CONTRACTUELLE, DÉLICTUELLE OU AUTRE, DÉCOULANT DU LOGICIEL, DE SON UTILISATION OU D'AUTRES OPÉRATIONS LIÉES AU LOGICIEL.
+
+7. Langue canonique et divisibilité
+
+La version anglaise (en-US) de la présente Licence constitue l'unique texte canonique et juridiquement contraignant. Toute traduction, y compris la traduction française officielle (fr-FR), est fournie uniquement à titre informatif. Si une disposition quelconque de la présente Licence est jugée invalide ou inapplicable en vertu de la loi applicable, cette invalidité n'affecte pas la validité ni l'applicabilité des autres dispositions, qui demeurent pleinement en vigueur.
+
+---
+Licence du présent texte de licence : CC-BY-ND-4.0 (https://creativecommons.org/licenses/by-nd/4.0/).
+Vous pouvez copier et distribuer ce texte à l'identique, mais vous ne pouvez pas le modifier.
+`,
+        },
+        checksums: {
+          "en-us": {
+            txt: "6416a89a1103114797c7133e6c4a299394b77f719e0b6d3835a0f2aadb8e7dd2",
+            md: "17bca40fa44933cc5e841debf2e1f355eddb37f2699a9c398e8a4067e37c4386",
+            rst: "37ea3da3b9e4588c324a5e5c2c334e070a3a1762351c5162bd3acb6d5eba119a",
+            texi: "4f32e96d5d87b4974272dd36eb6fc3ae64d07ba7832a285dd0305fdbee6b2d4b",
+            tex: "86885f4e16df5144f11be5faf2224b73afad2a3a4bc24568a3879fc9bcb3ed31",
+            odt: "178f0d2b75bf326fc40c6d8d3b614625f4ec8425da23eb5f2b19f453e128af3b",
+          },
+          "fr-fr": {
+            txt: "7e6b22d54ef9455e719bc5722038eb6a7d9a751d4d49fbb9859ddcb100c22c14",
+            md: "465f014150abecd79020feecb694c957c5d03e14c9e4977aa6b57006ae8b3141",
+            rst: "3456a5b493819702534d0e04a37fa617957dde035226b05de824437bea4f9b5d",
+            texi: "ac9c9bd0f4aca901ac3a27a9ad6e2910065c05aa9397b359dd8d950c5199dddf",
+            tex: "f3b4c9eb6d8112aedef77db13adb5ef73016920f9636e5a118033960f1380186",
+            odt: "dd288fe5a8ca6c0f9c33511a1c467bc02a2374baf0e9f30830d04b6ee08db76c",
+          },
+        },
+      },
+    },
+  },
 };
 
-export const licenseSlugs: readonly LicenseSlug[] = ["pmp-bssl", "pmp-sbssl"];
+export const licenseSlugs: readonly LicenseSlug[] = [
+  "pmp-bssl",
+  "pmp-sbssl",
+  "pmp-nrl",
+];
 
 export function isLicenseSlug(value: string): value is LicenseSlug {
   return Object.prototype.hasOwnProperty.call(licenses, value);

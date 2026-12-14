@@ -17,6 +17,7 @@ export interface LicenseUiMessages {
   yes: string;
   no: string;
   comprehensive: string;
+  unconditional: string;
   none: string;
   matrix: {
     license: string;
@@ -67,9 +68,9 @@ export interface LicenseUiMessages {
 }
 
 const enUs: LicenseUiMessages = {
-  catalogTitle: "Progmasoft Public Licenses",
+  catalogTitle: "PMP Licenses",
   catalogDescription:
-    "Permissive open-source licenses published by Progmasoft for global use. Canonical text is en-US with an official fr-FR translation.",
+    "Progmasoft Public Licenses (PMP Licenses) — permissive open-source and public-domain-equivalent licenses published by Progmasoft for global use. Canonical text is en-US with an official fr-FR translation.",
   independentNotice:
     "Progmasoft publishes these licenses for general public adoption. Progmasoft's own products are not required to use them and choose their licenses independently.",
   allLicenses: "All licenses",
@@ -84,6 +85,7 @@ const enUs: LicenseUiMessages = {
   yes: "Yes",
   no: "No",
   comprehensive: "Comprehensive",
+  unconditional: "Unconditional",
   none: "None",
   matrix: {
     license: "License",
@@ -134,11 +136,11 @@ const enUs: LicenseUiMessages = {
   notFoundTitle: "License page not found",
   notFoundBody:
     "No published Progmasoft license or version matches this address.",
-  backToCatalog: "Back to Progmasoft Public Licenses",
+  backToCatalog: "Back to PMP Licenses",
 };
 
 const frFr: LicenseUiMessages = {
-  catalogTitle: "Licences publiques Progmasoft",
+  catalogTitle: "PMP Licenses — Licences publiques Progmasoft",
   catalogDescription:
     "Licences open source permissives publiées par Progmasoft pour un usage mondial. Le texte canonique est en anglais (en-US) avec une traduction officielle en français (fr-FR).",
   independentNotice:
@@ -155,6 +157,7 @@ const frFr: LicenseUiMessages = {
   yes: "Oui",
   no: "Non",
   comprehensive: "Complète",
+  unconditional: "Inconditionnelle",
   none: "Aucune",
   matrix: {
     license: "Licence",
@@ -222,6 +225,7 @@ const deDe: LicenseUiMessages = {
   yes: "Ja",
   no: "Nein",
   comprehensive: "Umfassend",
+  unconditional: "Bedingungslos",
   none: "Keine",
   tabs: {
     overview: "Übersicht",
@@ -257,6 +261,7 @@ const ruRu: LicenseUiMessages = {
   yes: "Да",
   no: "Нет",
   comprehensive: "Полная",
+  unconditional: "Безусловная",
   none: "Нет",
   tabs: {
     overview: "Обзор",

@@ -13,7 +13,7 @@ export function LicenseAdoptHelper({
   ui,
 }: {
   spdx: string;
-  spdxOrLater: string;
+  spdxOrLater?: string;
   canonicalText: string;
   ui: LicenseUiMessages;
 }) {
@@ -22,21 +22,33 @@ export function LicenseAdoptHelper({
   const [spdxMode, setSpdxMode] = useState<"only" | "or-later">("only");
   const [copied, setCopied] = useState<string | null>(null);
 
+  const hasCopyrightPlaceholders =
+    canonicalText.includes("<YEAR>") &&
+    canonicalText.includes("<COPYRIGHT HOLDER>");
   const safeYear = year.trim() || "2026";
   const safeHolder = holder.trim() || ui.adopt.holderPlaceholder;
-  const activeSpdx = spdxMode === "only" ? spdx : spdxOrLater;
+  const activeSpdx =
+    spdxMode === "or-later" && spdxOrLater ? spdxOrLater : spdx;
 
-  const filledLicense = canonicalText
-    .replace("<YEAR>", safeYear)
-    .replace("<COPYRIGHT HOLDER>", safeHolder);
+  const filledLicense = hasCopyrightPlaceholders
+    ? canonicalText
+        .replace("<YEAR>", safeYear)
+        .replace("<COPYRIGHT HOLDER>", safeHolder)
+    : canonicalText;
 
-  const spdxHeaders = [
-    `// SPDX-FileCopyrightText: ${safeYear} ${safeHolder}`,
-    `// SPDX-License-Identifier: ${activeSpdx}`,
-    "",
-    `# SPDX-FileCopyrightText: ${safeYear} ${safeHolder}`,
-    `# SPDX-License-Identifier: ${activeSpdx}`,
-  ].join("\n");
+  const spdxHeaders = hasCopyrightPlaceholders
+    ? [
+        `// SPDX-FileCopyrightText: ${safeYear} ${safeHolder}`,
+        `// SPDX-License-Identifier: ${activeSpdx}`,
+        "",
+        `# SPDX-FileCopyrightText: ${safeYear} ${safeHolder}`,
+        `# SPDX-License-Identifier: ${activeSpdx}`,
+      ].join("\n")
+    : [
+        `// SPDX-License-Identifier: ${activeSpdx}`,
+        "",
+        `# SPDX-License-Identifier: ${activeSpdx}`,
+      ].join("\n");
 
   const manifests = [
     `// MODULE.csx (Tazel)\nLicense = "${activeSpdx}",`,
@@ -61,55 +73,63 @@ export function LicenseAdoptHelper({
         {ui.adopt.ndNote}
       </p>
 
-      <div className="pm-license-form">
-        <label className="pm-license-field">
-          <span>{ui.adopt.yearLabel}</span>
-          <input
-            type="text"
-            value={year}
-            onChange={(event) => setYear(event.target.value)}
-            maxLength={32}
-          />
-        </label>
-        <label className="pm-license-field">
-          <span>{ui.adopt.holderLabel}</span>
-          <input
-            type="text"
-            value={holder}
-            onChange={(event) => setHolder(event.target.value)}
-            maxLength={120}
-          />
-        </label>
-      </div>
+      {hasCopyrightPlaceholders ? (
+        <div className="pm-license-form">
+          <label className="pm-license-field">
+            <span>{ui.adopt.yearLabel}</span>
+            <input
+              type="text"
+              value={year}
+              onChange={(event) => {
+                setYear(event.target.value);
+              }}
+              maxLength={32}
+            />
+          </label>
+          <label className="pm-license-field">
+            <span>{ui.adopt.holderLabel}</span>
+            <input
+              type="text"
+              value={holder}
+              onChange={(event) => {
+                setHolder(event.target.value);
+              }}
+              maxLength={120}
+            />
+          </label>
+        </div>
+      ) : null}
 
-      <div className="pm-license-lang-switch" role="group">
-        <button
-          type="button"
-          className={
-            spdxMode === "only"
-              ? "pm-license-btn pm-license-btn-active"
-              : "pm-license-btn"
-          }
-          onClick={() => {
-            setSpdxMode("only");
-          }}
-        >
-          <code>{spdx}</code>
-        </button>
-        <button
-          type="button"
-          className={
-            spdxMode === "or-later"
-              ? "pm-license-btn pm-license-btn-active"
-              : "pm-license-btn"
-          }
-          onClick={() => {
-            setSpdxMode("or-later");
-          }}
-        >
-          <code>{spdxOrLater}</code>
-        </button>
-      </div>
+      {spdxOrLater ? (
+        <div className="pm-license-lang-switch" role="group">
+          <button
+            type="button"
+            className={
+              spdxMode === "only"
+                ? "pm-license-btn pm-license-btn-active"
+                : "pm-license-btn"
+            }
+            onClick={() => {
+              setSpdxMode("only");
+            }}
+          >
+            <code>{spdx}</code>
+          </button>
+          <button
+            type="button"
+            className={
+              spdxMode === "or-later"
+                ? "pm-license-btn pm-license-btn-active"
+                : "pm-license-btn"
+            }
+            onClick={() => {
+              setSpdxMode("or-later");
+            }}
+          >
+            <code>{spdxOrLater}</code>
+          </button>
+        </div>
+      ) : null}
 
       <section className="pm-license-block">
         <div className="pm-license-block-head">

@@ -53,7 +53,9 @@ export default async function LicensesCatalogPage() {
                       </a>
                     </h2>
                     <code className="pm-license-spdx">
-                      {latest.spdx} · {latest.spdxOrLater}
+                      {latest.spdxOrLater
+                        ? `${latest.spdx} · ${latest.spdxOrLater}`
+                        : latest.spdx}
                     </code>
                   </div>
                   <p className="pm-license-fullname">{def.fullName}</p>
@@ -112,7 +114,9 @@ export default async function LicensesCatalogPage() {
                       <td>
                         {m.patentClause === "comprehensive"
                           ? ui.comprehensive
-                          : ui.none}
+                          : m.patentClause === "unconditional"
+                            ? ui.unconditional
+                            : ui.none}
                       </td>
                       <td>{yesNo(m.patentRetaliation)}</td>
                       <td>{yesNo(m.stateChanges)}</td>

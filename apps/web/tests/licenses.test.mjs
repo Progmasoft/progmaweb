@@ -31,6 +31,11 @@ describe("licenseRoute", () => {
     expect(licenseRoute("/pmp-sbssl/1.0/adopt")).toBe(
       "/licenses/pmp-sbssl/1.0/adopt",
     );
+    expect(licenseRoute("/pmp-nrl")).toBe("/licenses/pmp-nrl");
+    expect(licenseRoute("/pmp-nrl/1.0")).toBe("/licenses/pmp-nrl/1.0");
+    expect(licenseRoute("/pmp-nrl/1.0/adopt")).toBe(
+      "/licenses/pmp-nrl/1.0/adopt",
+    );
   });
 
   it("rejects unknown slugs, versions, and sections", () => {
@@ -42,8 +47,8 @@ describe("licenseRoute", () => {
 });
 
 describe("licenses catalog", () => {
-  it("exposes PMP-BsSL 1.0 and PMP-SBsSL 1.0 with valid checksums and storage URLs", () => {
-    expect(licenseSlugs).toEqual(["pmp-bssl", "pmp-sbssl"]);
+  it("exposes PMP-BsSL 1.0, PMP-SBsSL 1.0, and PMP-NRL 1.0 with valid checksums and storage URLs", () => {
+    expect(licenseSlugs).toEqual(["pmp-bssl", "pmp-sbssl", "pmp-nrl"]);
     expect(licenses["pmp-bssl"].versions["1.0"].spdx).toBe(
       "LicenseRef-PMP-BsSL-1.0-only",
     );
@@ -56,6 +61,10 @@ describe("licenses catalog", () => {
     expect(licenses["pmp-sbssl"].versions["1.0"].spdxOrLater).toBe(
       "LicenseRef-PMP-SBsSL-1.0-or-later",
     );
+    expect(licenses["pmp-nrl"].versions["1.0"].spdx).toBe(
+      "LicenseRef-PMP-NRL-1.0",
+    );
+    expect(licenses["pmp-nrl"].versions["1.0"].spdxOrLater).toBeUndefined();
     for (const slug of licenseSlugs) {
       const ver = licenses[slug].versions["1.0"];
       for (const lang of ["en-us", "fr-fr"]) {
@@ -76,7 +85,9 @@ describe("licenses catalog", () => {
     expect(urls).toContain("https://license.progmasoft.com/pmp-bssl");
     expect(urls).toContain("https://license.progmasoft.com/pmp-bssl/1.0/adopt");
     expect(urls).toContain("https://license.progmasoft.com/pmp-sbssl/1.0/faq");
-    expect(urls).toHaveLength(11);
+    expect(urls).toContain("https://license.progmasoft.com/pmp-nrl");
+    expect(urls).toContain("https://license.progmasoft.com/pmp-nrl/1.0/adopt");
+    expect(urls).toHaveLength(16);
   });
 
   it("provides localized UI messages for all supported locales", () => {
