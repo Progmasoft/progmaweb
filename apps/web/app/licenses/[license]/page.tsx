@@ -59,7 +59,11 @@ export default async function LicenseOverviewPage({
     [ui.matrix.preserveLicense, yesNo(m.preserveLicense)],
     [
       ui.matrix.patentClause,
-      m.patentClause === "comprehensive" ? ui.comprehensive : ui.none,
+      m.patentClause === "comprehensive"
+        ? ui.comprehensive
+        : m.patentClause === "unconditional"
+          ? ui.unconditional
+          : ui.none,
     ],
     [ui.matrix.patentRetaliation, yesNo(m.patentRetaliation)],
     [ui.matrix.warrantyDisclaimer, yesNo(m.warrantyDisclaimer)],
@@ -87,7 +91,13 @@ export default async function LicenseOverviewPage({
               <div>
                 <dt>{ui.spdxLabel}</dt>
                 <dd>
-                  <code>{latest.spdx}</code> · <code>{latest.spdxOrLater}</code>
+                  <code>{latest.spdx}</code>
+                  {latest.spdxOrLater ? (
+                    <>
+                      {" "}
+                      · <code>{latest.spdxOrLater}</code>
+                    </>
+                  ) : null}
                 </dd>
               </div>
               <div>
