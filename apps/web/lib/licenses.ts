@@ -58,6 +58,7 @@ export interface LicenseLocalizedCopy {
 export interface LicenseVersion {
   id: LicenseVersionId;
   spdx: string;
+  spdxOrLater: string;
   releasedAt: string;
   canonicalUrl: string;
   texts: Record<LicenseTextLocale, string>;
@@ -78,7 +79,7 @@ export interface LicenseDefinition {
 }
 
 const pmpBsslEn = `Progmasoft Public BSD-style Source License, Version 1.0 (PMP-BsSL 1.0)
-SPDX-License-Identifier: LicenseRef-PMP-BsSL-1.0-only
+SPDX-License-Identifier: LicenseRef-PMP-BsSL-1.0-only (or LicenseRef-PMP-BsSL-1.0-or-later)
 Canonical URL: https://license.progmasoft.com/pmp-bssl/1.0
 
 Copyright (c) <YEAR> <COPYRIGHT HOLDER>
@@ -127,7 +128,9 @@ TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS 
 
 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER, CONTRIBUTORS, DEVELOPER GROUP, OR ORGANIZATION BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-7. Severability and Canonical Language
+7. Future Versions, Severability, and Canonical Language
+
+If the copyright holder designates the Software under LicenseRef-PMP-BsSL-1.0-or-later, You may, at Your option, follow the terms and conditions either of this Version 1.0 or of any later version published by Progmasoft.
 
 If any provision of this License is held invalid or unenforceable under applicable law, that provision shall be limited or reformed to the minimum extent necessary to make it enforceable, and the remaining provisions shall remain in full force and effect.
 
@@ -138,7 +141,7 @@ License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses
 You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a work; no other modifications to the license text are permitted.`;
 
 const pmpBsslFr = `Progmasoft Public BSD-style Source License, Version 1.0 (PMP-BsSL 1.0)
-Identifiant SPDX : LicenseRef-PMP-BsSL-1.0-only
+Identifiant SPDX : LicenseRef-PMP-BsSL-1.0-only (ou LicenseRef-PMP-BsSL-1.0-or-later)
 URL canonique : https://license.progmasoft.com/pmp-bssl/1.0
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
@@ -189,7 +192,9 @@ DANS LA MESURE MAXIMALE AUTORISÉE PAR LA LOI APPLICABLE, LE LOGICIEL EST FOURNI
 
 DANS LA MESURE MAXIMALE AUTORISÉE PAR LA LOI APPLICABLE, EN AUCUN CAS LE TITULAIRE DES DROITS D'AUTEUR, LES CONTRIBUTEURS, LE GROUPE DE DÉVELOPPEURS OU L'ORGANISATION NE POURRONT ÊTRE TENUS RESPONSABLES DE TOUT DOMMAGE DIRECT, INDIRECT, ACCESSOIRE, SPÉCIAL, EXEMPLAIRE OU CONSÉCUTIF (Y COMPRIS, SANS S'Y LIMITER, L'ACQUISITION DE BIENS OU SERVICES DE SUBSTITUTION, LA PERTE D'USAGE, DE DONNÉES OU DE BÉNÉFICES, OU L'INTERRUPTION D'ACTIVITÉ), QUELLE QU'EN SOIT LA CAUSE ET QUEL QUE SOIT LE FONDEMENT JURIDIQUE DE LA RESPONSABILITÉ, CONTRACTUELLE, SANS FAUTE OU DÉLICTUELLE (Y COMPRIS LA NÉGLIGENCE OU AUTRE), DÉCOULANT DE QUELQUE MANIÈRE QUE CE SOIT DE L'UTILISATION DE CE LOGICIEL, MÊME S'ILS ONT ÉTÉ AVISÉS DE LA POSSIBILITÉ D'UN TEL DOMMAGE.
 
-7. Divisibilité et langue canonique
+7. Versions ultérieures, divisibilité et langue canonique
+
+Si le titulaire des droits d'auteur place le Logiciel sous LicenseRef-PMP-BsSL-1.0-or-later, Vous pouvez, à Votre choix, suivre les termes et conditions de la présente Version 1.0 ou de toute version ultérieure publiée par Progmasoft.
 
 Si une disposition quelconque de la présente Licence est jugée invalide ou inapplicable en vertu de la loi applicable, cette disposition sera limitée ou réformée dans la stricte mesure nécessaire pour la rendre applicable, et les autres dispositions resteront pleinement en vigueur.
 
@@ -200,7 +205,7 @@ Licence du présent texte de licence : CC-BY-ND-4.0 (https://creativecommons.org
 Vous pouvez remplacer <ANNÉE> et <TITULAIRE DES DROITS D'AUTEUR> lors de l'adoption de la présente Licence pour une œuvre ; aucune autre modification du texte de la licence n'est autorisée.`;
 
 const pmpSbsslEn = `Progmasoft Public Simplified BSD-style Source License, Version 1.0 (PMP-SBsSL 1.0)
-SPDX-License-Identifier: LicenseRef-PMP-SBsSL-1.0-only
+SPDX-License-Identifier: LicenseRef-PMP-SBsSL-1.0-only (or LicenseRef-PMP-SBsSL-1.0-or-later)
 Canonical URL: https://license.progmasoft.com/pmp-sbssl/1.0
 
 Copyright (c) <YEAR> <COPYRIGHT HOLDER>
@@ -221,7 +226,9 @@ TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS 
 
 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-4. Severability and Canonical Language
+4. Future Versions, Severability, and Canonical Language
+
+If the copyright holder designates the Software under LicenseRef-PMP-SBsSL-1.0-or-later, You may, at Your option, follow the terms and conditions either of this Version 1.0 or of any later version published by Progmasoft.
 
 If any provision of this License is held invalid or unenforceable under applicable law, that provision shall be limited or reformed to the minimum extent necessary to make it enforceable, and the remaining provisions shall remain in full force and effect.
 
@@ -232,7 +239,7 @@ License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses
 You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a work; no other modifications to the license text are permitted.`;
 
 const pmpSbsslFr = `Progmasoft Public Simplified BSD-style Source License, Version 1.0 (PMP-SBsSL 1.0)
-Identifiant SPDX : LicenseRef-PMP-SBsSL-1.0-only
+Identifiant SPDX : LicenseRef-PMP-SBsSL-1.0-only (ou LicenseRef-PMP-SBsSL-1.0-or-later)
 URL canonique : https://license.progmasoft.com/pmp-sbssl/1.0
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
@@ -255,7 +262,9 @@ DANS LA MESURE MAXIMALE AUTORISÉE PAR LA LOI APPLICABLE, LE LOGICIEL EST FOURNI
 
 DANS LA MESURE MAXIMALE AUTORISÉE PAR LA LOI APPLICABLE, EN AUCUN CAS LE TITULAIRE DES DROITS D'AUTEUR OU LES CONTRIBUTEURS NE POURRONT ÊTRE TENUS RESPONSABLES DE TOUT DOMMAGE DIRECT, INDIRECT, ACCESSOIRE, SPÉCIAL, EXEMPLAIRE OU CONSÉCUTIF (Y COMPRIS, SANS S'Y LIMITER, L'ACQUISITION DE BIENS OU SERVICES DE SUBSTITUTION, LA PERTE D'USAGE, DE DONNÉES OU DE BÉNÉFICES, OU L'INTERRUPTION D'ACTIVITÉ), QUELLE QU'EN SOIT LA CAUSE ET QUEL QUE SOIT LE FONDEMENT JURIDIQUE DE LA RESPONSABILITÉ, CONTRACTUELLE, SANS FAUTE OU DÉLICTUELLE (Y COMPRIS LA NÉGLIGENCE OU AUTRE), DÉCOULANT DE QUELQUE MANIÈRE QUE CE SOIT DE L'UTILISATION DE CE LOGICIEL, MÊME S'ILS ONT ÉTÉ AVISÉS DE LA POSSIBILITÉ D'UN TEL DOMMAGE.
 
-4. Divisibilité et langue canonique
+4. Versions ultérieures, divisibilité et langue canonique
+
+Si le titulaire des droits d'auteur place le Logiciel sous LicenseRef-PMP-SBsSL-1.0-or-later, Vous pouvez, à Votre choix, suivre les termes et conditions de la présente Version 1.0 ou de toute version ultérieure publiée par Progmasoft.
 
 Si une disposition quelconque de la présente Licence est jugée invalide ou inapplicable en vertu de la loi applicable, cette disposition sera limitée ou réformée dans la stricte mesure nécessaire pour la rendre applicable, et les autres dispositions resteront pleinement en vigueur.
 
@@ -393,6 +402,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
       "1.0": {
         id: "1.0",
         spdx: "LicenseRef-PMP-BsSL-1.0-only",
+        spdxOrLater: "LicenseRef-PMP-BsSL-1.0-or-later",
         releasedAt: "2026-12-14",
         canonicalUrl: "https://license.progmasoft.com/pmp-bssl/1.0",
         texts: {
@@ -401,20 +411,20 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
         },
         checksums: {
           "en-us": {
-            txt: "e7c0b5cb15575897f07bb5e8aba1f613eb167fb5f008396d25786bf795e7d265",
-            md: "9a167fc1d245fd972b6ef5cc5922b1e277f6195125c2789f4da8c4e52311728f",
-            rst: "f853c0a897496805b2c0f6a35fcfe51371724e7b1f43910e19f70f78f7a37a25",
-            texi: "630c68416a70404945097e657d6879d500dfc14660e53bc3be1b998e4b26277f",
-            tex: "c45b0cd88102be6379ec9189bb6f0b8de25e6f108a30a83dfd976236b6b4e5b9",
-            odt: "e3cb8d9f4e54052e9ef30d9bd1a80f09a38230d16d9081c602117d23dd7488c8",
+            txt: "bc35baa69b12d9f20c37eb4f9144408db7410cc73afac7af42fcb8f375f66517",
+            md: "3b5319774b22bd3288585ef19d7a1604bd6e51f7169a58492c77eff92553d9ef",
+            rst: "156a134e20c9870a6e758e6638cdaac88e56262d8fbcd8be7aa339af0eadc8ab",
+            texi: "688e189bf02ea3475e38c3e975f76c31df71fbd07d9c35f1fbc08fb9222c0466",
+            tex: "edd6e54154ef86d037dcdbfea74c6f3f89b9248748c481890ad71c80342c46c5",
+            odt: "9860f634911d4ab8a86236dc3b49b6dcf780398a55e0a7ad5bc5e008a0e91976",
           },
           "fr-fr": {
-            txt: "a20a3725d7473f9946eee8c027add8435ced988096486242eebbe048a037ace0",
-            md: "2047b9dbd3157afce650bafc15a7fc5e24900efd3722c677bcbd8b2be9095874",
-            rst: "9514575ac114610a9430bfa88d91ee06a7a5ebeeaeddb687a1e6ac2f4e9afd24",
-            texi: "b3e7bf921daa6d8f2772c3cbfdb54bc3fe140fa30f1e195b77fff25da6663b2e",
-            tex: "0349500e16332be85b6c7cd6ae687a3e46e5c7d123bd36813cc15faef5553ba8",
-            odt: "c55131bbba3e892f17da429bc3bba7905a681c70ce19579f7de26c2ffa30a3b6",
+            txt: "a064289f883613940b9cea600770fd0bd058787e5e7c8b1f28ba96d9833ee433",
+            md: "887b6d49f9dec4c37fb981cfdd091d3a5616413a539349a8bb9e7d73e284d9a2",
+            rst: "e16d1d14d2cbc9f92d8ef358b0b41ada1a05a3153b4f0fb4e35bafc948a0624e",
+            texi: "d232266bc113b89cf8e060d0cafc182f7b4e5bd9f96929a03a27ff7323c55c33",
+            tex: "eaf4743a065591814b71bef692c1ef4fd77966d29bcb4a8874d6a2e45c51bad2",
+            odt: "8d7e197a7e9ebc2a1532dfa28d6739bb204fa67b508eff552cd3fdbd5b41b3d9",
           },
         },
       },
@@ -539,6 +549,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
       "1.0": {
         id: "1.0",
         spdx: "LicenseRef-PMP-SBsSL-1.0-only",
+        spdxOrLater: "LicenseRef-PMP-SBsSL-1.0-or-later",
         releasedAt: "2026-12-14",
         canonicalUrl: "https://license.progmasoft.com/pmp-sbssl/1.0",
         texts: {
@@ -547,20 +558,20 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
         },
         checksums: {
           "en-us": {
-            txt: "df02787e1a0db2bea51ebaec58f0fb0a669c8afacb6fc2b18c0378e1c19937a7",
-            md: "58b6c3a3a321fb9c7d14c6e9a7e86417f70f6641ffd91334d13f38ca2fd12b8a",
-            rst: "486742dd204f177a745bd5c8e3489326e29225c4b475ad28d3dc3e986a3a67b2",
-            texi: "621403eded1b2c7d483c4c946d3d080361013fc939e29b4d372fcb9152d86d3e",
-            tex: "9e424dd48f702e9677afc42ed4e15e6ae9c61910cf794dc49e2d7df61656fe6d",
-            odt: "31feab0d7fd8bc14e408efa30c7764733ede5ff9b933a914e31f8728ff149780",
+            txt: "85c80d55ec63c31a4138c7a7d9a4b03971a0a6cd2bb7fdaea49a05098e0c37df",
+            md: "cfee7600c8af880dc16ecf42d24e446e240fc7448f1d9fa7fafe3f5077c54544",
+            rst: "e80bd97c2283d257eec57a16240c212171966dd6d50d3030c376364e4f8ce0be",
+            texi: "d48b391233e85db66f715d6de0564872a9154028322e8aac4ff7b5b39d3cf22e",
+            tex: "71ad4175055df34e95a41f5f509a89fe2fa27c8f0a1013520c7aef761d9cc43b",
+            odt: "b55f0a6d420e3d997995f5c27536471a3d840613dd8bdc66501c6801fe8ec8aa",
           },
           "fr-fr": {
-            txt: "8ebd8031560032ed2b1c86120428225dace50413274d405e8ed1e9af167ab720",
-            md: "1ba985bdd21d14e28b86581cc26c35a40a77f05fb4d126b30431ae9a57fac167",
-            rst: "9e0c37774dc288d8f055dc5743cb84bb3a98177a5b9e45088ebdfa0fd98fea67",
-            texi: "e40c1bd1b34e3191a75d0ac8fa849b3ffb579958da73c27bc61084791e74337b",
-            tex: "9a11316c9a9e767bb8a105782fe4727a98f5a3f981147dd43fdca4bf36f6844c",
-            odt: "89651e4f447bfda7bb6614b6db65aa3cc8e03d69fbb1a2133f5b4e0308901d9c",
+            txt: "5826ea3e9d6c9066c3b8306993c5667ce169cdf2c30cecd0e64f12023d07598b",
+            md: "417dff0084db2f2b1c65417bccf656f43d1e0d2c5ecb70a08a1cba346839198d",
+            rst: "eb9435698d90f36ac76f18186bf3512d1c08e9642faeaaa3a7685fdba3ed110b",
+            texi: "902d80533e698035e3b210bec52fd436f0e8bef60c9ea56b7a18c11911ab5979",
+            tex: "ca1d729b06b4a07da25f9102c416a4feb2744127cc501e70607356fb37e67a92",
+            odt: "976b9fe86faef40546ac74466f15cc2e9a85e0f10395700f14ebcd3798ba92e8",
           },
         },
       },

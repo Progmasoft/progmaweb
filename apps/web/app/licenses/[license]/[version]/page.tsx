@@ -66,7 +66,8 @@ export default async function LicenseVersionPage({
               {def.shortName} {ver.id}
             </h1>
             <p className="pm-lede">
-              {def.fullName} · <code>{ver.spdx}</code>
+              {def.fullName} · <code>{ver.spdx}</code> ·{" "}
+              <code>{ver.spdxOrLater}</code>
             </p>
           </div>
         </section>

@@ -8,19 +8,23 @@ import type { LicenseUiMessages } from "@/lib/license-messages";
 
 export function LicenseAdoptHelper({
   spdx,
+  spdxOrLater,
   canonicalText,
   ui,
 }: {
   spdx: string;
+  spdxOrLater: string;
   canonicalText: string;
   ui: LicenseUiMessages;
 }) {
   const [year, setYear] = useState("2026");
   const [holder, setHolder] = useState(ui.adopt.holderPlaceholder);
+  const [spdxMode, setSpdxMode] = useState<"only" | "or-later">("only");
   const [copied, setCopied] = useState<string | null>(null);
 
   const safeYear = year.trim() || "2026";
   const safeHolder = holder.trim() || ui.adopt.holderPlaceholder;
+  const activeSpdx = spdxMode === "only" ? spdx : spdxOrLater;
 
   const filledLicense = canonicalText
     .replace("<YEAR>", safeYear)
@@ -28,17 +32,17 @@ export function LicenseAdoptHelper({
 
   const spdxHeaders = [
     `// SPDX-FileCopyrightText: ${safeYear} ${safeHolder}`,
-    `// SPDX-License-Identifier: ${spdx}`,
+    `// SPDX-License-Identifier: ${activeSpdx}`,
     "",
     `# SPDX-FileCopyrightText: ${safeYear} ${safeHolder}`,
-    `# SPDX-License-Identifier: ${spdx}`,
+    `# SPDX-License-Identifier: ${activeSpdx}`,
   ].join("\n");
 
   const manifests = [
-    `// MODULE.csx (Tazel)\nLicense = "${spdx}",`,
-    `<!-- .csproj (.NET) -->\n<PackageLicenseExpression>${spdx}</PackageLicenseExpression>`,
-    `// package.json (Node.js)\n"license": "${spdx}"`,
-    `# Cargo.toml (Rust)\nlicense = "${spdx}"`,
+    `// MODULE.csx (Tazel)\nLicense = "${activeSpdx}",`,
+    `<!-- .csproj (.NET) -->\n<PackageLicenseExpression>${activeSpdx}</PackageLicenseExpression>`,
+    `// package.json (Node.js)\n"license": "${activeSpdx}"`,
+    `# Cargo.toml (Rust)\nlicense = "${activeSpdx}"`,
   ].join("\n\n");
 
   async function copy(key: string, value: string) {
@@ -76,6 +80,35 @@ export function LicenseAdoptHelper({
             maxLength={120}
           />
         </label>
+      </div>
+
+      <div className="pm-license-lang-switch" role="group">
+        <button
+          type="button"
+          className={
+            spdxMode === "only"
+              ? "pm-license-btn pm-license-btn-active"
+              : "pm-license-btn"
+          }
+          onClick={() => {
+            setSpdxMode("only");
+          }}
+        >
+          <code>{spdx}</code>
+        </button>
+        <button
+          type="button"
+          className={
+            spdxMode === "or-later"
+              ? "pm-license-btn pm-license-btn-active"
+              : "pm-license-btn"
+          }
+          onClick={() => {
+            setSpdxMode("or-later");
+          }}
+        >
+          <code>{spdxOrLater}</code>
+        </button>
       </div>
 
       <section className="pm-license-block">

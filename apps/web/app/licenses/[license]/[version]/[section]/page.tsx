@@ -79,7 +79,8 @@ export default async function LicenseSectionPage({
               {def.shortName} {ver.id} — {ui.tabs[section]}
             </h1>
             <p className="pm-lede">
-              {def.fullName} · <code>{ver.spdx}</code>
+              {def.fullName} · <code>{ver.spdx}</code> ·{" "}
+              <code>{ver.spdxOrLater}</code>
             </p>
           </div>
         </section>
@@ -120,6 +121,7 @@ export default async function LicenseSectionPage({
               <p>{ui.adopt.intro}</p>
               <LicenseAdoptHelper
                 spdx={ver.spdx}
+                spdxOrLater={ver.spdxOrLater}
                 canonicalText={ver.texts["en-us"]}
                 ui={ui}
               />
