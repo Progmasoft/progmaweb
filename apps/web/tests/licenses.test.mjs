@@ -2,13 +2,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { describe, expect, it } from "vitest";
+import { licenseCompatibilityFor } from "../lib/license-compatibility.ts";
 import { getLicenseUiMessages } from "../lib/license-messages.ts";
 import {
+  latestLicenseVersion,
   licenseFormats,
   licenseRoute,
   licenseSitemapUrls,
   licenseSlugs,
   licenseStorageUrl,
+  licenseVersionIds,
   licenses,
 } from "../lib/licenses.ts";
 import { supportedLocales } from "../lib/localization.ts";
@@ -36,44 +39,63 @@ describe("licenseRoute", () => {
     expect(licenseRoute("/pmp-nrl/1.0/adopt")).toBe(
       "/licenses/pmp-nrl/1.0/adopt",
     );
+    expect(licenseRoute("/pmp-bssl/1.0/compatibility")).toBe(
+      "/licenses/pmp-bssl/1.0/compatibility",
+    );
+    expect(licenseRoute("/pmp-bssl/1.1")).toBe("/licenses/pmp-bssl/1.1");
+    expect(licenseRoute("/pmp-bssl/1.1/compatibility")).toBe(
+      "/licenses/pmp-bssl/1.1/compatibility",
+    );
+    expect(licenseRoute("/pmp-sbssl/1.1/adopt")).toBe(
+      "/licenses/pmp-sbssl/1.1/adopt",
+    );
+    expect(licenseRoute("/pmp-nrl/1.0/compatibility")).toBe(
+      "/licenses/pmp-nrl/1.0/compatibility",
+    );
   });
 
   it("rejects unknown slugs, versions, and sections", () => {
     expect(licenseRoute("/unknown")).toBeNull();
     expect(licenseRoute("/pmp-bssl/2.0")).toBeNull();
+    expect(licenseRoute("/pmp-nrl/1.1")).toBeNull();
     expect(licenseRoute("/pmp-bssl/1.0/adapt")).toBeNull();
     expect(licenseRoute("/pmp-bssl/1.0/guide/extra")).toBeNull();
   });
 });
 
 describe("licenses catalog", () => {
-  it("exposes PMP-BsSL 1.0, PMP-SBsSL 1.0, and PMP-NRL 1.0 with valid checksums and storage URLs", () => {
+  it("exposes PMP-BsSL 1.1/1.0, PMP-SBsSL 1.1/1.0, and PMP-NRL 1.0 with valid checksums and storage URLs", () => {
     expect(licenseSlugs).toEqual(["pmp-bssl", "pmp-sbssl", "pmp-nrl"]);
-    expect(licenses["pmp-bssl"].versions["1.0"].spdx).toBe(
-      "LicenseRef-PMP-BsSL-1.0-only",
+    expect(licenses["pmp-bssl"].latestVersion).toBe("1.1");
+    expect(licenses["pmp-sbssl"].latestVersion).toBe("1.1");
+    expect(licenses["pmp-nrl"].latestVersion).toBe("1.0");
+    expect(latestLicenseVersion(licenses["pmp-bssl"]).spdx).toBe(
+      "LicenseRef-PMP-BsSL-1.1-only",
     );
-    expect(licenses["pmp-bssl"].versions["1.0"].spdxOrLater).toBe(
-      "LicenseRef-PMP-BsSL-1.0-or-later",
+    expect(latestLicenseVersion(licenses["pmp-bssl"]).spdxOrLater).toBe(
+      "LicenseRef-PMP-BsSL-1.1-or-later",
     );
-    expect(licenses["pmp-sbssl"].versions["1.0"].spdx).toBe(
-      "LicenseRef-PMP-SBsSL-1.0-only",
+    expect(latestLicenseVersion(licenses["pmp-sbssl"]).spdx).toBe(
+      "LicenseRef-PMP-SBsSL-1.1-only",
     );
-    expect(licenses["pmp-sbssl"].versions["1.0"].spdxOrLater).toBe(
-      "LicenseRef-PMP-SBsSL-1.0-or-later",
+    expect(latestLicenseVersion(licenses["pmp-sbssl"]).spdxOrLater).toBe(
+      "LicenseRef-PMP-SBsSL-1.1-or-later",
     );
-    expect(licenses["pmp-nrl"].versions["1.0"].spdx).toBe(
+    expect(latestLicenseVersion(licenses["pmp-nrl"]).spdx).toBe(
       "LicenseRef-PMP-NRL-1.0",
     );
-    expect(licenses["pmp-nrl"].versions["1.0"].spdxOrLater).toBeUndefined();
+    expect(latestLicenseVersion(licenses["pmp-nrl"]).spdxOrLater).toBeUndefined();
     for (const slug of licenseSlugs) {
-      const ver = licenses[slug].versions["1.0"];
-      for (const lang of ["en-us", "fr-fr"]) {
-        expect(ver.texts[lang].length).toBeGreaterThan(500);
-        for (const fmt of licenseFormats) {
-          expect(ver.checksums[lang][fmt]).toMatch(/^[0-9a-f]{64}$/);
-          expect(licenseStorageUrl(slug, "1.0", lang, fmt)).toBe(
-            `https://storage.progmasoft.com/license/${lang}/${slug}/1.0/LICENSE-1.0.${fmt}`,
-          );
+      for (const verId of licenseVersionIds(licenses[slug])) {
+        const ver = licenses[slug].versions[verId];
+        for (const lang of ["en-us", "fr-fr"]) {
+          expect(ver.texts[lang].length).toBeGreaterThan(500);
+          for (const fmt of licenseFormats) {
+            expect(ver.checksums[lang][fmt]).toMatch(/^[0-9a-f]{64}$/);
+            expect(licenseStorageUrl(slug, verId, lang, fmt)).toBe(
+              `https://storage.progmasoft.com/license/${lang}/${slug}/${verId}/LICENSE-${verId}.${fmt}`,
+            );
+          }
         }
       }
     }
@@ -87,7 +109,33 @@ describe("licenses catalog", () => {
     expect(urls).toContain("https://license.progmasoft.com/pmp-sbssl/1.0/faq");
     expect(urls).toContain("https://license.progmasoft.com/pmp-nrl");
     expect(urls).toContain("https://license.progmasoft.com/pmp-nrl/1.0/adopt");
-    expect(urls).toHaveLength(16);
+    expect(urls).toContain(
+      "https://license.progmasoft.com/pmp-bssl/1.0/compatibility",
+    );
+    expect(urls).toContain(
+      "https://license.progmasoft.com/pmp-bssl/1.1/compatibility",
+    );
+    expect(urls).toContain(
+      "https://license.progmasoft.com/pmp-nrl/1.0/compatibility",
+    );
+    expect(urls).toHaveLength(29);
+  });
+
+  it("provides per-license compatibility categories (A/B/R/X) with no Category X entries for PMP-NRL 1.0", () => {
+    for (const slug of licenseSlugs) {
+      for (const locale of ["en-US", "fr-FR"]) {
+        const guide = licenseCompatibilityFor(slug, locale);
+        expect(guide.categories.map((c) => c.code)).toEqual(["A", "B", "R", "X"]);
+        const spdxList = guide.entries.map((e) => e.spdx).join(" ");
+        expect(spdxList).toContain("MPL-2.0");
+        expect(spdxList).toContain("EPL-2.0");
+        expect(spdxList).toContain("CDDL-1.1");
+      }
+    }
+    const bsslEntries = licenseCompatibilityFor("pmp-bssl", "en-US").entries;
+    expect(bsslEntries.some((e) => e.category === "X" && e.spdx.includes("GPL-2.0-only"))).toBe(true);
+    const nrlEntries = licenseCompatibilityFor("pmp-nrl", "en-US").entries;
+    expect(nrlEntries.some((e) => e.category === "X")).toBe(false);
   });
 
   it("provides localized UI messages for all supported locales", () => {

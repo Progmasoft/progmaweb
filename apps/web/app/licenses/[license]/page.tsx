@@ -6,10 +6,13 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { LicenseNav } from "@/components/LicenseNav";
 import { SiteHeader } from "@/components/SiteHeader";
+import { accentStyle } from "@/lib/brand-colours";
 import { getLicenseUiMessages } from "@/lib/license-messages";
 import {
   isLicenseSlug,
+  latestLicenseVersion,
   licenseCopyFor,
+  licenseVersionIds,
   licenses,
 } from "@/lib/licenses";
 import { getLocale } from "@/lib/locale.server";
@@ -45,7 +48,8 @@ export default async function LicenseOverviewPage({
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   const def = licenses[license];
-  const latest = def.versions[def.latestVersion];
+  const latest = latestLicenseVersion(def);
+  const allVersions = licenseVersionIds(def);
   const copy = licenseCopyFor(def, locale);
   const m = def.matrix;
   const yesNo = (flag: boolean) => (flag ? ui.yes : ui.no);
@@ -72,77 +76,112 @@ export default async function LicenseOverviewPage({
   ];
 
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-catalog pm-licenses">
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
           <div className="pm-shell pm-product-hero">
+            <p className="eyebrow">{ui.eyebrow}</p>
+            <h1 className="pm-serif">
+              {def.shortName} {def.latestVersion}
+            </h1>
+            <p className="pm-lede">
+              {def.fullName} — {copy.summary}
+            </p>
             <LicenseNav
               slug={def.slug}
               version={def.latestVersion}
               active="overview"
               ui={ui}
             />
-            <h1 className="pm-serif">
-              {def.shortName} — {def.fullName}
-            </h1>
-            <p className="pm-lede">{copy.summary}</p>
-            <dl className="pm-license-meta">
-              <div>
-                <dt>{ui.spdxLabel}</dt>
-                <dd>
-                  <code>{latest.spdx}</code>
-                  {latest.spdxOrLater ? (
-                    <>
-                      {" "}
-                      · <code>{latest.spdxOrLater}</code>
-                    </>
-                  ) : null}
-                </dd>
-              </div>
-              <div>
-                <dt>{ui.latestVersion}</dt>
-                <dd>
-                  <a href={`/${def.slug}/${def.latestVersion}`}>
-                    {def.latestVersion}
-                  </a>{" "}
-                  ({latest.releasedAt})
-                </dd>
-              </div>
-              <div>
-                <dt>{ui.repository}</dt>
-                <dd>
-                  <a href={def.repoUrl} rel="noopener noreferrer">
-                    {def.repoUrl.replace("https://", "")}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{ui.textLicenseLabel}</dt>
-                <dd>
-                  <a href={def.textLicenseUrl} rel="noopener noreferrer">
-                    {def.textLicense}
-                  </a>
-                </dd>
-              </div>
-            </dl>
           </div>
         </section>
 
-        <section className="pm-shell pm-license-section">
-          <p>{copy.whenToChoose}</p>
-          <p className="pm-license-notice">{ui.canonicalLanguageNote}</p>
-          <div className="pm-license-table-wrap">
-            <table className="pm-license-table">
-              <tbody>
-                {facts.map(([label, value]) => (
-                  <tr key={label}>
-                    <th>{label}</th>
-                    <td>{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <section className="pm-section">
+          <div className="pm-shell pm-detail">
+            <div className="pm-license-stack">
+              <p className="pm-lede">{copy.whenToChoose}</p>
+              <p className="pm-license-notice" role="note">
+                {ui.canonicalLanguageNote}
+              </p>
+              <div className="pm-license-table-wrap">
+                <table className="pm-license-table">
+                  <tbody>
+                    {facts.map(([label, value]) => (
+                      <tr key={label}>
+                        <th>{label}</th>
+                        <td>{value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside className="pm-aside">
+              <span
+                className="pm-accent pm-live-accent"
+                style={accentStyle(def.accent)}
+                aria-hidden="true"
+              />
+              <dl className="pm-facts">
+                <div>
+                  <dt>{ui.spdxLabel}</dt>
+                  <dd dir="ltr">
+                    <code>{latest.spdx}</code>
+                    {latest.spdxOrLater ? (
+                      <>
+                        <br />
+                        <code>{latest.spdxOrLater}</code>
+                      </>
+                    ) : null}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{ui.latestVersion}</dt>
+                  <dd>
+                    {allVersions.map((verId, index) => (
+                      <span key={verId}>
+                        {index > 0 ? " · " : null}
+                        <a href={`/${def.slug}/${verId}`}>{verId}</a>
+                      </span>
+                    ))}{" "}
+                    ({latest.releasedAt})
+                  </dd>
+                </div>
+                <div>
+                  <dt>{ui.repository}</dt>
+                  <dd dir="ltr">
+                    <a href={def.repoUrl} rel="noopener noreferrer">
+                      {def.repoUrl.replace("https://", "")}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{ui.textLicenseLabel}</dt>
+                  <dd dir="ltr">
+                    <a href={def.textLicenseUrl} rel="noopener noreferrer">
+                      {def.textLicense}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <a className="button" href={`/${def.slug}/${def.latestVersion}`}>
+                {ui.actions.readText} →
+              </a>
+              <a
+                className="button button-secondary"
+                href={`/${def.slug}/${def.latestVersion}/compatibility`}
+              >
+                {ui.tabs.compatibility}
+              </a>
+              <a
+                className="button button-secondary"
+                href={`/${def.slug}/${def.latestVersion}/adopt`}
+              >
+                {ui.tabs.adopt}
+              </a>
+            </aside>
           </div>
         </section>
       </main>

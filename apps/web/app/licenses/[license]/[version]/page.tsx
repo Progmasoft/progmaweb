@@ -12,6 +12,7 @@ import {
   isLicenseSlug,
   isLicenseVersion,
   licenseCopyFor,
+  licenseVersion,
   licenses,
 } from "@/lib/licenses";
 import { getLocale } from "@/lib/locale.server";
@@ -27,7 +28,7 @@ export async function generateMetadata({
   }
   const locale = await getLocale();
   const def = licenses[license];
-  const ver = def.versions[version];
+  const ver = licenseVersion(license, version);
   const copy = licenseCopyFor(def, locale);
   return {
     title: `${def.shortName} ${ver.id}`,
@@ -48,20 +49,15 @@ export default async function LicenseVersionPage({
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   const def = licenses[license];
-  const ver = def.versions[version];
+  const ver = licenseVersion(license, version);
 
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-catalog pm-licenses">
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
           <div className="pm-shell pm-product-hero">
-            <LicenseNav
-              slug={def.slug}
-              version={ver.id}
-              active="text"
-              ui={ui}
-            />
+            <p className="eyebrow">{ui.eyebrow}</p>
             <h1 className="pm-serif">
               {def.shortName} {ver.id}
             </h1>
@@ -74,19 +70,29 @@ export default async function LicenseVersionPage({
                 </>
               ) : null}
             </p>
+            <LicenseNav
+              slug={def.slug}
+              version={ver.id}
+              active="text"
+              ui={ui}
+            />
           </div>
         </section>
 
-        <section className="pm-shell pm-license-section">
-          <LicenseTextViewer
-            slug={def.slug}
-            version={ver.id}
-            spdx={ver.spdx}
-            texts={ver.texts}
-            checksums={ver.checksums}
-            defaultTextLocale={locale === "fr-FR" ? "fr-fr" : "en-us"}
-            ui={ui}
-          />
+        <section className="pm-section">
+          <div className="pm-shell">
+            <div className="pm-license-panel">
+              <LicenseTextViewer
+                slug={def.slug}
+                version={ver.id}
+                spdx={ver.spdx}
+                texts={ver.texts}
+                checksums={ver.checksums}
+                defaultTextLocale={locale === "fr-FR" ? "fr-fr" : "en-us"}
+                ui={ui}
+              />
+            </div>
+          </div>
         </section>
       </main>
       <Footer locale={locale} />

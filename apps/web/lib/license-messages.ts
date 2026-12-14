@@ -4,10 +4,17 @@
 import type { Locale } from "./localization.ts";
 
 export interface LicenseUiMessages {
+  eyebrow: string;
   catalogTitle: string;
   catalogDescription: string;
+  comparisonHeading: string;
   independentNotice: string;
   allLicenses: string;
+  stats: {
+    licenses: string;
+    languages: string;
+    formats: string;
+  };
   spdxLabel: string;
   latestVersion: string;
   repository: string;
@@ -38,7 +45,16 @@ export interface LicenseUiMessages {
     text: string;
     guide: string;
     faq: string;
+    compatibility: string;
     adopt: string;
+  };
+  compatibility: {
+    criteriaHeading: string;
+    matrixHeading: string;
+    licenseCol: string;
+    categoryCol: string;
+    outboundCol: string;
+    reasonCol: string;
   };
   actions: {
     copySpdx: string;
@@ -68,12 +84,19 @@ export interface LicenseUiMessages {
 }
 
 const enUs: LicenseUiMessages = {
+  eyebrow: "PMP Licenses",
   catalogTitle: "PMP Licenses",
   catalogDescription:
     "Progmasoft Public Licenses (PMP Licenses) — permissive open-source and public-domain-equivalent licenses published by Progmasoft for global use. Canonical text is en-US with an official fr-FR translation.",
+  comparisonHeading: "Side-by-side comparison",
   independentNotice:
     "Progmasoft publishes these licenses for general public adoption. Progmasoft's own products are not required to use them and choose their licenses independently.",
   allLicenses: "All licenses",
+  stats: {
+    licenses: "Published licenses",
+    languages: "Text languages",
+    formats: "Download formats",
+  },
   spdxLabel: "SPDX",
   latestVersion: "Latest version",
   repository: "Repository",
@@ -106,13 +129,22 @@ const enUs: LicenseUiMessages = {
     text: "License text",
     guide: "Guide",
     faq: "FAQ",
+    compatibility: "Compatibility",
     adopt: "Adopt",
+  },
+  compatibility: {
+    criteriaHeading: "Category definitions",
+    matrixHeading: "License-by-license breakdown",
+    licenseCol: "License",
+    categoryCol: "Category",
+    outboundCol: "Outbound",
+    reasonCol: "Rationale",
   },
   actions: {
     copySpdx: "Copy SPDX header",
     copyText: "Copy license text",
     copied: "Copied",
-    readText: "Read 1.0 text",
+    readText: "Read license text",
     downloads: "Download formats",
     checksums: "SHA-256 checksums",
     englishCanonical: "English (en-US · Canonical)",
@@ -140,12 +172,19 @@ const enUs: LicenseUiMessages = {
 };
 
 const frFr: LicenseUiMessages = {
+  eyebrow: "PMP Licenses",
   catalogTitle: "PMP Licenses — Licences publiques Progmasoft",
   catalogDescription:
     "Licences open source permissives publiées par Progmasoft pour un usage mondial. Le texte canonique est en anglais (en-US) avec une traduction officielle en français (fr-FR).",
+  comparisonHeading: "Comparaison côte à côte",
   independentNotice:
     "Progmasoft publie ces licences pour une adoption publique libre. Les produits de Progmasoft ne sont pas tenus de les utiliser et choisissent leur licence indépendamment.",
   allLicenses: "Toutes les licences",
+  stats: {
+    licenses: "Licences publiées",
+    languages: "Langues de texte",
+    formats: "Formats de fichier",
+  },
   spdxLabel: "SPDX",
   latestVersion: "Dernière version",
   repository: "Dépôt",
@@ -178,13 +217,22 @@ const frFr: LicenseUiMessages = {
     text: "Texte de la licence",
     guide: "Guide",
     faq: "FAQ",
+    compatibility: "Compatibilité",
     adopt: "Adopter",
+  },
+  compatibility: {
+    criteriaHeading: "Critères des catégories",
+    matrixHeading: "Analyse détaillée par licence",
+    licenseCol: "Licence",
+    categoryCol: "Catégorie",
+    outboundCol: "Sens sortant",
+    reasonCol: "Justification",
   },
   actions: {
     copySpdx: "Copier l'en-tête SPDX",
     copyText: "Copier le texte",
     copied: "Copié",
-    readText: "Lire le texte 1.0",
+    readText: "Lire le texte",
     downloads: "Formats téléchargeables",
     checksums: "Empreintes SHA-256",
     englishCanonical: "English (en-US · Canonique)",
@@ -232,6 +280,7 @@ const deDe: LicenseUiMessages = {
     text: "Lizenztext",
     guide: "Leitfaden",
     faq: "FAQ",
+    compatibility: "Kompatibilität",
     adopt: "Übernehmen",
   },
   actions: {
@@ -239,7 +288,7 @@ const deDe: LicenseUiMessages = {
     copySpdx: "SPDX-Header kopieren",
     copyText: "Lizenztext kopieren",
     copied: "Kopiert",
-    readText: "Text 1.0 lesen",
+    readText: "Lizenztext lesen",
     downloads: "Download-Formate",
     checksums: "SHA-256-Prüfsummen",
   },
@@ -268,6 +317,7 @@ const ruRu: LicenseUiMessages = {
     text: "Текст лицензии",
     guide: "Руководство",
     faq: "FAQ",
+    compatibility: "Совместимость",
     adopt: "Применить",
   },
   actions: {
@@ -275,7 +325,7 @@ const ruRu: LicenseUiMessages = {
     copySpdx: "Копировать SPDX",
     copyText: "Копировать текст",
     copied: "Скопировано",
-    readText: "Читать текст 1.0",
+    readText: "Читать текст",
     downloads: "Форматы загрузки",
     checksums: "Контрольные суммы SHA-256",
   },
