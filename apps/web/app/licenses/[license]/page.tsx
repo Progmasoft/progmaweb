@@ -87,7 +87,7 @@ export default async function LicenseOverviewPage({
               <div>
                 <dt>{ui.spdxLabel}</dt>
                 <dd>
-                  <code>{latest.spdx}</code>
+                  <code>{latest.spdx}</code> · <code>{latest.spdxOrLater}</code>
                 </dd>
               </div>
               <div>

@@ -47,8 +47,14 @@ describe("licenses catalog", () => {
     expect(licenses["pmp-bssl"].versions["1.0"].spdx).toBe(
       "LicenseRef-PMP-BsSL-1.0-only",
     );
+    expect(licenses["pmp-bssl"].versions["1.0"].spdxOrLater).toBe(
+      "LicenseRef-PMP-BsSL-1.0-or-later",
+    );
     expect(licenses["pmp-sbssl"].versions["1.0"].spdx).toBe(
       "LicenseRef-PMP-SBsSL-1.0-only",
+    );
+    expect(licenses["pmp-sbssl"].versions["1.0"].spdxOrLater).toBe(
+      "LicenseRef-PMP-SBsSL-1.0-or-later",
     );
     for (const slug of licenseSlugs) {
       const ver = licenses[slug].versions["1.0"];

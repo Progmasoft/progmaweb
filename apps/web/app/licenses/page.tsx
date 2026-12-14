@@ -52,7 +52,9 @@ export default async function LicensesCatalogPage() {
                         {def.shortName} {def.latestVersion}
                       </a>
                     </h2>
-                    <code className="pm-license-spdx">{latest.spdx}</code>
+                    <code className="pm-license-spdx">
+                      {latest.spdx} · {latest.spdxOrLater}
+                    </code>
                   </div>
                   <p className="pm-license-fullname">{def.fullName}</p>
                   <p>{copy.summary}</p>
