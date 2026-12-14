@@ -91,17 +91,17 @@ Copyright (c) <YEAR> <COPYRIGHT HOLDER>
 
 "Contributor" means the Licensor and any individual or legal entity on behalf of whom a Contribution has been received by the Licensor and subsequently incorporated within the Software.
 
-"Contribution" means any work of authorship, including the original version of the Software and any modifications or additions to that Software, that is intentionally submitted to the Licensor for inclusion in the Software.
+"Contribution" means any work of authorship, including the original version of the Software and any modifications or additions to that Software, that is intentionally submitted to the Licensor for inclusion in the Software by the copyright owner or by an individual or legal entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives for the purpose of discussing and improving the Software, excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
 
 "You" (or "Your") means an individual or legal entity exercising permissions granted by this License.
 
-2. Grant of Copyright License
+2. Grant of Copyright License and Contributions
 
-Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to use, copy, reproduce, modify, prepare derivative works of, publicly display, publicly perform, distribute (in source or binary form), sell, and sublicense the Software and any derivative works, for any purpose, including commercial and proprietary (closed-source) purposes.
+(a) Copyright Grant. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to use, copy, reproduce, modify, prepare derivative works of, publicly display, publicly perform, distribute (in source or binary form), sell, and sublicense the Software and any derivative works, for any purpose, including commercial and proprietary (closed-source) purposes. You are not required to mark or state any modifications You make to the Software.
 
-You are not required to mark or state any modifications You make to the Software.
+(b) Sublicensing Limits. Any sublicense You grant may not remove or weaken the disclaimers or non-endorsement limitations of this License as applied to the Licensor or Contributors, and may not grant patent rights broader than those You received under Section 4.
 
-Any sublicense You grant may not remove or weaken the disclaimers or non-endorsement limitations of this License as applied to the Licensor or Contributors, and may not grant patent rights broader than those You received under Section 4.
+(c) Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Software by You to the Licensor shall be licensed under the terms and conditions of this License, without any additional terms or conditions. Submitting a Contribution does not transfer copyright ownership; You retain ownership of Your Contribution and warrant only that You have the authority to grant the licenses herein for Your Contribution. The Licensor is under no obligation to review, accept, or incorporate any Contribution, and the copyright and patent licenses granted by a Contributor with respect to a Contribution apply upon its incorporation into the Software or its distribution by the Contributor under this License.
 
 3. Conditions
 
@@ -153,17 +153,17 @@ Copyright (c) <ANNÉE> <TITULAIRE DES DROITS D'AUTEUR>
 
 « Contributeur » désigne le Concédant ainsi que toute personne physique ou morale au nom de laquelle une Contribution a été reçue par le Concédant puis intégrée au Logiciel.
 
-« Contribution » désigne toute œuvre de l'esprit, y compris la version originale du Logiciel et toute modification ou ajout à celui-ci, soumise intentionnellement au Concédant en vue de son inclusion dans le Logiciel.
+« Contribution » désigne toute œuvre de l'esprit, y compris la version originale du Logiciel et toute modification ou ajout à celui-ci, soumise intentionnellement au Concédant en vue de son inclusion dans le Logiciel par le titulaire des droits d'auteur ou par une personne physique ou morale autorisée à soumettre en son nom. Aux fins de cette définition, « soumise » désigne toute forme de communication électronique, verbale ou écrite adressée au Concédant ou à ses représentants dans le but de discuter et d'améliorer le Logiciel, à l'exclusion des communications manifestement marquées ou désignées par écrit par le titulaire des droits comme « Not a Contribution » (Non-contribution).
 
 « Vous » (ou « Votre ») désigne toute personne physique ou morale exerçant les droits accordés par la présente Licence.
 
-2. Concession de licence de droit d'auteur
+2. Concession de licence de droit d'auteur et Contributions
 
-Sous réserve des termes et conditions de la présente Licence, chaque Contributeur Vous accorde par les présentes une licence de droit d'auteur perpétuelle, mondiale, non exclusive, gratuite, libre de redevances et irrévocable pour utiliser, copier, reproduire, modifier, créer des œuvres dérivées, afficher publiquement, exécuter publiquement, distribuer (sous forme source ou binaire), vendre et concéder en sous-licence le Logiciel et toute œuvre dérivée, à quelque fin que ce soit, y compris à des fins commerciales et propriétaires (code fermé).
+(a) Licence de droit d'auteur. Sous réserve des termes et conditions de la présente Licence, chaque Contributeur Vous accorde par les présentes une licence de droit d'auteur perpétuelle, mondiale, non exclusive, gratuite, libre de redevances et irrévocable pour utiliser, copier, reproduire, modifier, créer des œuvres dérivées, afficher publiquement, exécuter publiquement, distribuer (sous forme source ou binaire), vendre et concéder en sous-licence le Logiciel et toute œuvre dérivée, à quelque fin que ce soit, y compris à des fins commerciales et propriétaires (code fermé). Vous n'êtes pas tenu d'indiquer ou de signaler les modifications que Vous apportez au Logiciel.
 
-Vous n'êtes pas tenu d'indiquer ou de signaler les modifications que Vous apportez au Logiciel.
+(b) Limites de la sous-licence. Aucune sous-licence que Vous accordez ne peut supprimer ni affaiblir les clauses d'exclusion de garantie, de limitation de responsabilité ou de non-approbation de la présente Licence à l'égard du Concédant ou des Contributeurs, ni accorder des droits de brevet plus étendus que ceux que Vous avez reçus au titre de l'article 4.
 
-Aucune sous-licence que Vous accordez ne peut supprimer ni affaiblir les clauses d'exclusion de garantie, de limitation de responsabilité ou de non-approbation de la présente Licence à l'égard du Concédant ou des Contributeurs, ni accorder des droits de brevet plus étendus que ceux que Vous avez reçus au titre de l'article 4.
+(c) Soumission de Contributions. Sauf indication contraire explicite de Votre part, toute Contribution soumise intentionnellement par Vous au Concédant en vue de son inclusion dans le Logiciel est concédée sous les termes et conditions de la présente Licence, sans aucune condition supplémentaire. La soumission d'une Contribution n'emporte aucun transfert de propriété des droits d'auteur ; Vous conservez la propriété de Votre Contribution et déclarez uniquement disposer de l'autorité nécessaire pour accorder les licences prévues aux présentes. Le Concédant n'a aucune obligation d'examiner, d'accepter ou d'intégrer une Contribution, et les licences de droit d'auteur et de brevet accordées par un Contributeur au titre d'une Contribution s'appliquent dès son intégration dans le Logiciel ou sa distribution par le Contributeur sous la présente Licence.
 
 3. Conditions
 
@@ -209,7 +209,7 @@ Copyright (c) <YEAR> <COPYRIGHT HOLDER>
 
 Permission is hereby granted, free of charge, to any individual or legal entity obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, reproduce, modify, merge, publish, distribute (in source or binary form), sell, and sublicense copies of the Software and derivative works, for any purpose, including commercial and proprietary (closed-source) purposes, without any requirement to retain copyright notices, reproduce this license text, or state modifications.
 
-To the extent permitted by applicable law, the copyright holder waives or agrees not to assert moral rights to the extent necessary to exercise the rights granted under this License.
+To the greatest extent permitted by, but not in contravention of, applicable law, the copyright holder waives, or where waiver is not legally effective under applicable law, grants a limited, non-exclusive, royalty-free authorization to exercise and agrees not to assert, any moral rights (including rights of attribution and integrity) solely to the limited extent strictly necessary to enable You to exercise the rights granted under this Section 1 without attribution or notice requirements. Nothing in this License limits any non-waivable moral right that cannot lawfully be waived, authorized, or restricted under applicable law.
 
 2. Non-Endorsement
 
@@ -243,7 +243,7 @@ Copyright (c) <ANNÉE> <TITULAIRE DES DROITS D'AUTEUR>
 
 L'autorisation est accordée par les présentes, gratuitement, à toute personne physique ou morale obtenant une copie de ce logiciel et des fichiers de documentation associés (le « Logiciel »), d'utiliser, copier, reproduire, modifier, fusionner, publier, distribuer (sous forme source ou binaire), vendre et concéder en sous-licence des copies du Logiciel et des œuvres dérivées, à quelque fin que ce soit, y compris à des fins commerciales et propriétaires (code fermé), sans aucune obligation de conserver les mentions de droit d'auteur, de reproduire le présent texte de licence ou d'indiquer les modifications.
 
-Dans la mesure permise par la loi applicable, le titulaire des droits d'auteur renonce à ses droits moraux ou s'engage à ne pas les exercer dans la mesure nécessaire à l'exercice des droits accordés par la présente Licence.
+Dans toute la mesure permise par la loi applicable et sans y contrevenir, le titulaire des droits d'auteur renonce à ses droits moraux ou, lorsque la renonciation n'est pas juridiquement opposable en vertu de la loi applicable, accorde une autorisation limitée, non exclusive et gratuite d'exercer et s'engage à ne pas invoquer ses droits moraux (y compris les droits de paternité et de respect de l'œuvre) uniquement dans la stricte mesure nécessaire pour Vous permettre d'exercer les droits accordés au présent article 1 sans obligation d'attribution ni de mention. Aucune disposition de la présente Licence ne limite un droit moral inaliénable qui ne peut légalement faire l'objet d'une renonciation, d'une autorisation ou d'une restriction en vertu de la loi applicable.
 
 2. Absence d'approbation et de promotion
 
@@ -401,20 +401,20 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
         },
         checksums: {
           "en-us": {
-            txt: "ec31ececa50520d832c2651c45ad92b2ce64f9e377346213e4929461953389f2",
-            md: "32235485ec5a48041860b67f57650e632a96bc95b14bd8b35a55a1d8f5a335da",
-            rst: "c47f438299c7772635302c3eda44ca25d788b486e349c33747eb65bf1687d356",
-            texi: "031011879aa6b9a9b05d9d7addcfc26bc4f1d4a147541f356286a86c3b9c6c33",
-            tex: "dabd69c4a031eef28f5cf2c9ef6c08db83e691877e7240e7254dd4a8b127ae47",
-            odt: "41a82d01d052a7a45ec4b2d29076901eb5e94cca73a99cc931f8a06c94afb5b6",
+            txt: "e7c0b5cb15575897f07bb5e8aba1f613eb167fb5f008396d25786bf795e7d265",
+            md: "9a167fc1d245fd972b6ef5cc5922b1e277f6195125c2789f4da8c4e52311728f",
+            rst: "f853c0a897496805b2c0f6a35fcfe51371724e7b1f43910e19f70f78f7a37a25",
+            texi: "630c68416a70404945097e657d6879d500dfc14660e53bc3be1b998e4b26277f",
+            tex: "c45b0cd88102be6379ec9189bb6f0b8de25e6f108a30a83dfd976236b6b4e5b9",
+            odt: "e3cb8d9f4e54052e9ef30d9bd1a80f09a38230d16d9081c602117d23dd7488c8",
           },
           "fr-fr": {
-            txt: "e426f69e8c879c410537ee9ab6a1ba9ce9ff6437ee7cbdfd162a98bc0976f583",
-            md: "9fe24bf0c9983fc5ee7a7c23f26b8c2a29b456c35c74ae6839fc71e818f08c40",
-            rst: "c0370ac6ab83e9a1a7c86f6361d5a4997b6d41880807fb99b2f34c36d9291865",
-            texi: "1d56e92b79d482850c85e82ee690c0c91409d8c821e5869e7b5837fc23cdf671",
-            tex: "a229f5b3c914decee5b4fdc5551dcc1583ff7ed3e803bbeaa972aca4655af764",
-            odt: "b4640d775304fc164982272fcc2fda176da1937e7e002def7e8d057329d2ad28",
+            txt: "a20a3725d7473f9946eee8c027add8435ced988096486242eebbe048a037ace0",
+            md: "2047b9dbd3157afce650bafc15a7fc5e24900efd3722c677bcbd8b2be9095874",
+            rst: "9514575ac114610a9430bfa88d91ee06a7a5ebeeaeddb687a1e6ac2f4e9afd24",
+            texi: "b3e7bf921daa6d8f2772c3cbfdb54bc3fe140fa30f1e195b77fff25da6663b2e",
+            tex: "0349500e16332be85b6c7cd6ae687a3e46e5c7d123bd36813cc15faef5553ba8",
+            odt: "c55131bbba3e892f17da429bc3bba7905a681c70ce19579f7de26c2ffa30a3b6",
           },
         },
       },
@@ -547,20 +547,20 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
         },
         checksums: {
           "en-us": {
-            txt: "5fd3ede1977e60560e674d7d7def50d1fea155286837d1e0ba8fbe6f0e49504e",
-            md: "8f92e529d666a3f179958dd2e4f80dd4318541f16331702ce343ee95baacb195",
-            rst: "3f34cc2bda63331fe94ccbfcb217d1dce36fe25673ea700ccdc78f63dfc85b64",
-            texi: "f64f00fd21cf69f43991e25eeaf7b2b0b9481f191d07b973ec94ad31e7fe9bc7",
-            tex: "b361d754a6f4cce5f95dadfd851c06bccbf75bfbadea7d6a9a0577d021ff19e7",
-            odt: "b8df5881f9a35c17de8cdc0f3b8c25fbb84e2b6dacc741406d2b95278025e0bf",
+            txt: "df02787e1a0db2bea51ebaec58f0fb0a669c8afacb6fc2b18c0378e1c19937a7",
+            md: "58b6c3a3a321fb9c7d14c6e9a7e86417f70f6641ffd91334d13f38ca2fd12b8a",
+            rst: "486742dd204f177a745bd5c8e3489326e29225c4b475ad28d3dc3e986a3a67b2",
+            texi: "621403eded1b2c7d483c4c946d3d080361013fc939e29b4d372fcb9152d86d3e",
+            tex: "9e424dd48f702e9677afc42ed4e15e6ae9c61910cf794dc49e2d7df61656fe6d",
+            odt: "31feab0d7fd8bc14e408efa30c7764733ede5ff9b933a914e31f8728ff149780",
           },
           "fr-fr": {
-            txt: "edb9b93dbaa465ef0a16621f14e0bb60b06d7a6b1415ed1afb149bb4cc7740ed",
-            md: "4387abcacafa076e5fd5deeaaf654a781b3d9f17783ce113f3a7f67738450b70",
-            rst: "a2592c6e53236ed4ff3ea0c9c689be173c1d0caa8d92ecb3302b433ff8e8b1fa",
-            texi: "59e098dd8b5768d8f30fc06d1368e7d2b0443edd32c9bfed9e7d3028f363c1ad",
-            tex: "5839a31d38d97908fa1ecfcba8e67df463f8405d4d33b729c77e2f00c935ba16",
-            odt: "f8ddbd0946a8daa07cf5444e281e84fb99dea8398053abdeb617854cbe15bd41",
+            txt: "8ebd8031560032ed2b1c86120428225dace50413274d405e8ed1e9af167ab720",
+            md: "1ba985bdd21d14e28b86581cc26c35a40a77f05fb4d126b30431ae9a57fac167",
+            rst: "9e0c37774dc288d8f055dc5743cb84bb3a98177a5b9e45088ebdfa0fd98fea67",
+            texi: "e40c1bd1b34e3191a75d0ac8fa849b3ffb579958da73c27bc61084791e74337b",
+            tex: "9a11316c9a9e767bb8a105782fe4727a98f5a3f981147dd43fdca4bf36f6844c",
+            odt: "89651e4f447bfda7bb6614b6db65aa3cc8e03d69fbb1a2133f5b4e0308901d9c",
           },
         },
       },
