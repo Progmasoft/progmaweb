@@ -1,0 +1,285 @@
+/* SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com> */
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.pm-license-section {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.pm-license-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pm-license-tab,
+.pm-license-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-950);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pm-license-tab:hover,
+.pm-license-btn:hover {
+  border-color: var(--blue-600);
+}
+
+.pm-license-tab-active,
+.pm-license-btn-active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: var(--surface);
+}
+
+.pm-license-notice {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--blue-600);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--ink-800);
+  font-size: 14px;
+}
+
+.pm-license-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.pm-license-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.pm-license-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pm-license-card-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.pm-license-card-head a {
+  color: var(--ink-950);
+  text-decoration: none;
+}
+
+.pm-license-fullname {
+  margin: 0;
+  color: var(--ink-650);
+  font-size: 14px;
+}
+
+.pm-license-spdx {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--blue-100);
+  color: var(--ink-950);
+}
+
+.pm-license-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.pm-license-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.pm-license-meta dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-650);
+}
+
+.pm-license-meta dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--ink-950);
+}
+
+.pm-license-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.pm-license-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.pm-license-table th,
+.pm-license-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pm-license-table th {
+  background: var(--surface-muted);
+  color: var(--ink-800);
+  font-weight: 600;
+}
+
+.pm-license-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pm-license-lang-switch,
+.pm-license-copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pm-license-pre {
+  margin: 16px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--ink-950);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pm-license-pre-compact {
+  padding: 14px 16px;
+  font-size: 12.5px;
+}
+
+.pm-license-downloads {
+  margin-top: 28px;
+}
+
+.pm-license-format-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 18px;
+}
+
+.pm-license-download-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-950);
+  text-decoration: none;
+}
+
+.pm-license-download-link:hover {
+  border-color: var(--blue-600);
+}
+
+.pm-license-checksums summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink-800);
+}
+
+.pm-license-prose {
+  max-width: 820px;
+}
+
+.pm-license-block {
+  margin-top: 24px;
+}
+
+.pm-license-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pm-license-faq {
+  margin: 20px 0 0;
+}
+
+.pm-license-faq-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pm-license-faq-item dt {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink-950);
+}
+
+.pm-license-faq-item dd {
+  margin: 8px 0 0;
+  color: var(--ink-800);
+  line-height: 1.6;
+}
+
+.pm-license-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.pm-license-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-800);
+}
+
+.pm-license-field input {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-950);
+  font-size: 15px;
+}

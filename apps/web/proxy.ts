@@ -14,6 +14,7 @@ import {
 import { authorizeRoute, consoleRoute, issuerRoute } from "@/lib/credentials";
 import { productRoute } from "@/lib/sites";
 import { gitRoute } from "@/lib/git-messages";
+import { licenseRoute } from "@/lib/licenses";
 import { newsRoute } from "@/lib/news";
 import {
   contentSecurityPolicy,
@@ -70,6 +71,12 @@ const ownSites: OwnSite[] = [
     hosts: hostsOf("git"),
     root: "/git",
     route: gitRoute,
+    api: false,
+  },
+  {
+    hosts: hostsOf("license"),
+    root: "/licenses",
+    route: licenseRoute,
     api: false,
   },
 ];

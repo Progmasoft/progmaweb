@@ -1,0 +1,291 @@
+// SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import type { Locale } from "./localization.ts";
+
+export interface LicenseUiMessages {
+  catalogTitle: string;
+  catalogDescription: string;
+  independentNotice: string;
+  allLicenses: string;
+  spdxLabel: string;
+  latestVersion: string;
+  repository: string;
+  textLicenseLabel: string;
+  canonicalLanguageNote: string;
+  translationBanner: string;
+  yes: string;
+  no: string;
+  comprehensive: string;
+  none: string;
+  matrix: {
+    license: string;
+    commercial: string;
+    closedSource: string;
+    modify: string;
+    redistribute: string;
+    preserveCopyright: string;
+    preserveLicense: string;
+    patentClause: string;
+    patentRetaliation: string;
+    warrantyDisclaimer: string;
+    stateChanges: string;
+    nonEndorsement: string;
+  };
+  tabs: {
+    overview: string;
+    text: string;
+    guide: string;
+    faq: string;
+    adopt: string;
+  };
+  actions: {
+    copySpdx: string;
+    copyText: string;
+    copied: string;
+    readText: string;
+    downloads: string;
+    checksums: string;
+    englishCanonical: string;
+    frenchOfficial: string;
+  };
+  guideNotice: string;
+  adopt: {
+    heading: string;
+    intro: string;
+    yearLabel: string;
+    holderLabel: string;
+    holderPlaceholder: string;
+    licenseFileHeading: string;
+    spdxHeadersHeading: string;
+    manifestsHeading: string;
+    ndNote: string;
+  };
+  notFoundTitle: string;
+  notFoundBody: string;
+  backToCatalog: string;
+}
+
+const enUs: LicenseUiMessages = {
+  catalogTitle: "Progmasoft Public Licenses",
+  catalogDescription:
+    "Permissive open-source licenses published by Progmasoft for global use. Canonical text is en-US with an official fr-FR translation.",
+  independentNotice:
+    "Progmasoft publishes these licenses for general public adoption. Progmasoft's own products are not required to use them and choose their licenses independently.",
+  allLicenses: "All licenses",
+  spdxLabel: "SPDX",
+  latestVersion: "Latest version",
+  repository: "Repository",
+  textLicenseLabel: "License of text",
+  canonicalLanguageNote:
+    "Canonical legal text is English (en-US). French (fr-FR) is provided as an official informative translation.",
+  translationBanner:
+    "Official French (fr-FR) translation for convenience only. The English (en-US) version is the sole canonical and legally binding text.",
+  yes: "Yes",
+  no: "No",
+  comprehensive: "Comprehensive",
+  none: "None",
+  matrix: {
+    license: "License",
+    commercial: "Commercial use",
+    closedSource: "Closed-source use",
+    modify: "Modification",
+    redistribute: "Redistribution",
+    preserveCopyright: "Preserve copyright",
+    preserveLicense: "Preserve license text",
+    patentClause: "Patent clause",
+    patentRetaliation: "Patent retaliation",
+    warrantyDisclaimer: "Warranty disclaimer",
+    stateChanges: "State changes",
+    nonEndorsement: "Non-endorsement",
+  },
+  tabs: {
+    overview: "Overview",
+    text: "License text",
+    guide: "Guide",
+    faq: "FAQ",
+    adopt: "Adopt",
+  },
+  actions: {
+    copySpdx: "Copy SPDX header",
+    copyText: "Copy license text",
+    copied: "Copied",
+    readText: "Read 1.0 text",
+    downloads: "Download formats",
+    checksums: "SHA-256 checksums",
+    englishCanonical: "English (en-US · Canonical)",
+    frenchOfficial: "Français (fr-FR · Official translation)",
+  },
+  guideNotice:
+    "Informative summary only — not legal advice. Refer to the canonical English (en-US) license text for legally binding terms.",
+  adopt: {
+    heading: "Adopt in your project",
+    intro:
+      "Add this license to your repository by placing the unmodified license text in LICENSE (or LICENSES/ for REUSE) with your year and copyright holder filled in, then declare the SPDX identifier in source files and package manifests.",
+    yearLabel: "Copyright year",
+    holderLabel: "Copyright holder",
+    holderPlaceholder: "Your Name or Organization",
+    licenseFileHeading: "1. LICENSE file",
+    spdxHeadersHeading: "2. Source file SPDX headers",
+    manifestsHeading: "3. Package manifests",
+    ndNote:
+      "Under CC-BY-ND-4.0, only the <YEAR> and <COPYRIGHT HOLDER> placeholders may be replaced; the license clauses themselves must remain unmodified.",
+  },
+  notFoundTitle: "License page not found",
+  notFoundBody:
+    "No published Progmasoft license or version matches this address.",
+  backToCatalog: "Back to Progmasoft Public Licenses",
+};
+
+const frFr: LicenseUiMessages = {
+  catalogTitle: "Licences publiques Progmasoft",
+  catalogDescription:
+    "Licences open source permissives publiées par Progmasoft pour un usage mondial. Le texte canonique est en anglais (en-US) avec une traduction officielle en français (fr-FR).",
+  independentNotice:
+    "Progmasoft publie ces licences pour une adoption publique libre. Les produits de Progmasoft ne sont pas tenus de les utiliser et choisissent leur licence indépendamment.",
+  allLicenses: "Toutes les licences",
+  spdxLabel: "SPDX",
+  latestVersion: "Dernière version",
+  repository: "Dépôt",
+  textLicenseLabel: "Licence du texte",
+  canonicalLanguageNote:
+    "Le texte juridique canonique est en anglais (en-US). Le français (fr-FR) est fourni à titre de traduction officielle informative.",
+  translationBanner:
+    "Traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant.",
+  yes: "Oui",
+  no: "Non",
+  comprehensive: "Complète",
+  none: "Aucune",
+  matrix: {
+    license: "Licence",
+    commercial: "Usage commercial",
+    closedSource: "Code fermé",
+    modify: "Modification",
+    redistribute: "Redistribution",
+    preserveCopyright: "Conserver le droit d'auteur",
+    preserveLicense: "Conserver le texte de licence",
+    patentClause: "Clause de brevet",
+    patentRetaliation: "Réciprocité brevet",
+    warrantyDisclaimer: "Exclusion de garantie",
+    stateChanges: "Indiquer les modifications",
+    nonEndorsement: "Non-approbation",
+  },
+  tabs: {
+    overview: "Aperçu",
+    text: "Texte de la licence",
+    guide: "Guide",
+    faq: "FAQ",
+    adopt: "Adopter",
+  },
+  actions: {
+    copySpdx: "Copier l'en-tête SPDX",
+    copyText: "Copier le texte",
+    copied: "Copié",
+    readText: "Lire le texte 1.0",
+    downloads: "Formats téléchargeables",
+    checksums: "Empreintes SHA-256",
+    englishCanonical: "English (en-US · Canonique)",
+    frenchOfficial: "Français (fr-FR · Traduction officielle)",
+  },
+  guideNotice:
+    "Résumé informatif uniquement — ne constitue pas un avis juridique. Référez-vous au texte canonique en anglais (en-US) pour les termes juridiquement contraignants.",
+  adopt: {
+    heading: "Adopter dans votre projet",
+    intro:
+      "Ajoutez cette licence à votre dépôt en plaçant le texte inchangé dans LICENSE (ou LICENSES/ pour REUSE) avec votre année et le titulaire des droits, puis déclarez l'identifiant SPDX dans vos fichiers sources et manifestes.",
+    yearLabel: "Année",
+    holderLabel: "Titulaire des droits d'auteur",
+    holderPlaceholder: "Votre nom ou organisation",
+    licenseFileHeading: "1. Fichier LICENSE",
+    spdxHeadersHeading: "2. En-têtes SPDX des fichiers sources",
+    manifestsHeading: "3. Manifestes de paquets",
+    ndNote:
+      "Sous CC-BY-ND-4.0, seuls les champs <YEAR>/<ANNÉE> et <COPYRIGHT HOLDER>/<TITULAIRE DES DROITS D'AUTEUR> peuvent être remplacés ; les clauses elles-mêmes doivent rester intactes.",
+  },
+  notFoundTitle: "Page de licence introuvable",
+  notFoundBody:
+    "Aucune licence publique ou version publiée par Progmasoft ne correspond à cette adresse.",
+  backToCatalog: "Retour aux licences publiques Progmasoft",
+};
+
+const deDe: LicenseUiMessages = {
+  ...enUs,
+  catalogTitle: "Öffentliche Lizenzen von Progmasoft",
+  catalogDescription:
+    "Permissive Open-Source-Lizenzen von Progmasoft für den weltweiten Einsatz. Der kanonische Rechtstext ist Englisch (en-US) mit offizieller französischer Übersetzung (fr-FR).",
+  independentNotice:
+    "Progmasoft veröffentlicht diese Lizenzen zur allgemeinen Nutzung. Eigene Produkte von Progmasoft sind nicht verpflichtet, sie zu verwenden.",
+  allLicenses: "Alle Lizenzen",
+  latestVersion: "Aktuelle Version",
+  repository: "Repository",
+  textLicenseLabel: "Lizenz des Textes",
+  yes: "Ja",
+  no: "Nein",
+  comprehensive: "Umfassend",
+  none: "Keine",
+  tabs: {
+    overview: "Übersicht",
+    text: "Lizenztext",
+    guide: "Leitfaden",
+    faq: "FAQ",
+    adopt: "Übernehmen",
+  },
+  actions: {
+    ...enUs.actions,
+    copySpdx: "SPDX-Header kopieren",
+    copyText: "Lizenztext kopieren",
+    copied: "Kopiert",
+    readText: "Text 1.0 lesen",
+    downloads: "Download-Formate",
+    checksums: "SHA-256-Prüfsummen",
+  },
+  notFoundTitle: "Lizenzseite nicht gefunden",
+  backToCatalog: "Zurück zu den öffentlichen Lizenzen",
+};
+
+const ruRu: LicenseUiMessages = {
+  ...enUs,
+  catalogTitle: "Публичные лицензии Progmasoft",
+  catalogDescription:
+    "Пермиссивные лицензии с открытым исходным кодом от Progmasoft для глобального использования. Канонический текст — en-US, официальный перевод — fr-FR.",
+  independentNotice:
+    "Progmasoft публикует эти лицензии для свободного использования. Собственные продукты Progmasoft не обязаны использовать их.",
+  allLicenses: "Все лицензии",
+  latestVersion: "Последняя версия",
+  repository: "Репозиторий",
+  textLicenseLabel: "Лицензия текста",
+  yes: "Да",
+  no: "Нет",
+  comprehensive: "Полная",
+  none: "Нет",
+  tabs: {
+    overview: "Обзор",
+    text: "Текст лицензии",
+    guide: "Руководство",
+    faq: "FAQ",
+    adopt: "Применить",
+  },
+  actions: {
+    ...enUs.actions,
+    copySpdx: "Копировать SPDX",
+    copyText: "Копировать текст",
+    copied: "Скопировано",
+    readText: "Читать текст 1.0",
+    downloads: "Форматы загрузки",
+    checksums: "Контрольные суммы SHA-256",
+  },
+  notFoundTitle: "Страница лицензии не найдена",
+  backToCatalog: "К каталогу лицензий Progmasoft",
+};
+
+const byLocale: Record<Locale, LicenseUiMessages> = {
+  "fr-FR": frFr,
+  "en-US": enUs,
+  "de-DE": deDe,
+  "en-AU": enUs,
+  "ru-RU": ruRu,
+};
+
+export function getLicenseUiMessages(locale: Locale): LicenseUiMessages {
+  return byLocale[locale];
+}

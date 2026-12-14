@@ -1,0 +1,89 @@
+// SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Footer } from "@/components/Footer";
+import { LicenseNav } from "@/components/LicenseNav";
+import { LicenseTextViewer } from "@/components/LicenseTextViewer";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getLicenseUiMessages } from "@/lib/license-messages";
+import {
+  isLicenseSlug,
+  isLicenseVersion,
+  licenseCopyFor,
+  licenses,
+} from "@/lib/licenses";
+import { getLocale } from "@/lib/locale.server";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ license: string; version: string }>;
+}): Promise<Metadata> {
+  const { license, version } = await params;
+  if (!isLicenseSlug(license) || !isLicenseVersion(license, version)) {
+    return {};
+  }
+  const locale = await getLocale();
+  const def = licenses[license];
+  const ver = def.versions[version];
+  const copy = licenseCopyFor(def, locale);
+  return {
+    title: `${def.shortName} ${ver.id}`,
+    description: copy.summary,
+    alternates: { canonical: ver.canonicalUrl },
+  };
+}
+
+export default async function LicenseVersionPage({
+  params,
+}: {
+  params: Promise<{ license: string; version: string }>;
+}) {
+  const { license, version } = await params;
+  if (!isLicenseSlug(license) || !isLicenseVersion(license, version)) {
+    notFound();
+  }
+  const locale = await getLocale();
+  const ui = getLicenseUiMessages(locale);
+  const def = licenses[license];
+  const ver = def.versions[version];
+
+  return (
+    <div className="pm-page">
+      <SiteHeader locale={locale} />
+      <main>
+        <section className="pm-hero">
+          <div className="pm-shell pm-product-hero">
+            <LicenseNav
+              slug={def.slug}
+              version={ver.id}
+              active="text"
+              ui={ui}
+            />
+            <h1 className="pm-serif">
+              {def.shortName} {ver.id}
+            </h1>
+            <p className="pm-lede">
+              {def.fullName} · <code>{ver.spdx}</code>
+            </p>
+          </div>
+        </section>
+
+        <section className="pm-shell pm-license-section">
+          <LicenseTextViewer
+            slug={def.slug}
+            version={ver.id}
+            spdx={ver.spdx}
+            texts={ver.texts}
+            checksums={ver.checksums}
+            defaultTextLocale={locale === "fr-FR" ? "fr-fr" : "en-us"}
+            ui={ui}
+          />
+        </section>
+      </main>
+      <Footer locale={locale} />
+    </div>
+  );
+}

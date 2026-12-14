@@ -49,6 +49,7 @@ ${projects.join("\n")}
 ## Optional
 
 - [Product catalog](https://product.progmasoft.com/): every project with its category, language, status and release.
+- [Progmasoft Public Licenses](https://license.progmasoft.com/): permissive public licenses (PMP-BsSL 1.0, PMP-SBsSL 1.0) in canonical en-US and official fr-FR translations.
 - [Privacy Policy](https://progmasoft.com/privacy)
 - [Security Policy](https://progmasoft.com/security)
 `;
