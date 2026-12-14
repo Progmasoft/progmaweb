@@ -142,6 +142,7 @@ internal static class AccountSchema
     /// <param name="sql">The statements.</param>
     /// <param name="cancellationToken">Cancels the operation.</param>
     /// <returns>A task that completes when the statements have run.</returns>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "CA2100:Review SQL queries for security vulnerabilities", Justification = "DDL statements are compile-time constants defined inside AccountSchema.")]
     private static async Task ExecuteAsync(
         NpgsqlConnection connection,
         NpgsqlTransaction transaction,

@@ -11,6 +11,12 @@
           "Microsoft.Testing.Platform": "2.0.2"
         }
       },
+      "Meziantou.Analyzer": {
+        "type": "Direct",
+        "requested": "[3.0.346, )",
+        "resolved": "3.0.346",
+        "contentHash": "v2BdV5Q+uzjsBdtq6OP//4XvZvy4Wts7x1t4lPRbLUf/s9PKfm/ixjlWBSbu0oDA/cTJKNsDgNiKhYcpxTXzpg=="
+      },
       "Microsoft.AspNetCore.Mvc.Testing": {
         "type": "Direct",
         "requested": "[10.0.16, )",
@@ -20,6 +26,12 @@
           "Microsoft.AspNetCore.TestHost": "10.0.16",
           "Microsoft.Extensions.DependencyModel": "10.0.16"
         }
+      },
+      "Microsoft.CodeAnalysis.NetAnalyzers": {
+        "type": "Direct",
+        "requested": "[10.0.405, )",
+        "resolved": "10.0.405",
+        "contentHash": "MXqR3RL7WeKOYBpwgnDAzkVNwwbHHRF1SzywZrJ2aGCEni6XPD88DqbHoezjg1wPzPpdBEOXcVlClTaKk7FclQ=="
       },
       "xunit.v3.mtp-v2": {
         "type": "Direct",

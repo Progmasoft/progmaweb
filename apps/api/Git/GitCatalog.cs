@@ -55,7 +55,7 @@ internal sealed partial class GitCatalog(IOptions<GitOptions> options)
 
     /// <summary>Matches a repository name: what GitHub allows, without a leading dot.</summary>
     /// <returns>The compiled expression.</returns>
-    [GeneratedRegex("^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex("^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex NamePattern();
 
     /// <summary>Whether a text is a repository name.</summary>

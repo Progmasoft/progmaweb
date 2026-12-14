@@ -15,5 +15,28 @@ indent_size = 2
 end_of_line = crlf
 indent_size = 4
 
+[*.cs]
+# ASP.NET Core has no SynchronizationContext; ConfigureAwait(false) is unnecessary boilerplate in app code.
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.MA0004.severity = none
+# Related DTO records and endpoint helpers are grouped by responsibility per Progmasoft style rules.
+dotnet_diagnostic.MA0048.severity = none
+# C# string == / != is already ordinal; MA0006 adds noise without changing semantics.
+dotnet_diagnostic.MA0006.severity = none
+# Method length is already tracked by Codacy/Lizard; keep MA0051 advisory so endpoint registration stays readable.
+dotnet_diagnostic.MA0051.severity = suggestion
+
+[apps/api/{Program,Accounts/AccountContracts}.cs]
+# Program and HTTP API contracts are public for WebApplicationFactory<Program> integration tests.
+dotnet_diagnostic.CA1515.severity = none
+
+[apps/api-tests/**.cs]
+# xUnit test classes must be public; integration tests pass relative route strings, short-lived HttpRequestMessages, and lowercase email literals.
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA2234.severity = none
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.MA0002.severity = none
+dotnet_diagnostic.CA1308.severity = none
+
 [*.md]
 trim_trailing_whitespace = false

@@ -31,15 +31,17 @@ public sealed class AccountCommandTests
     {
         public List<MimeMessage> Sent { get; } = [];
 
-        public Task SendAsync(MimeMessage message, CancellationToken cancellationToken)
+        public async Task SendAsync(MimeMessage message, CancellationToken cancellationToken)
         {
             if (Sent.Count >= failAfter)
             {
                 throw new IOException("the mail server went away");
             }
 
-            Sent.Add(message);
-            return Task.CompletedTask;
+            using MemoryStream copy = new();
+            await message.WriteToAsync(copy, cancellationToken);
+            copy.Position = 0;
+            Sent.Add(await MimeMessage.LoadAsync(copy, cancellationToken));
         }
     }
 

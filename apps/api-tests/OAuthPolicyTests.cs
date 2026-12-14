@@ -436,7 +436,7 @@ public sealed class OAuthPolicyTests
         DbContextOptions<OAuthDbContext> options = new DbContextOptionsBuilder<OAuthDbContext>()
             .UseNpgsql("Host=unused").UseOpenIddict().Options;
         using OAuthDbContext context = new(options);
-        static string Normalize(string sql) => string.Join('\n', sql.Replace("\r\n", "\n").Split('\n')
+        static string Normalize(string sql) => string.Join('\n', sql.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n')
             .Select(line => line.Trim()).Where(line => line.Length != 0));
         Assert.Equal(Normalize(context.Database.GenerateCreateScript()), Normalize(OAuthSchema.ModelScript));
     }

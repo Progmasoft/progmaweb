@@ -57,7 +57,7 @@ public sealed class GitFixture : IDisposable
 
     private static string Git(string directory, params string[] arguments)
     {
-        ProcessStartInfo start = new("git") { WorkingDirectory = directory, RedirectStandardOutput = true };
+        ProcessStartInfo start = new("git") { WorkingDirectory = directory, RedirectStandardOutput = true, UseShellExecute = false };
         foreach (string argument in arguments)
         {
             start.ArgumentList.Add(argument);

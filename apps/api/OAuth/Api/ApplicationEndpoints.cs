@@ -139,7 +139,7 @@ internal static class ApplicationEndpoints
 
         if (ApplicationKinds.Parse(request.Kind) is not { } kind)
         {
-            return OAuthAccount.Refused(new Dictionary<string, string> { ["kind"] = "Choose an application type." });
+            return OAuthAccount.Refused(new Dictionary<string, string>(StringComparer.Ordinal) { ["kind"] = "Choose an application type." });
         }
 
         RegistrationResult result = await registry.CreateAsync(account.Id, request.ToInput(kind), context.RequestAborted);

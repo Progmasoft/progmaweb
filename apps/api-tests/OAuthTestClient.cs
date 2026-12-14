@@ -87,7 +87,7 @@ internal sealed class OAuthTestClient(AccountApiFactory factory)
     {
         host ??= path.StartsWith("/api/v1/oauth/applications", StringComparison.Ordinal) ? Console : Browser;
         HttpRequestMessage request = new(method, path);
-        origin = origin == "" ? (host == Console ? ConsoleOrigin : Origin) : origin;
+        origin = origin is { Length: 0 } ? (host == Console ? ConsoleOrigin : Origin) : origin;
         if (origin is not null)
         {
             request.Headers.Add("Origin", origin);

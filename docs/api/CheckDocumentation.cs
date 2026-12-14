@@ -50,8 +50,8 @@ foreach (string file in Directory.EnumerateFiles(referenceDirectory, "*.yml").Or
 
     foreach (string item in ItemStart().Split(definitions).Skip(1))
     {
-        string uid = item[..item.IndexOf('\n')].Trim();
-        string type = ItemType().Match(item) is { Success: true } match ? match.Groups[1].Value : "Item";
+        string uid = item[..item.IndexOf('\n', StringComparison.Ordinal)].Trim();
+        string type = ItemType().Match(item) is { Success: true } match ? match.Groups["type"].Value : "Item";
         checkedItems++;
 
         bool documented = type == "Namespace"
@@ -103,16 +103,16 @@ static bool HasDescription(string path)
 internal static partial class Program
 {
     // Every defined item starts with its identifier at the left margin.
-    [GeneratedRegex(@"^- uid: ", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^- uid: ", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
     private static partial Regex ItemStart();
 
-    [GeneratedRegex(@"^  type: (\w+)", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^  type: (?<type>\w+)", RegexOptions.Multiline | RegexOptions.ExplicitCapture, matchTimeoutMilliseconds: 1000)]
     private static partial Regex ItemType();
 
     // A summary with content: text on the same line, or a block scalar followed by an indented line.
-    [GeneratedRegex(@"^  summary: (?:[^\s>|].*|[>|][-+]?\n    \S)", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^  summary: (?:[^\s>|].*|[>|][-+]?\n    \S)", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
     private static partial Regex ItemSummary();
 
-    [GeneratedRegex(@"<!--.*?-->", RegexOptions.Singleline)]
+    [GeneratedRegex(@"<!--.*?-->", RegexOptions.Singleline, matchTimeoutMilliseconds: 1000)]
     private static partial Regex HtmlComment();
 }

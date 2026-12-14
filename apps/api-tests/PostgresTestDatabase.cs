@@ -53,11 +53,11 @@ internal sealed class PostgresTestDatabase : IAsyncDisposable
         string? configured = ConfiguredConnectionString;
         Assert.SkipUnless(configured is not null, $"{VariableName} names no PostgreSQL database.");
 
-        string schema = "test_" + Guid.NewGuid().ToString("N");
+        string testSchema = "test_" + Guid.NewGuid().ToString("N");
         await using NpgsqlDataSource dataSource = NpgsqlDataSource.Create(configured!);
-        await using NpgsqlCommand command = dataSource.CreateCommand($"CREATE SCHEMA {schema}");
+        await using NpgsqlCommand command = dataSource.CreateCommand($"CREATE SCHEMA {testSchema}");
         await command.ExecuteNonQueryAsync(TestContext.Current.CancellationToken);
-        return new PostgresTestDatabase(configured!, schema);
+        return new PostgresTestDatabase(configured!, testSchema);
     }
 
     /// <summary>Opens connections to the schema of this test. The caller disposes the data source.</summary>

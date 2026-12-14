@@ -33,7 +33,7 @@ internal static class PasswordPolicy
             return false;
         }
 
-        if (password.Contains('\0'))
+        if (password.Contains('\0', StringComparison.Ordinal))
         {
             error = "Passwords cannot contain a null character.";
             return false;

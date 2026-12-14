@@ -69,7 +69,7 @@ internal static class OAuthRegistration
         }
         else
         {
-            services.AddSingleton(new MemoryOAuthDatabase(memoryDatabase));
+            services.AddSingleton(_ => new MemoryOAuthDatabase(memoryDatabase));
             services.AddHostedService<MemoryOAuthDatabaseInitializer>();
         }
 
@@ -168,14 +168,7 @@ internal static class OAuthRegistration
             return;
         }
 
-        RSA signing = RSA.Create();
-        signing.ImportFromPem(File.ReadAllText(settings.SigningKeyPath));
-        // A key identifier derived from the public key lets clients pick the key of a token from the key set.
-        byte[] publicKey = signing.ExportSubjectPublicKeyInfo();
-        server.AddSigningKey(new RsaSecurityKey(signing)
-        {
-            KeyId = Base64UrlEncoder.Encode(SHA256.HashData(publicKey)[..16])
-        });
+        server.AddSigningKey(CreateSigningKey(settings.SigningKeyPath));
 
         byte[] encryption = Convert.FromBase64String(File.ReadAllText(settings.EncryptionKeyPath).Trim());
         if (encryption.Length != 32)
@@ -184,6 +177,22 @@ internal static class OAuthRegistration
         }
 
         server.AddEncryptionKey(new SymmetricSecurityKey(encryption));
+    }
+
+    /// <summary>Loads the PEM signing key and wraps it in an <see cref="RsaSecurityKey"/> with a deterministic key identifier.</summary>
+    /// <param name="signingKeyPath">Path to the PEM-encoded RSA private key.</param>
+    /// <returns>The signing key retained by OpenIddict.</returns>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "RSA instance ownership transfers to RsaSecurityKey retained by OpenIddict for process lifetime.")]
+    private static RsaSecurityKey CreateSigningKey(string signingKeyPath)
+    {
+        RSA signing = RSA.Create();
+        signing.ImportFromPem(File.ReadAllText(signingKeyPath));
+        // A key identifier derived from the public key lets clients pick the key of a token from the key set.
+        byte[] publicKey = signing.ExportSubjectPublicKeyInfo();
+        return new RsaSecurityKey(signing)
+        {
+            KeyId = Base64UrlEncoder.Encode(SHA256.HashData(publicKey)[..16])
+        };
     }
 }
 

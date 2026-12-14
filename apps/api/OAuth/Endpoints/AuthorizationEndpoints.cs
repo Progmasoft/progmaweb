@@ -216,13 +216,13 @@ internal static class AuthorizationEndpoints
     {
         ClaimsIdentity identity = new(TokenValidationParameters.DefaultAuthenticationType, Claims.Name, Claims.Role);
         identity.SetClaim(Claims.Subject, account.Id.ToString());
-        if (scopes.Contains(Scopes.Profile))
+        if (scopes.Contains(Scopes.Profile, StringComparer.Ordinal))
         {
             identity.SetClaim(Claims.Name, account.AccountName);
             identity.SetClaim(Claims.PreferredUsername, account.AccountName);
         }
 
-        if (scopes.Contains(Scopes.Email))
+        if (scopes.Contains(Scopes.Email, StringComparer.Ordinal))
         {
             identity.SetClaim(Claims.Email, account.Email);
             // Registration does not verify the address; a client must not treat it as proven.
@@ -251,7 +251,7 @@ internal static class AuthorizationEndpoints
 
     /// <summary>Answers a protocol request with an OAuth error.</summary>
     private static IResult Forbid(string error, string description) => Results.Forbid(
-        new AuthenticationProperties(new Dictionary<string, string?>
+        new AuthenticationProperties(new Dictionary<string, string?>(StringComparer.Ordinal)
         {
             [OpenIddictServerAspNetCoreConstants.Properties.Error] = error,
             [OpenIddictServerAspNetCoreConstants.Properties.ErrorDescription] = description
