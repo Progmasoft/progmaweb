@@ -90,7 +90,9 @@ export function LicenseAdoptHelper({
               ? "pm-license-btn pm-license-btn-active"
               : "pm-license-btn"
           }
-          onClick={() => setSpdxMode("only")}
+          onClick={() => {
+            setSpdxMode("only");
+          }}
         >
           <code>{spdx}</code>
         </button>
@@ -101,7 +103,9 @@ export function LicenseAdoptHelper({
               ? "pm-license-btn pm-license-btn-active"
               : "pm-license-btn"
           }
-          onClick={() => setSpdxMode("or-later")}
+          onClick={() => {
+            setSpdxMode("or-later");
+          }}
         >
           <code>{spdxOrLater}</code>
         </button>
