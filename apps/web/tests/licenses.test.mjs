@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { describe, expect, it } from "vitest";
+import { licenseCompatibilityFor } from "../lib/license-compatibility.ts";
 import { getLicenseUiMessages } from "../lib/license-messages.ts";
 import {
   licenseFormats,
@@ -35,6 +36,12 @@ describe("licenseRoute", () => {
     expect(licenseRoute("/pmp-nrl/1.0")).toBe("/licenses/pmp-nrl/1.0");
     expect(licenseRoute("/pmp-nrl/1.0/adopt")).toBe(
       "/licenses/pmp-nrl/1.0/adopt",
+    );
+    expect(licenseRoute("/pmp-bssl/1.0/compatibility")).toBe(
+      "/licenses/pmp-bssl/1.0/compatibility",
+    );
+    expect(licenseRoute("/pmp-nrl/1.0/compatibility")).toBe(
+      "/licenses/pmp-nrl/1.0/compatibility",
     );
   });
 
@@ -87,7 +94,30 @@ describe("licenses catalog", () => {
     expect(urls).toContain("https://license.progmasoft.com/pmp-sbssl/1.0/faq");
     expect(urls).toContain("https://license.progmasoft.com/pmp-nrl");
     expect(urls).toContain("https://license.progmasoft.com/pmp-nrl/1.0/adopt");
-    expect(urls).toHaveLength(16);
+    expect(urls).toContain(
+      "https://license.progmasoft.com/pmp-bssl/1.0/compatibility",
+    );
+    expect(urls).toContain(
+      "https://license.progmasoft.com/pmp-nrl/1.0/compatibility",
+    );
+    expect(urls).toHaveLength(19);
+  });
+
+  it("provides per-license compatibility categories (A/B/R/X) with no Category X entries for PMP-NRL 1.0", () => {
+    for (const slug of licenseSlugs) {
+      for (const locale of ["en-US", "fr-FR"]) {
+        const guide = licenseCompatibilityFor(slug, locale);
+        expect(guide.categories.map((c) => c.code)).toEqual(["A", "B", "R", "X"]);
+        const spdxList = guide.entries.map((e) => e.spdx).join(" ");
+        expect(spdxList).toContain("MPL-2.0");
+        expect(spdxList).toContain("EPL-2.0");
+        expect(spdxList).toContain("CDDL-1.1");
+      }
+    }
+    const bsslEntries = licenseCompatibilityFor("pmp-bssl", "en-US").entries;
+    expect(bsslEntries.some((e) => e.category === "X" && e.spdx.includes("GPL-2.0-only"))).toBe(true);
+    const nrlEntries = licenseCompatibilityFor("pmp-nrl", "en-US").entries;
+    expect(nrlEntries.some((e) => e.category === "X")).toBe(false);
   });
 
   it("provides localized UI messages for all supported locales", () => {

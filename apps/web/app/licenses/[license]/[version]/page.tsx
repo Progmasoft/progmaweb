@@ -51,17 +51,12 @@ export default async function LicenseVersionPage({
   const ver = def.versions[version];
 
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-catalog pm-licenses">
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
           <div className="pm-shell pm-product-hero">
-            <LicenseNav
-              slug={def.slug}
-              version={ver.id}
-              active="text"
-              ui={ui}
-            />
+            <p className="eyebrow">{ui.eyebrow}</p>
             <h1 className="pm-serif">
               {def.shortName} {ver.id}
             </h1>
@@ -74,19 +69,29 @@ export default async function LicenseVersionPage({
                 </>
               ) : null}
             </p>
+            <LicenseNav
+              slug={def.slug}
+              version={ver.id}
+              active="text"
+              ui={ui}
+            />
           </div>
         </section>
 
-        <section className="pm-shell pm-license-section">
-          <LicenseTextViewer
-            slug={def.slug}
-            version={ver.id}
-            spdx={ver.spdx}
-            texts={ver.texts}
-            checksums={ver.checksums}
-            defaultTextLocale={locale === "fr-FR" ? "fr-fr" : "en-us"}
-            ui={ui}
-          />
+        <section className="pm-section">
+          <div className="pm-shell">
+            <div className="pm-license-panel">
+              <LicenseTextViewer
+                slug={def.slug}
+                version={ver.id}
+                spdx={ver.spdx}
+                texts={ver.texts}
+                checksums={ver.checksums}
+                defaultTextLocale={locale === "fr-FR" ? "fr-fr" : "en-us"}
+                ui={ui}
+              />
+            </div>
+          </div>
         </section>
       </main>
       <Footer locale={locale} />

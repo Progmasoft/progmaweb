@@ -1,164 +1,249 @@
 /* SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com> */
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 
-.pm-license-section {
-  padding-top: 24px;
-  padding-bottom: 48px;
+/* license.progmasoft.com: shares the editorial paper, serif hero, moving accent
+   cards, pill tabs, and two-column detail rhythm of product.progmasoft.com. */
+
+.pm-licenses .pm-hero h1 {
+  font-size: clamp(38px, 5.4vw, 72px);
 }
 
-.pm-license-tabs {
+.pm-license-spdx-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 6px;
 }
 
-.pm-license-tab,
-.pm-license-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-950);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.pm-license-tab:hover,
-.pm-license-btn:hover {
-  border-color: var(--blue-600);
-}
-
-.pm-license-tab-active,
-.pm-license-btn-active {
-  background: var(--blue-700);
-  border-color: var(--blue-700);
-  color: var(--surface);
-}
-
-.pm-license-notice {
-  margin: 16px 0;
-  padding: 12px 16px;
-  border-left: 3px solid var(--blue-600);
-  border-radius: 6px;
+.pm-license-spdx {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
   background: var(--surface-muted);
-  color: var(--ink-800);
-  font-size: 14px;
-}
-
-.pm-license-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.pm-license-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
-}
-
-.pm-license-card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pm-license-card-head h2 {
-  margin: 0;
-  font-size: 22px;
-}
-
-.pm-license-card-head a {
-  color: var(--ink-950);
-  text-decoration: none;
+  color: var(--ink-800);
+  font-size: 12px;
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
 }
 
 .pm-license-fullname {
   margin: 0;
   color: var(--ink-650);
   font-size: 14px;
+  font-weight: 500;
 }
 
-.pm-license-spdx {
-  font-size: 12px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--blue-100);
-  color: var(--ink-950);
-}
-
-.pm-license-card-links {
+.pm-license-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
+  padding-top: 10px;
 }
 
-.pm-license-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 20px 0 0;
+.pm-license-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-800);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
 }
 
-.pm-license-meta dt {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-650);
-}
-
-.pm-license-meta dd {
-  margin: 4px 0 0;
-  font-size: 15px;
+.pm-license-chip:hover {
+  border-color: var(--ink-950);
   color: var(--ink-950);
+  text-decoration: none;
 }
 
+.pm-license-chip-primary {
+  background: var(--ink-950);
+  border-color: var(--ink-950);
+  color: var(--surface);
+}
+
+.pm-license-chip-primary:hover {
+  background: color-mix(in srgb, var(--ink-950) 84%, var(--surface));
+  border-color: var(--ink-950);
+  color: var(--surface);
+}
+
+/* Editorial notice callout */
+.pm-license-notice {
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue-600);
+  border-radius: 16px;
+  background: var(--surface-muted);
+  color: var(--ink-800);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.pm-license-notice + .pm-license-notice {
+  margin-top: 12px;
+}
+
+/* Comparison and compatibility tables */
 .pm-license-table-wrap {
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: 24px;
+  background: var(--surface);
 }
 
 .pm-license-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .pm-license-table th,
 .pm-license-table td {
-  padding: 10px 14px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--line);
   text-align: left;
+  vertical-align: top;
+}
+
+.pm-license-table tbody tr:last-child th,
+.pm-license-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pm-license-table thead th {
+  background: var(--surface-muted);
+  color: var(--ink-650);
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.pm-license-table th {
-  background: var(--surface-muted);
+.pm-license-table tbody th {
   color: var(--ink-800);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.pm-license-table-compact th,
+.pm-license-table-compact td {
+  white-space: nowrap;
+}
+
+/* Compatibility categories */
+.pm-compat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.pm-compat-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.pm-compat-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-950);
+}
+
+.pm-compat-card p {
+  margin: 0;
+  color: var(--ink-650);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.pm-compat-rule {
+  color: var(--ink-800);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.pm-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 30px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pm-cat-A {
+  background: color-mix(in srgb, var(--green-600) 16%, transparent);
+  color: var(--green-600);
+}
+
+.pm-cat-B {
+  background: color-mix(in srgb, var(--blue-600) 16%, transparent);
+  color: var(--blue-600);
+}
+
+.pm-cat-R {
+  background: color-mix(in srgb, var(--violet-600) 16%, transparent);
+  color: var(--violet-600);
+}
+
+.pm-cat-X {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+}
+
+.pm-compat-spdx {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-650);
+  font-size: 12px;
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+
+.pm-compat-reason {
+  min-width: 260px;
+  color: var(--ink-800);
+  line-height: 1.55;
+}
+
+/* License text viewer and downloads */
+.pm-license-panel {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
 }
 
 .pm-license-toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .pm-license-lang-switch,
@@ -168,27 +253,67 @@
   gap: 8px;
 }
 
-.pm-license-pre {
-  margin: 16px 0;
-  padding: 20px;
+.pm-license-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 15px;
+  border-radius: 999px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-800);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.pm-license-btn:hover {
+  border-color: var(--ink-950);
+  color: var(--ink-950);
+}
+
+.pm-license-btn-active,
+.pm-license-btn-active:hover {
+  background: var(--ink-950);
+  border-color: var(--ink-950);
+  color: var(--surface);
+}
+
+.pm-license-pre {
+  margin: 18px 0 0;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   background: var(--surface-muted);
   color: var(--ink-950);
-  font-size: 13px;
-  line-height: 1.55;
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.65;
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .pm-license-pre-compact {
-  padding: 14px 16px;
-  font-size: 12.5px;
+  padding: 16px 20px;
+  font-size: 13px;
 }
 
 .pm-license-downloads {
   margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.pm-license-downloads h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 500;
 }
 
 .pm-license-format-list {
@@ -204,30 +329,79 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 6px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink-950);
+  font-size: 13.5px;
   text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
 }
 
 .pm-license-download-link:hover {
-  border-color: var(--blue-600);
+  border-color: var(--ink-950);
+  background: var(--surface-muted);
+  text-decoration: none;
 }
 
 .pm-license-checksums summary {
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-800);
 }
 
+/* Guide, FAQ, and Adopt */
+.pm-license-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.pm-license-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.pm-license-guide-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.pm-license-guide-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.pm-license-guide-card p {
+  margin: 0;
+  color: var(--ink-650);
+  line-height: 1.6;
+}
+
 .pm-license-prose {
-  max-width: 820px;
+  max-width: 860px;
+  display: grid;
+  gap: 24px;
 }
 
 .pm-license-block {
-  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.pm-license-block h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
 }
 
 .pm-license-block-head {
@@ -239,47 +413,64 @@
 }
 
 .pm-license-faq {
-  margin: 20px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
 }
 
 .pm-license-faq-item {
-  padding: 16px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .pm-license-faq-item dt {
-  font-weight: 600;
-  font-size: 17px;
+  font-size: 20px;
+  font-weight: 500;
   color: var(--ink-950);
 }
 
 .pm-license-faq-item dd {
-  margin: 8px 0 0;
-  color: var(--ink-800);
-  line-height: 1.6;
+  margin: 10px 0 0;
+  color: var(--ink-650);
+  font-size: 15.5px;
+  line-height: 1.65;
 }
 
 .pm-license-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
-  margin: 18px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
 }
 
 .pm-license-field {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 6px;
-  font-size: 14px;
-  color: var(--ink-800);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-650);
 }
 
 .pm-license-field input {
-  min-height: 40px;
-  padding: 8px 12px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 8px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--ink-950);
+  font: inherit;
   font-size: 15px;
+}
+
+@media (width <= 680px) {
+  .pm-license-panel {
+    padding: 18px;
+  }
+
+  .pm-license-pre {
+    padding: 16px;
+  }
 }

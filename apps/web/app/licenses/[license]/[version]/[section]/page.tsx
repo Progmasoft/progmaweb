@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { LicenseAdoptHelper } from "@/components/LicenseAdoptHelper";
 import { LicenseNav } from "@/components/LicenseNav";
 import { SiteHeader } from "@/components/SiteHeader";
+import { licenseCompatibilityFor } from "@/lib/license-compatibility";
 import { getLicenseUiMessages } from "@/lib/license-messages";
 import {
   isLicenseSection,
@@ -62,19 +63,18 @@ export default async function LicenseSectionPage({
   const def = licenses[license];
   const ver = def.versions[version];
   const copy = licenseCopyFor(def, locale);
+  const compat =
+    section === "compatibility"
+      ? licenseCompatibilityFor(def.slug, locale)
+      : null;
 
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-catalog pm-licenses">
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
           <div className="pm-shell pm-product-hero">
-            <LicenseNav
-              slug={def.slug}
-              version={ver.id}
-              active={section}
-              ui={ui}
-            />
+            <p className="eyebrow">{ui.eyebrow}</p>
             <h1 className="pm-serif">
               {def.shortName} {ver.id} — {ui.tabs[section]}
             </h1>
@@ -87,51 +87,130 @@ export default async function LicenseSectionPage({
                 </>
               ) : null}
             </p>
+            <LicenseNav
+              slug={def.slug}
+              version={ver.id}
+              active={section}
+              ui={ui}
+            />
           </div>
         </section>
 
-        <section className="pm-shell pm-license-section">
-          {section === "guide" ? (
-            <div className="pm-license-prose">
-              <p className="pm-license-notice" role="note">
-                {ui.guideNotice}
-              </p>
-              {copy.guide.map((block) => (
-                <article key={block.heading} className="pm-license-block">
-                  <h2>{block.heading}</h2>
-                  <p>{block.body}</p>
-                </article>
-              ))}
-            </div>
-          ) : null}
+        <section className="pm-section">
+          <div className="pm-shell">
+            {section === "guide" ? (
+              <div className="pm-license-stack">
+                <p className="pm-license-notice" role="note">
+                  {ui.guideNotice}
+                </p>
+                <div className="pm-license-guide-grid">
+                  {copy.guide.map((block) => (
+                    <article key={block.heading} className="pm-license-guide-card">
+                      <h2 className="pm-serif">{block.heading}</h2>
+                      <p>{block.body}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
-          {section === "faq" ? (
-            <div className="pm-license-prose">
-              <p className="pm-license-notice" role="note">
-                {ui.guideNotice}
-              </p>
-              <dl className="pm-license-faq">
-                {copy.faq.map((item) => (
-                  <div key={item.question} className="pm-license-faq-item">
-                    <dt>{item.question}</dt>
-                    <dd>{item.answer}</dd>
+            {section === "faq" ? (
+              <div className="pm-license-prose">
+                <p className="pm-license-notice" role="note">
+                  {ui.guideNotice}
+                </p>
+                <dl className="pm-license-faq">
+                  {copy.faq.map((item) => (
+                    <div key={item.question} className="pm-license-faq-item">
+                      <dt className="pm-serif">{item.question}</dt>
+                      <dd>{item.answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+
+            {section === "compatibility" && compat ? (
+              <div className="pm-license-stack">
+                <p className="pm-lede">{compat.intro}</p>
+                <p className="pm-license-notice" role="note">
+                  {compat.relicensingNote}
+                </p>
+                <p className="pm-license-notice" role="note">
+                  {ui.guideNotice}
+                </p>
+
+                <section className="pm-group">
+                  <h2 className="pm-serif">
+                    {ui.compatibility.criteriaHeading}
+                  </h2>
+                  <div className="pm-compat-grid">
+                    {compat.categories.map((cat) => (
+                      <article key={cat.code} className="pm-compat-card">
+                        <span className={`pm-cat-badge pm-cat-${cat.code}`}>
+                          {cat.code}
+                        </span>
+                        <h3>{cat.title}</h3>
+                        <p>{cat.criteria}</p>
+                        <p className="pm-compat-rule">{cat.rule}</p>
+                      </article>
+                    ))}
                   </div>
-                ))}
-              </dl>
-            </div>
-          ) : null}
+                </section>
 
-          {section === "adopt" ? (
-            <div className="pm-license-prose">
-              <p>{ui.adopt.intro}</p>
-              <LicenseAdoptHelper
-                spdx={ver.spdx}
-                spdxOrLater={ver.spdxOrLater}
-                canonicalText={ver.texts["en-us"]}
-                ui={ui}
-              />
-            </div>
-          ) : null}
+                <section className="pm-group">
+                  <h2 className="pm-serif">
+                    {ui.compatibility.matrixHeading}
+                  </h2>
+                  <div className="pm-license-table-wrap">
+                    <table className="pm-license-table">
+                      <thead>
+                        <tr>
+                          <th>{ui.compatibility.licenseCol}</th>
+                          <th>{ui.compatibility.categoryCol}</th>
+                          <th>{ui.compatibility.outboundCol}</th>
+                          <th>{ui.compatibility.reasonCol}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {compat.entries.map((entry) => (
+                          <tr key={entry.license}>
+                            <td>
+                              <strong>{entry.license}</strong>
+                              <code className="pm-compat-spdx">
+                                {entry.spdx}
+                              </code>
+                            </td>
+                            <td>
+                              <span
+                                className={`pm-cat-badge pm-cat-${entry.category}`}
+                              >
+                                Category {entry.category}
+                              </span>
+                            </td>
+                            <td>{entry.outbound}</td>
+                            <td className="pm-compat-reason">{entry.reason}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            ) : null}
+
+            {section === "adopt" ? (
+              <div className="pm-license-prose">
+                <p>{ui.adopt.intro}</p>
+                <LicenseAdoptHelper
+                  spdx={ver.spdx}
+                  spdxOrLater={ver.spdxOrLater}
+                  canonicalText={ver.texts["en-us"]}
+                  ui={ui}
+                />
+              </div>
+            ) : null}
+          </div>
         </section>
       </main>
       <Footer locale={locale} />

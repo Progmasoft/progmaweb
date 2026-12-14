@@ -4,9 +4,11 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
+import { accentStyle } from "@/lib/brand-colours";
 import { getLicenseUiMessages } from "@/lib/license-messages";
 import {
   licenseCopyFor,
+  licenseFormats,
   licenseSlugs,
   licenses,
 } from "@/lib/licenses";
@@ -25,107 +27,149 @@ export default async function LicensesCatalogPage() {
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   const yesNo = (flag: boolean) => (flag ? ui.yes : ui.no);
+  const patentLabel = (kind: "comprehensive" | "unconditional" | "none") =>
+    kind === "comprehensive"
+      ? ui.comprehensive
+      : kind === "unconditional"
+        ? ui.unconditional
+        : ui.none;
+
+  const stats: [string, number][] = [
+    [ui.stats.licenses, licenseSlugs.length],
+    [ui.stats.languages, 2],
+    [ui.stats.formats, licenseFormats.length],
+  ];
 
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-catalog pm-licenses">
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
           <div className="pm-shell pm-product-hero">
+            <p className="eyebrow">{ui.eyebrow}</p>
             <h1 className="pm-serif">{ui.catalogTitle}</h1>
             <p className="pm-lede">{ui.catalogDescription}</p>
-            <p className="pm-license-notice">{ui.independentNotice}</p>
           </div>
         </section>
 
-        <section className="pm-shell pm-license-section">
-          <div className="pm-license-cards">
-            {licenseSlugs.map((slug) => {
-              const def = licenses[slug];
-              const latest = def.versions[def.latestVersion];
-              const copy = licenseCopyFor(def, locale);
-              return (
-                <article key={slug} className="pm-license-card">
-                  <div className="pm-license-card-head">
-                    <h2>
-                      <a href={`/${slug}`}>
-                        {def.shortName} {def.latestVersion}
-                      </a>
-                    </h2>
-                    <code className="pm-license-spdx">
-                      {latest.spdxOrLater
-                        ? `${latest.spdx} · ${latest.spdxOrLater}`
-                        : latest.spdx}
-                    </code>
-                  </div>
-                  <p className="pm-license-fullname">{def.fullName}</p>
-                  <p>{copy.summary}</p>
-                  <div className="pm-license-card-links">
-                    <a className="pm-license-btn pm-license-btn-active" href={`/${slug}/${def.latestVersion}`}>
-                      {ui.actions.readText}
-                    </a>
-                    <a className="pm-license-btn" href={`/${slug}/${def.latestVersion}/guide`}>
-                      {ui.tabs.guide}
-                    </a>
-                    <a className="pm-license-btn" href={`/${slug}/${def.latestVersion}/faq`}>
-                      {ui.tabs.faq}
-                    </a>
-                    <a className="pm-license-btn" href={`/${slug}/${def.latestVersion}/adopt`}>
-                      {ui.tabs.adopt}
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+        <section className="pm-section">
+          <div className="pm-shell pm-index">
+            <dl className="pm-stats">
+              {stats.map(([label, value]) => (
+                <div key={label}>
+                  <dd>{value}</dd>
+                  <dt>{label}</dt>
+                </div>
+              ))}
+            </dl>
 
-        <section className="pm-shell pm-license-section">
-          <div className="pm-license-table-wrap">
-            <table className="pm-license-table">
-              <thead>
-                <tr>
-                  <th>{ui.matrix.license}</th>
-                  <th>{ui.matrix.commercial}</th>
-                  <th>{ui.matrix.closedSource}</th>
-                  <th>{ui.matrix.preserveCopyright}</th>
-                  <th>{ui.matrix.preserveLicense}</th>
-                  <th>{ui.matrix.patentClause}</th>
-                  <th>{ui.matrix.patentRetaliation}</th>
-                  <th>{ui.matrix.stateChanges}</th>
-                  <th>{ui.matrix.nonEndorsement}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {licenseSlugs.map((slug) => {
-                  const def = licenses[slug];
-                  const m = def.matrix;
-                  return (
-                    <tr key={slug}>
-                      <td>
-                        <a href={`/${slug}`}>
-                          <strong>{def.shortName}</strong>
+            <div className="pm-product-grid">
+              {licenseSlugs.map((slug) => {
+                const def = licenses[slug];
+                const latest = def.versions[def.latestVersion];
+                const copy = licenseCopyFor(def, locale);
+                return (
+                  <article key={slug} className="pm-product-card">
+                    <span
+                      className="pm-product-field pm-live-accent"
+                      style={accentStyle(def.accent)}
+                      aria-hidden="true"
+                    />
+                    <div className="pm-product-body">
+                      <div className="pm-license-spdx-row">
+                        <code className="pm-license-spdx">{latest.spdx}</code>
+                        {latest.spdxOrLater ? (
+                          <code className="pm-license-spdx">
+                            {latest.spdxOrLater}
+                          </code>
+                        ) : null}
+                      </div>
+                      <h2 className="pm-serif">
+                        <a className="pm-product-link" href={`/${slug}`}>
+                          {def.shortName} {def.latestVersion}
                         </a>
-                      </td>
-                      <td>{yesNo(m.commercial)}</td>
-                      <td>{yesNo(m.closedSource)}</td>
-                      <td>{yesNo(m.preserveCopyright)}</td>
-                      <td>{yesNo(m.preserveLicense)}</td>
-                      <td>
-                        {m.patentClause === "comprehensive"
-                          ? ui.comprehensive
-                          : m.patentClause === "unconditional"
-                            ? ui.unconditional
-                            : ui.none}
-                      </td>
-                      <td>{yesNo(m.patentRetaliation)}</td>
-                      <td>{yesNo(m.stateChanges)}</td>
-                      <td>{yesNo(m.nonEndorsement)}</td>
+                      </h2>
+                      <p className="pm-license-fullname">{def.fullName}</p>
+                      <p>{copy.summary}</p>
+                      <div className="pm-license-card-actions">
+                        <a
+                          className="pm-license-chip pm-license-chip-primary"
+                          href={`/${slug}/${def.latestVersion}`}
+                        >
+                          {ui.actions.readText}
+                        </a>
+                        <a
+                          className="pm-license-chip"
+                          href={`/${slug}/${def.latestVersion}/guide`}
+                        >
+                          {ui.tabs.guide}
+                        </a>
+                        <a
+                          className="pm-license-chip"
+                          href={`/${slug}/${def.latestVersion}/compatibility`}
+                        >
+                          {ui.tabs.compatibility}
+                        </a>
+                        <a
+                          className="pm-license-chip"
+                          href={`/${slug}/${def.latestVersion}/adopt`}
+                        >
+                          {ui.tabs.adopt}
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <section className="pm-group">
+              <h2 className="pm-serif">{ui.comparisonHeading}</h2>
+              <div className="pm-license-table-wrap">
+                <table className="pm-license-table pm-license-table-compact">
+                  <thead>
+                    <tr>
+                      <th>{ui.matrix.license}</th>
+                      <th>{ui.matrix.commercial}</th>
+                      <th>{ui.matrix.closedSource}</th>
+                      <th>{ui.matrix.preserveCopyright}</th>
+                      <th>{ui.matrix.preserveLicense}</th>
+                      <th>{ui.matrix.patentClause}</th>
+                      <th>{ui.matrix.patentRetaliation}</th>
+                      <th>{ui.matrix.stateChanges}</th>
+                      <th>{ui.matrix.nonEndorsement}</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                  </thead>
+                  <tbody>
+                    {licenseSlugs.map((slug) => {
+                      const def = licenses[slug];
+                      const m = def.matrix;
+                      return (
+                        <tr key={slug}>
+                          <td>
+                            <a href={`/${slug}`}>
+                              <strong>{def.shortName}</strong>
+                            </a>
+                          </td>
+                          <td>{yesNo(m.commercial)}</td>
+                          <td>{yesNo(m.closedSource)}</td>
+                          <td>{yesNo(m.preserveCopyright)}</td>
+                          <td>{yesNo(m.preserveLicense)}</td>
+                          <td>{patentLabel(m.patentClause)}</td>
+                          <td>{yesNo(m.patentRetaliation)}</td>
+                          <td>{yesNo(m.stateChanges)}</td>
+                          <td>{yesNo(m.nonEndorsement)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <p className="pm-license-notice" role="note">
+              {ui.independentNotice}
+            </p>
           </div>
         </section>
       </main>

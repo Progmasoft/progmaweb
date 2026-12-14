@@ -11,18 +11,19 @@ export default async function LicenseNotFoundPage() {
   const locale = await getLocale();
   const ui = getLicenseUiMessages(locale);
   return (
-    <div className="pm-page">
+    <div className="pm-page pm-catalog pm-licenses">
       <SiteHeader locale={locale} />
       <main>
         <section className="pm-hero">
           <div className="pm-shell pm-product-hero">
+            <p className="eyebrow">{ui.eyebrow}</p>
             <h1 className="pm-serif">{ui.notFoundTitle}</h1>
             <p className="pm-lede">{ui.notFoundBody}</p>
-            <p>
-              <Link className="pm-license-btn pm-license-btn-active" href="/">
+            <div className="pm-actions">
+              <Link className="button" href="/">
                 {ui.backToCatalog}
               </Link>
-            </p>
+            </div>
           </div>
         </section>
       </main>

@@ -5,7 +5,7 @@ import type { Locale } from "./localization.ts";
 
 export type LicenseSlug = "pmp-bssl" | "pmp-sbssl" | "pmp-nrl";
 export type LicenseVersionId = "1.0";
-export type LicenseSection = "guide" | "faq" | "adopt";
+export type LicenseSection = "guide" | "faq" | "compatibility" | "adopt";
 export type LicenseTextLocale = "en-us" | "fr-fr";
 export type LicenseFormat = "txt" | "md" | "rst" | "texi" | "tex" | "odt";
 
@@ -21,6 +21,7 @@ export const licenseFormats: readonly LicenseFormat[] = [
 export const licenseSections: readonly LicenseSection[] = [
   "guide",
   "faq",
+  "compatibility",
   "adopt",
 ];
 
@@ -67,6 +68,7 @@ export interface LicenseVersion {
 
 export interface LicenseDefinition {
   slug: LicenseSlug;
+  accent: "teal" | "slate" | "green";
   shortName: string;
   fullName: string;
   latestVersion: LicenseVersionId;
@@ -277,6 +279,7 @@ Vous pouvez remplacer <ANNÉE> et <TITULAIRE DES DROITS D'AUTEUR> lors de l'adop
 export const licenses: Record<LicenseSlug, LicenseDefinition> = {
   "pmp-bssl": {
     slug: "pmp-bssl",
+    accent: "teal",
     shortName: "PMP-BsSL",
     fullName: "Progmasoft Public BSD-style Source License",
     latestVersion: "1.0",
@@ -432,6 +435,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
   },
   "pmp-sbssl": {
     slug: "pmp-sbssl",
+    accent: "slate",
     shortName: "PMP-SBsSL",
     fullName: "Progmasoft Public Simplified BSD-style Source License",
     latestVersion: "1.0",
@@ -579,6 +583,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
   },
   "pmp-nrl": {
     slug: "pmp-nrl",
+    accent: "green",
     shortName: "PMP-NRL",
     fullName: "Progmasoft Public No Rights License",
     latestVersion: "1.0",
