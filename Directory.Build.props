@@ -3,7 +3,8 @@
 
 <Project>
   <PropertyGroup>
-    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <AnalysisMode>All</AnalysisMode>
     <Authors>Progmasoft</Authors>
     <Company>Progmasoft</Company>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
@@ -16,4 +17,9 @@
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.405" PrivateAssets="all" />
+    <PackageReference Include="Meziantou.Analyzer" Version="3.0.346" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

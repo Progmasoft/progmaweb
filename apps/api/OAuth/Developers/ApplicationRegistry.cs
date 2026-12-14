@@ -150,7 +150,7 @@ internal sealed class ApplicationRegistry(
         });
         await database.SaveChangesAsync(cancellationToken);
         return new RegistrationResult(await DescribeAsync(application, now, cancellationToken), secret,
-            new Dictionary<string, string>());
+            new Dictionary<string, string>(StringComparer.Ordinal));
     }
 
     /// <summary>Changes an application of an account. The client identifier, type and secret stay.</summary>
@@ -298,7 +298,7 @@ internal sealed class ApplicationRegistry(
             descriptor.Permissions.Add(Permissions.Endpoints.Introspection);
         }
 
-        if (input.Scopes.Contains(Scopes.OfflineAccess))
+        if (input.Scopes.Contains(Scopes.OfflineAccess, StringComparer.Ordinal))
         {
             descriptor.Permissions.Add(Permissions.GrantTypes.RefreshToken);
         }
@@ -352,7 +352,7 @@ internal sealed class ApplicationRegistry(
             (await applications.GetPostLogoutRedirectUrisAsync(application, cancellationToken))
                 .Order(StringComparer.Ordinal).ToList(),
             OAuthScopes.All
-                .Where(scope => permissions.Contains(Permissions.Prefixes.Scope + scope.Name))
+                .Where(scope => permissions.Contains(Permissions.Prefixes.Scope + scope.Name, StringComparer.Ordinal))
                 .Select(scope => scope.Name)
                 .ToList(),
             createdAt);

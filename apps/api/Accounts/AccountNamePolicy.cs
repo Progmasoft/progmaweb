@@ -26,7 +26,7 @@ internal static partial class AccountNamePolicy
 
     /// <summary>Matches a name of the allowed length, alphabet and first letter.</summary>
     /// <returns>The compiled expression.</returns>
-    [GeneratedRegex("^[A-Z][A-Za-z0-9]{7,127}$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex("^[A-Z][A-Za-z0-9]{7,127}$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex CanonicalPattern();
 
     /// <summary>Validates an account name and returns its canonical spelling.</summary>

@@ -78,5 +78,5 @@ internal static class OAuthAccount
     /// <param name="errors">The messages, keyed by field.</param>
     /// <returns>The problem.</returns>
     public static IResult Refused(IReadOnlyDictionary<string, string> errors) => Results.ValidationProblem(
-        errors.ToDictionary(error => error.Key, error => new[] { error.Value }));
+        errors.ToDictionary(error => error.Key, error => new[] { error.Value }, StringComparer.Ordinal));
 }

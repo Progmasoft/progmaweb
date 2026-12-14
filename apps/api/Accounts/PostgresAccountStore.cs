@@ -143,10 +143,10 @@ internal sealed class PostgresAccountStore(NpgsqlDataSource dataSource) : IAccou
         }
 
         return new SessionRecord(
-            reader.GetFieldValue<byte[]>(0),
+            await reader.GetFieldValueAsync<byte[]>(0, cancellationToken),
             reader.GetGuid(1),
-            reader.GetFieldValue<DateTimeOffset>(2),
-            reader.GetFieldValue<DateTimeOffset>(3));
+            await reader.GetFieldValueAsync<DateTimeOffset>(2, cancellationToken),
+            await reader.GetFieldValueAsync<DateTimeOffset>(3, cancellationToken));
     }
 
     /// <inheritdoc/>

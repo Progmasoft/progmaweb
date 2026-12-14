@@ -82,12 +82,12 @@ internal sealed partial class GitReader(IOptions<GitOptions> options)
 
     /// <summary>Matches a full commit identifier, SHA-1 or SHA-256.</summary>
     /// <returns>The compiled expression.</returns>
-    [GeneratedRegex("^(?:[0-9a-f]{40}|[0-9a-f]{64})$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex("^(?:[0-9a-f]{40}|[0-9a-f]{64})$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex CommitPattern();
 
     /// <summary>Matches the characters a branch or tag name of these repositories may have.</summary>
     /// <returns>The compiled expression.</returns>
-    [GeneratedRegex("^[A-Za-z0-9._+/-]{1,200}$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex("^[A-Za-z0-9._+/-]{1,200}$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
     private static partial Regex RefPattern();
 
     /// <summary>Whether a text is a full commit identifier.</summary>
@@ -407,12 +407,12 @@ internal sealed partial class GitReader(IOptions<GitOptions> options)
                 long room = limit - bytes.Length;
                 if (read > room)
                 {
-                    bytes.Write(buffer, 0, (int)Math.Max(room, 0));
+                    await bytes.WriteAsync(buffer.AsMemory(0, (int)Math.Max(room, 0)), timeout.Token);
                     isTruncated = true;
                     break;
                 }
 
-                bytes.Write(buffer, 0, read);
+                await bytes.WriteAsync(buffer.AsMemory(0, read), timeout.Token);
             }
 
             if (isTruncated)

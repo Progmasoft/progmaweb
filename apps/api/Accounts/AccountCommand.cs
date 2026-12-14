@@ -111,7 +111,8 @@ internal static class AccountCommand
         {
             try
             {
-                await sender.SendAsync(PolicyNotice.For(account), cancellationToken);
+                using MimeKit.MimeMessage notice = PolicyNotice.For(account);
+                await sender.SendAsync(notice, cancellationToken);
             }
             catch (Exception exception) when (exception is IOException or MailKit.ProtocolException
                 or MailKit.Net.Smtp.SmtpCommandException or System.Net.Sockets.SocketException)

@@ -71,12 +71,12 @@ internal sealed class AccountService(
 
         if (result.Status is CreateAccountStatus.AccountNameUnavailable)
         {
-            return (null, new Dictionary<string, string[]> { ["accountName"] = ["That account name is unavailable."] });
+            return (null, new Dictionary<string, string[]>(StringComparer.Ordinal) { ["accountName"] = ["That account name is unavailable."] });
         }
 
         if (result.Status is CreateAccountStatus.EmailUnavailable)
         {
-            return (null, new Dictionary<string, string[]> { ["email"] = ["That email address is already registered."] });
+            return (null, new Dictionary<string, string[]>(StringComparer.Ordinal) { ["email"] = ["That email address is already registered."] });
         }
 
         // The store returns the account as it keeps it, which is what every later read returns.

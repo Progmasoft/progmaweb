@@ -167,7 +167,7 @@ app.MapAccountEndpoints();
 app.MapProgmasoftOAuth();
 app.MapGitEndpoints();
 
-app.Run();
+await app.RunAsync();
 
 /// <summary>Entry point of the Progmaweb account API.</summary>
 /// <remarks>
