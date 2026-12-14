@@ -22,6 +22,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const sitemap =
     canonicalHost === "product.progmasoft.com" ||
     canonicalHost === "git.progmasoft.com" ||
+    canonicalHost === "license.progmasoft.com" ||
     canonicalHost === "news.progmasoft.com"
       ? `https://${canonicalHost}/sitemap.xml`
       : "https://progmasoft.com/sitemap.xml";
