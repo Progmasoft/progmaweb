@@ -87,7 +87,6 @@ export interface LicenseDefinition {
 }
 
 const pmpBsslEn = `Progmasoft Public BSD-style Source License, Version 1.0 (PMP-BsSL 1.0)
-SPDX-License-Identifier: LicenseRef-PMP-BsSL-1.0-only (or LicenseRef-PMP-BsSL-1.0-or-later)
 Canonical URL: https://license.progmasoft.com/pmp-bssl/1.0
 
 Copyright (c) <YEAR> <COPYRIGHT HOLDER>
@@ -149,7 +148,6 @@ License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses
 You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a work; no other modifications to the license text are permitted.`;
 
 const pmpBsslFr = `Progmasoft Public BSD-style Source License, Version 1.0 (PMP-BsSL 1.0)
-Identifiant SPDX : LicenseRef-PMP-BsSL-1.0-only (ou LicenseRef-PMP-BsSL-1.0-or-later)
 URL canonique : https://license.progmasoft.com/pmp-bssl/1.0
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
@@ -213,7 +211,6 @@ Licence du présent texte de licence : CC-BY-ND-4.0 (https://creativecommons.org
 Vous pouvez remplacer <ANNÉE> et <TITULAIRE DES DROITS D'AUTEUR> lors de l'adoption de la présente Licence pour une œuvre ; aucune autre modification du texte de la licence n'est autorisée.`;
 
 const pmpSbsslEn = `Progmasoft Public Simplified BSD-style Source License, Version 1.0 (PMP-SBsSL 1.0)
-SPDX-License-Identifier: LicenseRef-PMP-SBsSL-1.0-only (or LicenseRef-PMP-SBsSL-1.0-or-later)
 Canonical URL: https://license.progmasoft.com/pmp-sbssl/1.0
 
 Copyright (c) <YEAR> <COPYRIGHT HOLDER>
@@ -247,7 +244,6 @@ License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses
 You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a work; no other modifications to the license text are permitted.`;
 
 const pmpSbsslFr = `Progmasoft Public Simplified BSD-style Source License, Version 1.0 (PMP-SBsSL 1.0)
-Identifiant SPDX : LicenseRef-PMP-SBsSL-1.0-only (ou LicenseRef-PMP-SBsSL-1.0-or-later)
 URL canonique : https://license.progmasoft.com/pmp-sbssl/1.0
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
@@ -751,7 +747,6 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
         canonicalUrl: "https://license.progmasoft.com/pmp-nrl/1.0",
         texts: {
           "en-us": `Progmasoft Public No Rights License, Version 1.0 (PMP-NRL 1.0)
-SPDX-License-Identifier: LicenseRef-PMP-NRL-1.0
 Canonical URL: https://license.progmasoft.com/pmp-nrl/1.0
 
 1. Public Domain Dedication and Waiver
@@ -793,7 +788,6 @@ License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses
 You may copy and distribute this license text verbatim, but you may not modify it.
 `,
           "fr-fr": `Licence Publique Progmasoft Sans Droits, Version 1.0 (PMP-NRL 1.0)
-Identifiant SPDX : LicenseRef-PMP-NRL-1.0
 URL canonique : https://license.progmasoft.com/pmp-nrl/1.0
 
 AVERTISSEMENT : Ce texte est une traduction officielle en français (fr-FR) fournie à titre informatif uniquement. La version anglaise (en-US) est le seul texte canonique et juridiquement contraignant en cas de divergence.
