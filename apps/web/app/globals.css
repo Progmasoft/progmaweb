@@ -1593,7 +1593,7 @@ h1 {
 
 .button:hover {
   border-color: var(--ink-950);
-  background: rgba(15, 23, 42, 0.85);
+  background: rgb(15 23 42 / 85%);
   background: color-mix(in srgb, var(--ink-950) 82%, var(--surface));
   color: var(--surface);
   box-shadow: none;
@@ -1621,7 +1621,7 @@ textarea {
   position: sticky;
   top: 0;
   border-bottom: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(255 255 255 / 90%);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
   transition: border-color 200ms ease;
 }
@@ -1653,7 +1653,7 @@ textarea {
 }
 
 .site-header .button-small:hover {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgb(15 23 42 / 85%);
   background: color-mix(in srgb, var(--ink-950) 82%, var(--surface));
   color: var(--surface);
 }
