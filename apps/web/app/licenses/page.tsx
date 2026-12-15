@@ -12,6 +12,8 @@ import {
   licenseFormats,
   licenseSlugs,
   licenses,
+  openSourceLicenseSlugs,
+  sourceAvailableLicenseSlugs,
 } from "@/lib/licenses";
 import { getLocale } from "@/lib/locale.server";
 
@@ -64,65 +66,135 @@ export default async function LicensesCatalogPage() {
               ))}
             </dl>
 
-            <div className="pm-product-grid">
-              {licenseSlugs.map((slug) => {
-                const def = licenses[slug];
-                const latest = latestLicenseVersion(def);
-                const copy = licenseCopyFor(def, locale);
-                return (
-                  <article key={slug} className="pm-product-card">
-                    <span
-                      className="pm-product-field pm-live-accent"
-                      style={accentStyle(def.accent)}
-                      aria-hidden="true"
-                    />
-                    <div className="pm-product-body">
-                      <div className="pm-license-spdx-row">
-                        <code className="pm-license-spdx">{latest.spdx}</code>
-                        {latest.spdxOrLater ? (
-                          <code className="pm-license-spdx">
-                            {latest.spdxOrLater}
-                          </code>
-                        ) : null}
+            <section className="pm-group">
+              <h2 className="pm-serif">{ui.tracks.openSourceHeading}</h2>
+              <p className="pm-lede">{ui.tracks.openSourceIntro}</p>
+              <div className="pm-product-grid">
+                {openSourceLicenseSlugs.map((slug) => {
+                  const def = licenses[slug];
+                  const latest = latestLicenseVersion(def);
+                  const copy = licenseCopyFor(def, locale);
+                  return (
+                    <article key={slug} className="pm-product-card">
+                      <span
+                        className="pm-product-field pm-live-accent"
+                        style={accentStyle(def.accent)}
+                        aria-hidden="true"
+                      />
+                      <div className="pm-product-body">
+                        <div className="pm-license-spdx-row">
+                          <code className="pm-license-spdx">{latest.spdx}</code>
+                          {latest.spdxOrLater ? (
+                            <code className="pm-license-spdx">
+                              {latest.spdxOrLater}
+                            </code>
+                          ) : null}
+                        </div>
+                        <h3 className="pm-serif">
+                          <a className="pm-product-link" href={`/${slug}`}>
+                            {def.shortName} {def.latestVersion}
+                          </a>
+                        </h3>
+                        <p className="pm-license-fullname">{def.fullName}</p>
+                        <p>{copy.summary}</p>
+                        <div className="pm-license-card-actions">
+                          <a
+                            className="pm-license-chip pm-license-chip-primary"
+                            href={`/${slug}/${def.latestVersion}`}
+                          >
+                            {ui.actions.readText}
+                          </a>
+                          <a
+                            className="pm-license-chip"
+                            href={`/${slug}/${def.latestVersion}/guide`}
+                          >
+                            {ui.tabs.guide}
+                          </a>
+                          <a
+                            className="pm-license-chip"
+                            href={`/${slug}/${def.latestVersion}/compatibility`}
+                          >
+                            {ui.tabs.compatibility}
+                          </a>
+                          <a
+                            className="pm-license-chip"
+                            href={`/${slug}/${def.latestVersion}/adopt`}
+                          >
+                            {ui.tabs.adopt}
+                          </a>
+                        </div>
                       </div>
-                      <h2 className="pm-serif">
-                        <a className="pm-product-link" href={`/${slug}`}>
-                          {def.shortName} {def.latestVersion}
-                        </a>
-                      </h2>
-                      <p className="pm-license-fullname">{def.fullName}</p>
-                      <p>{copy.summary}</p>
-                      <div className="pm-license-card-actions">
-                        <a
-                          className="pm-license-chip pm-license-chip-primary"
-                          href={`/${slug}/${def.latestVersion}`}
-                        >
-                          {ui.actions.readText}
-                        </a>
-                        <a
-                          className="pm-license-chip"
-                          href={`/${slug}/${def.latestVersion}/guide`}
-                        >
-                          {ui.tabs.guide}
-                        </a>
-                        <a
-                          className="pm-license-chip"
-                          href={`/${slug}/${def.latestVersion}/compatibility`}
-                        >
-                          {ui.tabs.compatibility}
-                        </a>
-                        <a
-                          className="pm-license-chip"
-                          href={`/${slug}/${def.latestVersion}/adopt`}
-                        >
-                          {ui.tabs.adopt}
-                        </a>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="pm-group">
+              <h2 className="pm-serif">{ui.tracks.sourceAvailableHeading}</h2>
+              <p className="pm-license-notice" role="note">
+                {ui.tracks.sourceAvailableIntro}
+              </p>
+              <div className="pm-product-grid">
+                {sourceAvailableLicenseSlugs.map((slug) => {
+                  const def = licenses[slug];
+                  const latest = latestLicenseVersion(def);
+                  const copy = licenseCopyFor(def, locale);
+                  return (
+                    <article key={slug} className="pm-product-card">
+                      <span
+                        className="pm-product-field pm-live-accent"
+                        style={accentStyle(def.accent)}
+                        aria-hidden="true"
+                      />
+                      <div className="pm-product-body">
+                        <div className="pm-license-spdx-row">
+                          <code className="pm-license-spdx">{latest.spdx}</code>
+                          {latest.spdxOrLater ? (
+                            <code className="pm-license-spdx">
+                              {latest.spdxOrLater}
+                            </code>
+                          ) : null}
+                        </div>
+                        <h3 className="pm-serif">
+                          <a className="pm-product-link" href={`/${slug}`}>
+                            {def.shortName} {def.latestVersion}
+                          </a>
+                        </h3>
+                        <p className="pm-license-fullname">{def.fullName}</p>
+                        <p>{copy.summary}</p>
+                        <div className="pm-license-card-actions">
+                          <a
+                            className="pm-license-chip pm-license-chip-primary"
+                            href={`/${slug}/${def.latestVersion}`}
+                          >
+                            {ui.actions.readText}
+                          </a>
+                          <a
+                            className="pm-license-chip"
+                            href={`/${slug}/${def.latestVersion}/guide`}
+                          >
+                            {ui.tabs.guide}
+                          </a>
+                          <a
+                            className="pm-license-chip"
+                            href={`/${slug}/${def.latestVersion}/compatibility`}
+                          >
+                            {ui.tabs.compatibility}
+                          </a>
+                          <a
+                            className="pm-license-chip"
+                            href={`/${slug}/${def.latestVersion}/adopt`}
+                          >
+                            {ui.tabs.adopt}
+                          </a>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
 
             <section className="pm-group">
               <h2 className="pm-serif">{ui.comparisonHeading}</h2>
@@ -132,12 +204,12 @@ export default async function LicensesCatalogPage() {
                     <tr>
                       <th>{ui.matrix.license}</th>
                       <th>{ui.matrix.commercial}</th>
-                      <th>{ui.matrix.closedSource}</th>
+                      <th>{ui.matrix.modify}</th>
+                      <th>{ui.matrix.redistribute}</th>
                       <th>{ui.matrix.preserveCopyright}</th>
                       <th>{ui.matrix.preserveLicense}</th>
                       <th>{ui.matrix.patentClause}</th>
                       <th>{ui.matrix.patentRetaliation}</th>
-                      <th>{ui.matrix.stateChanges}</th>
                       <th>{ui.matrix.nonEndorsement}</th>
                     </tr>
                   </thead>
@@ -153,12 +225,12 @@ export default async function LicensesCatalogPage() {
                             </a>
                           </td>
                           <td>{yesNo(m.commercial)}</td>
-                          <td>{yesNo(m.closedSource)}</td>
+                          <td>{yesNo(m.modify)}</td>
+                          <td>{yesNo(m.redistribute)}</td>
                           <td>{yesNo(m.preserveCopyright)}</td>
                           <td>{yesNo(m.preserveLicense)}</td>
                           <td>{patentLabel(m.patentClause)}</td>
                           <td>{yesNo(m.patentRetaliation)}</td>
-                          <td>{yesNo(m.stateChanges)}</td>
                           <td>{yesNo(m.nonEndorsement)}</td>
                         </tr>
                       );

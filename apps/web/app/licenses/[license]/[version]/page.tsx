@@ -81,6 +81,11 @@ export default async function LicenseVersionPage({
 
         <section className="pm-section">
           <div className="pm-shell">
+            {def.track === "source-available" ? (
+              <p className="pm-license-notice" role="note">
+                {ui.tracks.notOpenSourceBanner}
+              </p>
+            ) : null}
             <div className="pm-license-panel">
               <LicenseTextViewer
                 slug={def.slug}
