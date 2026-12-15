@@ -81,13 +81,20 @@ export interface LicenseUiMessages {
   notFoundTitle: string;
   notFoundBody: string;
   backToCatalog: string;
+  tracks: {
+    openSourceHeading: string;
+    openSourceIntro: string;
+    sourceAvailableHeading: string;
+    sourceAvailableIntro: string;
+    notOpenSourceBanner: string;
+  };
 }
 
 const enUs: LicenseUiMessages = {
   eyebrow: "PMP Licenses",
   catalogTitle: "PMP Licenses",
   catalogDescription:
-    "Progmasoft Public Licenses (PMP Licenses) — permissive open-source and public-domain-equivalent licenses published by Progmasoft for global use. Canonical text is en-US with an official fr-FR translation.",
+    "Progmasoft Public Licenses (PMP Licenses) — organized into two distinct tracks: Permissive / Open Source licenses and Source-Available / Restricted licenses. Canonical text is en-US with an official fr-FR translation.",
   comparisonHeading: "Side-by-side comparison",
   independentNotice:
     "Progmasoft publishes these licenses for general public adoption. Progmasoft's own products are not required to use them and choose their licenses independently.",
@@ -169,13 +176,23 @@ const enUs: LicenseUiMessages = {
   notFoundBody:
     "No published Progmasoft license or version matches this address.",
   backToCatalog: "Back to PMP Licenses",
+  tracks: {
+    openSourceHeading: "Permissive & Open Source Track",
+    openSourceIntro:
+      "Unrestricted permissive and public-domain-equivalent licenses allowing commercial use, modification, and redistribution.",
+    sourceAvailableHeading: "Source-Available & Restricted Track",
+    sourceAvailableIntro:
+      "Not OSI-approved Open Source licenses. Derived from PMP-BsSL 1.1 with explicit No-Derivatives (ND) and/or Non-Commercial (NC) restrictions and a separate written licensing path.",
+    notOpenSourceBanner:
+      "Source-Available / Restricted Public License — Not an OSI-approved Open Source license.",
+  },
 };
 
 const frFr: LicenseUiMessages = {
   eyebrow: "PMP Licenses",
   catalogTitle: "PMP Licenses — Licences publiques Progmasoft",
   catalogDescription:
-    "Licences open source permissives publiées par Progmasoft pour un usage mondial. Le texte canonique est en anglais (en-US) avec une traduction officielle en français (fr-FR).",
+    "Licences publiques Progmasoft (PMP Licenses), organisées en deux volets distincts : licences permissives / Open Source et licences Source-Available / restreintes. Le texte canonique est en anglais (en-US) avec une traduction officielle en français (fr-FR).",
   comparisonHeading: "Comparaison côte à côte",
   independentNotice:
     "Progmasoft publie ces licences pour une adoption publique libre. Les produits de Progmasoft ne sont pas tenus de les utiliser et choisissent leur licence indépendamment.",
@@ -257,6 +274,16 @@ const frFr: LicenseUiMessages = {
   notFoundBody:
     "Aucune licence publique ou version publiée par Progmasoft ne correspond à cette adresse.",
   backToCatalog: "Retour aux licences publiques Progmasoft",
+  tracks: {
+    openSourceHeading: "Volet Permissif & Open Source",
+    openSourceIntro:
+      "Licences permissives et équivalentes au domaine public autorisant l'usage commercial, la modification et la redistribution.",
+    sourceAvailableHeading: "Volet Source-Available & Restreint",
+    sourceAvailableIntro:
+      "Ne sont pas des licences Open Source approuvées par l'OSI. Dérivées de PMP-BsSL 1.1 avec restrictions explicites sans œuvres dérivées (ND) et/ou non commerciales (NC) et voie de licence écrite distincte.",
+    notOpenSourceBanner:
+      "Licence publique restreinte (Source-Available) — N'est pas une licence Open Source approuvée par l'OSI.",
+  },
 };
 
 const deDe: LicenseUiMessages = {

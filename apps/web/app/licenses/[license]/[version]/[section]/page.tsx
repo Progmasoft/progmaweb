@@ -99,6 +99,11 @@ export default async function LicenseSectionPage({
 
         <section className="pm-section">
           <div className="pm-shell">
+            {def.track === "source-available" ? (
+              <p className="pm-license-notice" role="note">
+                {ui.tracks.notOpenSourceBanner}
+              </p>
+            ) : null}
             {section === "guide" ? (
               <div className="pm-license-stack">
                 <p className="pm-license-notice" role="note">

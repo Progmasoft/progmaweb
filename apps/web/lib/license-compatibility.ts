@@ -3,6 +3,14 @@
 
 import { bsslEn, nrlEn, sbsslEn } from "./license-compatibility-en.ts";
 import { bsslFr, nrlFr, sbsslFr } from "./license-compatibility-fr.ts";
+import {
+  ncBsslEn,
+  ncBsslFr,
+  ndBsslEn,
+  ndBsslFr,
+  ndncBsslEn,
+  ndncBsslFr,
+} from "./license-compatibility-restricted.ts";
 import type { LicenseSlug } from "./licenses.ts";
 import type { Locale } from "./localization.ts";
 
@@ -37,6 +45,9 @@ const guides: Record<
   "pmp-bssl": { "en-US": bsslEn, "fr-FR": bsslFr },
   "pmp-sbssl": { "en-US": sbsslEn, "fr-FR": sbsslFr },
   "pmp-nrl": { "en-US": nrlEn, "fr-FR": nrlFr },
+  "pmp-nd-bssl": { "en-US": ndBsslEn, "fr-FR": ndBsslFr },
+  "pmp-nc-bssl": { "en-US": ncBsslEn, "fr-FR": ncBsslFr },
+  "pmp-ndnc-bssl": { "en-US": ndncBsslEn, "fr-FR": ndncBsslFr },
 };
 
 export function licenseCompatibilityFor(

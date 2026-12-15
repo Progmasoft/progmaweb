@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import { restrictedLicenses } from "./license-restricted-1-1.ts";
 import {
   pmpBssl11En,
   pmpBssl11Fr,
@@ -9,7 +10,14 @@ import {
 } from "./license-texts-1-1.ts";
 import type { Locale } from "./localization.ts";
 
-export type LicenseSlug = "pmp-bssl" | "pmp-sbssl" | "pmp-nrl";
+export type LicenseSlug =
+  | "pmp-bssl"
+  | "pmp-sbssl"
+  | "pmp-nrl"
+  | "pmp-nd-bssl"
+  | "pmp-nc-bssl"
+  | "pmp-ndnc-bssl";
+export type LicenseTrack = "open-source" | "source-available";
 export type LicenseVersionId = "1.0" | "1.1";
 export type LicenseSection = "guide" | "faq" | "compatibility" | "adopt";
 export type LicenseTextLocale = "en-us" | "fr-fr";
@@ -74,7 +82,8 @@ export interface LicenseVersion {
 
 export interface LicenseDefinition {
   slug: LicenseSlug;
-  accent: "teal" | "slate" | "green";
+  track: LicenseTrack;
+  accent: "teal" | "slate" | "green" | "blue" | "orange" | "violet";
   shortName: string;
   fullName: string;
   latestVersion: LicenseVersionId;
@@ -281,6 +290,7 @@ Vous pouvez remplacer <ANNÉE> et <TITULAIRE DES DROITS D'AUTEUR> lors de l'adop
 export const licenses: Record<LicenseSlug, LicenseDefinition> = {
   "pmp-bssl": {
     slug: "pmp-bssl",
+    track: "open-source",
     accent: "teal",
     shortName: "PMP-BsSL",
     fullName: "Progmasoft Public BSD-style Source License",
@@ -466,6 +476,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
   },
   "pmp-sbssl": {
     slug: "pmp-sbssl",
+    track: "open-source",
     accent: "slate",
     shortName: "PMP-SBsSL",
     fullName: "Progmasoft Public Simplified BSD-style Source License",
@@ -643,6 +654,7 @@ export const licenses: Record<LicenseSlug, LicenseDefinition> = {
   },
   "pmp-nrl": {
     slug: "pmp-nrl",
+    track: "open-source",
     accent: "green",
     shortName: "PMP-NRL",
     fullName: "Progmasoft Public No Rights License",
@@ -852,12 +864,24 @@ Vous pouvez copier et distribuer ce texte à l'identique, mais vous ne pouvez pa
       },
     },
   },
+  ...restrictedLicenses,
 };
 
-export const licenseSlugs: readonly LicenseSlug[] = [
+export const openSourceLicenseSlugs: readonly LicenseSlug[] = [
   "pmp-bssl",
   "pmp-sbssl",
   "pmp-nrl",
+];
+
+export const sourceAvailableLicenseSlugs: readonly LicenseSlug[] = [
+  "pmp-nd-bssl",
+  "pmp-nc-bssl",
+  "pmp-ndnc-bssl",
+];
+
+export const licenseSlugs: readonly LicenseSlug[] = [
+  ...openSourceLicenseSlugs,
+  ...sourceAvailableLicenseSlugs,
 ];
 
 export function isLicenseSlug(value: string): value is LicenseSlug {
