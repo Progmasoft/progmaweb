@@ -14,6 +14,7 @@ interface HomeMessages {
     technology: string;
     products: string;
     developers: string;
+    licenses: string;
   };
   /** The opening paragraph: a bold first sentence, then the rest. */
   statement: { lead: string; rest: string };
@@ -53,6 +54,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       technology: "News",
       products: "Products",
       developers: "Developers",
+      licenses: "Licenses",
     },
     statement: {
       lead: "Tools that turn source into running software.",
@@ -126,6 +128,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       technology: "News",
       products: "Products",
       developers: "Developers",
+      licenses: "Licenses",
     },
     statement: {
       lead: "Tools that turn source into running software.",
@@ -199,6 +202,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       technology: "Neuigkeiten",
       products: "Produkte",
       developers: "Entwickler",
+      licenses: "Lizenzen",
     },
     statement: {
       lead: "Werkzeuge, die aus Quellcode laufende Software machen.",
@@ -272,6 +276,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       technology: "Новости",
       products: "Продукты",
       developers: "Разработчикам",
+      licenses: "Лицензии",
     },
     statement: {
       lead: "Инструменты, которые превращают исходный код в работающие программы.",
@@ -345,6 +350,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       technology: "Actualités",
       products: "Produits",
       developers: "Développeurs",
+      licenses: "Licences",
     },
     statement: {
       lead: "Des outils qui transforment le code source en logiciel qui tourne.",
