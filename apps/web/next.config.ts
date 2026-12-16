@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   // host-aware proxy routing owns normalization.
   skipTrailingSlashRedirect: true,
   typedRoutes: true,
+  // Inline CSS into <style> tags so older or restricted smartboard browsers
+  // never fall back to unstyled HTML if external chunk stylesheets are dropped.
+  experimental: {
+    inlineCss: true,
+  },
   async rewrites() {
     const apiOrigin =
       process.env.PROGMAWEB_API_ORIGIN ?? "http://127.0.0.1:5085";

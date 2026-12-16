@@ -70,6 +70,7 @@ body {
   background: var(--surface);
   color: var(--ink-950);
   font-family:
+    var(--font-sans),
     "Segoe UI Variable",
     "Segoe UI",
     system-ui,
@@ -77,7 +78,7 @@ body {
     BlinkMacSystemFont,
     sans-serif;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
 }
 
@@ -1575,6 +1576,7 @@ a {
 
 h1 {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
   font-weight: 500;
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
@@ -1591,6 +1593,7 @@ h1 {
 
 .button:hover {
   border-color: var(--ink-950);
+  background: rgb(15 23 42 / 85%);
   background: color-mix(in srgb, var(--ink-950) 82%, var(--surface));
   color: var(--surface);
   box-shadow: none;
@@ -1618,6 +1621,7 @@ textarea {
   position: sticky;
   top: 0;
   border-bottom: 1px solid transparent;
+  background: rgb(255 255 255 / 90%);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
   transition: border-color 200ms ease;
 }
@@ -1649,6 +1653,7 @@ textarea {
 }
 
 .site-header .button-small:hover {
+  background: rgb(15 23 42 / 85%);
   background: color-mix(in srgb, var(--ink-950) 82%, var(--surface));
   color: var(--surface);
 }

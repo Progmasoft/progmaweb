@@ -34,6 +34,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div>
           <strong>{footer.products}</strong>
           <a href="https://product.progmasoft.com/">{catalog.back}</a>
+          <a href="https://license.progmasoft.com/">{site.licenses}</a>
           <a href="https://console.progmasoft.com/">{site.developers}</a>
           <a href="https://github.com/Progmasoft">{footer.openSource}</a>
         </div>

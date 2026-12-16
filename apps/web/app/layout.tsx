@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import type { Metadata } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { ConsentManager } from "@/components/ConsentManager";
@@ -14,13 +14,23 @@ import { getMessages, requestHost } from "@/lib/localization";
 import { themeBootstrap } from "@/lib/theme";
 import "./globals.css";
 
-/** The serif of the headlines, served from this site. */
+/** Primary sans-serif for Latin and Cyrillic body/UI copy, self-hosted by Next.js. */
+const sans = IBM_Plex_Sans({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+/** Editorial serif for Latin and Cyrillic headlines, self-hosted by Next.js. */
 const serif = Source_Serif_4({
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-serif",
 });
+
+const fontVariables = `${sans.variable} ${serif.variable}`;
 
 export const metadata: Metadata = {
   // The apex host is the only public organization canonical. The www host is a
@@ -53,7 +63,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={serif.variable}
+      className={fontVariables}
       // data-theme belongs to the bootstrap script (lib/theme.ts) and the theme
       // control only.
       // Rendered here, React would set it back to light whenever the server
