@@ -79,7 +79,7 @@ export const products: Record<ProductSlug, ProductFacts> = {
     latestRelease: {
       version: "0.7.0",
       date: "2026-12-07",
-      url: "https://github.com/Progmasoft/tazel/releases/tag/tazel-0.7.0",
+      url: "https://github.com/Canonique/tazel/releases/tag/tazel-0.7.0",
     },
     accent: "orange",
     hero: "tazel-hero",
@@ -98,7 +98,7 @@ export const products: Record<ProductSlug, ProductFacts> = {
     latestRelease: {
       version: "0.5.0",
       date: "2026-11-30",
-      url: "https://github.com/Progmasoft/catch3/releases/tag/catch3-0.5.0",
+      url: "https://github.com/Canonique/catch3/releases/tag/catch3-0.5.0",
     },
     accent: "green",
   },
