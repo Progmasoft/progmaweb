@@ -15,11 +15,10 @@ the ASP.NET Core API.
   and the dashboard (`/<Account>/dashboard`).
 - `credentials.progmasoft.com`, `authorize.progmasoft.com` and `console.progmasoft.com` serve Progmasoft OAuth: the
   issuer, the pages people sign in and consent on, and the Progmasoft Console. See [Progmasoft OAuth](docs/OAUTH.md).
-- `product.progmasoft.com` serves the product catalog, and `license.progmasoft.com` the Progmasoft Source License.
-- `git.progmasoft.com` serves the read-only mirrors of the repositories: pages from Next.js, raw files and archives from
-  the API, clones from git-http-backend.
+- `license.progmasoft.com` serves the Progmasoft licenses.
 
-The same Nginx file also answers `viget.progmasoft.com` with 410 Gone, sends `catch3.progmasoft.com` to `catch3.uk`,
+The same Nginx file also answers `viget.progmasoft.com`, `product.progmasoft.com` and `git.progmasoft.com` (removed
+2026-12-20) with 410 Gone, sends `catch3.progmasoft.com` to `catch3.uk`,
 and serves the Maven repository on `maven.progmasoft.com`; [Operations](ops/README.md) describes those and the other
 sites of the server.
 

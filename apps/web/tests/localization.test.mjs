@@ -87,7 +87,7 @@ test("the language cookie is shared by production hosts and host-only elsewhere"
   for (const host of [
     "progmasoft.com",
     "account.progmasoft.com",
-    "product.progmasoft.com",
+    "news.progmasoft.com",
   ]) {
     expect(localeCookieOptions(host, true).domain).toBe(".progmasoft.com");
   }

@@ -11,7 +11,6 @@ import { getHomeMessages } from "@/lib/home-messages";
 import { getMessages, requestHost, type Locale } from "@/lib/localization";
 import { policyUrls } from "@/lib/policies";
 import { getPolicyMessages } from "@/lib/policy-messages";
-import { getCatalogMessages } from "@/lib/products";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const requestHeaders = await headers();
@@ -24,7 +23,6 @@ export async function Footer({ locale }: { locale: Locale }) {
   const { footer } = getMessages(locale);
   const policies = getPolicyMessages(locale);
   const site = getHomeMessages(locale).navigation;
-  const catalog = getCatalogMessages(locale);
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
@@ -33,7 +31,6 @@ export async function Footer({ locale }: { locale: Locale }) {
         </div>
         <div>
           <strong>{footer.products}</strong>
-          <a href="https://product.progmasoft.com/">{catalog.back}</a>
           <a href="https://license.progmasoft.com/">{site.licenses}</a>
           <a href="https://console.progmasoft.com/">{site.developers}</a>
           <a href="https://github.com/Progmasoft">{footer.openSource}</a>
@@ -71,13 +68,6 @@ export async function Footer({ locale }: { locale: Locale }) {
             target="_blank"
           >
             Mastodon
-          </a>
-          <a
-            href="https://www.youtube.com/@Progmasoft"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            YouTube
           </a>
           <a href="mailto:support@progmasoft.com">support@progmasoft.com</a>
         </div>

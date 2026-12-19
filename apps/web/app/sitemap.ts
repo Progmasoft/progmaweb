@@ -5,7 +5,6 @@ import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { licenseSitemapUrls } from "@/lib/licenses";
 import { articleUrl, articles } from "@/lib/news";
-import { productSlugs } from "@/lib/products";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const requestHeaders = await headers();
@@ -31,34 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ];
   }
-  if (host === "git.progmasoft.com") {
-    return [{ url: "https://git.progmasoft.com/" }];
-  }
   if (host === "license.progmasoft.com") {
     return licenseSitemapUrls().map((url) => ({
       url,
       changeFrequency: "monthly" as const,
       priority: url === "https://license.progmasoft.com/" ? 1 : 0.8,
     }));
-  }
-  if (host === "product.progmasoft.com") {
-    return [
-      {
-        url: "https://product.progmasoft.com/",
-        changeFrequency: "weekly",
-        priority: 1,
-      },
-      ...["categories", "languages", "releases"].map((view) => ({
-        url: `https://product.progmasoft.com/${view}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.6,
-      })),
-      ...productSlugs.map((slug) => ({
-        url: `https://product.progmasoft.com/${slug}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      })),
-    ];
   }
   return [
     {

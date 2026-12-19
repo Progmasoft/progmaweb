@@ -283,13 +283,6 @@ export function AuthForm({ initialMessage, locale, mode }: AuthFormProps) {
       >
         {auth.google}
       </button>
-
-      <p className="form-switch">
-        {mode === "register" ? auth.already : auth.newUser}{" "}
-        <Link href={mode === "register" ? "/login" : "/register"}>
-          {mode === "register" ? auth.signIn : auth.createLink}
-        </Link>
-      </p>
     </form>
   );
 }

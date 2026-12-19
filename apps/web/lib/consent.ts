@@ -29,7 +29,6 @@ export const tagManagerContainer = "GTM-TBS4SMR9";
 /** The hosts Google Analytics may run on: the public content of the site. */
 const analyticsHosts = new Set([
   "progmasoft.com",
-  "product.progmasoft.com",
   "news.progmasoft.com",
   "blog.progmasoft.com",
 ]);

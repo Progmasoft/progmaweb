@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 const hosts = [
   "progmasoft.com",
   "account.progmasoft.com",
-  "product.progmasoft.com",
+  "news.progmasoft.com",
 ];
 
 for (const host of hosts) {
@@ -43,7 +43,7 @@ test("the page of an unknown address speaks the visitor's language", async ({
       path: "/",
     },
   ]);
-  await page.goto("http://product.progmasoft.com/nope");
+  await page.goto("http://news.progmasoft.com/nope");
   await expect(page.locator("h1")).toHaveText(
     "Es tut uns leid, die angeforderte Seite wurde nicht gefunden.",
   );

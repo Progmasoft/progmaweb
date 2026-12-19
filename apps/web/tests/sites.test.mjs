@@ -10,8 +10,6 @@ import {
   productSlugs,
   products,
 } from "../lib/products.ts";
-import { productRoute } from "../lib/sites.ts";
-import { gitMessages, gitRoute } from "../lib/git-messages.ts";
 
 function shape(value) {
   if (Array.isArray(value)) {
@@ -43,9 +41,7 @@ test("the catalog lists the projects, each with its repository", () => {
     if (product.site !== undefined) {
       expect(product.site, slug).toMatch(/^https:\/\//);
     }
-    expect(product.source, slug).toMatch(
-      /^https:\/\/github\.com\/Progmasoft\//,
-    );
+    expect(product.source, slug).toMatch(/^https:\/\/github\.com\/Canonique\//);
     expect(product.issues, slug).toBe(`${product.source}/issues`);
     expect(product.started, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(
@@ -66,41 +62,5 @@ test("the home page has a line for every product", () => {
         `${locale}: ${slug}`,
       ).toBeTruthy();
     }
-  }
-});
-
-test("the product hosts map to their internal routes", () => {
-  expect(productRoute("/")).toBe("/products");
-  expect(productRoute("/tazel")).toBe("/products/tazel");
-  expect(productRoute("/catch3/")).toBe("/products/catch3");
-  expect(productRoute("/tazel/extra")).toBe(null);
-  expect(productRoute("/../x")).toBe(null);
-});
-
-test("git.progmasoft.com has its listing and the views of each repository", () => {
-  const sha = "0123456789abcdef0123456789abcdef01234567";
-  expect(gitRoute("/")).toBe("/git");
-  expect(gitRoute("/tazel")).toBe("/git/tazel");
-  expect(gitRoute("/tazel/")).toBe("/git/tazel");
-  expect(gitRoute("/tazel/tree")).toBe("/git/tazel/tree");
-  expect(gitRoute("/tazel/log")).toBe("/git/tazel/log");
-  expect(gitRoute("/tazel/refs")).toBe("/git/tazel/refs");
-  expect(gitRoute(`/tazel/commit/${sha}`)).toBe(`/git/tazel/commit/${sha}`);
-  for (const path of [
-    "/tazel.git",
-    "/.hidden",
-    "/tazel/commit/HEAD",
-    "/tazel/commit",
-    `/tazel/commit/${sha}/extra`,
-    "/tazel/tree/src",
-    "/tazel/blame",
-    "/tazel/raw",
-    "/tazel/info/refs",
-  ]) {
-    expect(gitRoute(path), path).toBe(null);
-  }
-  const english = shape(gitMessages["en-US"]);
-  for (const locale of supportedLocales) {
-    expect(shape(gitMessages[locale]), locale).toStrictEqual(english);
   }
 });

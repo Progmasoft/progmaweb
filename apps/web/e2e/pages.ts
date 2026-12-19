@@ -12,21 +12,9 @@ export const layoutPages = [
   "account.progmasoft.com/",
   "account.progmasoft.com/login",
   "account.progmasoft.com/register",
-  "product.progmasoft.com/",
-  "product.progmasoft.com/categories",
-  "product.progmasoft.com/languages",
-  "product.progmasoft.com/releases",
-  "product.progmasoft.com/tazel",
-  "product.progmasoft.com/catch3",
   "console.progmasoft.com/",
   "news.progmasoft.com/",
   "news.progmasoft.com/tazel-0-2-0-shares-results-through-a-remote-cache",
-  "git.progmasoft.com/",
-  "git.progmasoft.com/example-with-a-rather-long-repository-name",
-  "git.progmasoft.com/example-with-a-rather-long-repository-name/tree?path=src/main.c",
-  "git.progmasoft.com/example-with-a-rather-long-repository-name/log",
-  "git.progmasoft.com/example-with-a-rather-long-repository-name/refs",
-  "git.progmasoft.com/example-with-a-rather-long-repository-name/commit/0123456789abcdef0123456789abcdef01234567",
 ] as const;
 
 /** Every host name of the pages above. */

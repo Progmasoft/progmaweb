@@ -26,7 +26,7 @@ internal sealed class AccountApiFactory(
     string environment = "Testing",
     string? accountStore = null,
     bool oauthKeys = true,
-    string? gitDirectory = null) : WebApplicationFactory<Program>
+    bool registrationOpen = true) : WebApplicationFactory<Program>
 {
     private readonly string keyDirectory = Path.Combine(Path.GetTempPath(), "progmaweb-oauth-keys-" + Guid.NewGuid().ToString("N"));
 
@@ -38,6 +38,8 @@ internal sealed class AccountApiFactory(
         // value overrides a database the environment of the test run names.
         builder.UseSetting("ConnectionStrings:Accounts", accountDatabase ?? string.Empty);
         builder.UseSetting("Accounts:Store", accountStore ?? string.Empty);
+        // Production refuses new accounts; the tests create the accounts they use unless a test closes registration.
+        builder.UseSetting("Accounts:RegistrationOpen", registrationOpen ? "true" : "false");
 
         // The program decides while it registers services whether the Google scheme exists, so these two values
         // have to be host settings: configuration sources added below are applied only when the host is built,
@@ -53,11 +55,7 @@ internal sealed class AccountApiFactory(
         builder.UseSetting("OAuth:AuthorizeHost", AuthorizeHost);
         builder.UseSetting("OAuth:ConsoleHost", ConsoleHost);
         builder.UseSetting("AllowedHosts",
-            $"localhost;127.0.0.1;progmasoft.com;account.progmasoft.com;www.progmasoft.com;{OAuthHost};{AuthorizeHost};{ConsoleHost};git.progmasoft.com");
-        // The mirrors of git.progmasoft.com: a directory of the test, or one that does not exist.
-        string git = gitDirectory ?? Path.Combine(Path.GetTempPath(), "progmaweb-no-git-" + Guid.NewGuid().ToString("N"));
-        builder.UseSetting("Git:MirrorsPath", Path.Combine(git, "mirrors"));
-        builder.UseSetting("Git:CatalogPath", Path.Combine(git, "catalog.json"));
+            $"localhost;127.0.0.1;progmasoft.com;account.progmasoft.com;www.progmasoft.com;{OAuthHost};{AuthorizeHost};{ConsoleHost}");
         if (oauthKeys && environment == "Production")
         {
             Directory.CreateDirectory(keyDirectory);

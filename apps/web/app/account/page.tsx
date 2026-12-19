@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AccountNotice } from "@/components/AccountNotice";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getLocale } from "@/lib/locale.server";
@@ -24,6 +25,9 @@ export default async function AccountHomepage() {
     <>
       <SiteHeader account locale={locale} />
       <main className="account-landing">
+        <div className="shell">
+          <AccountNotice locale={locale} />
+        </div>
         <section className="account-landing-hero">
           <div className="shell account-landing-grid">
             <div>
@@ -33,9 +37,6 @@ export default async function AccountHomepage() {
               <div className="hero-actions">
                 <Link className="button" href="/login">
                   {navigation.signIn}
-                </Link>
-                <Link className="button button-secondary" href="/register">
-                  {navigation.createAccount}
                 </Link>
               </div>
             </div>

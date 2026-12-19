@@ -5,21 +5,17 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { formatDay } from "@/components/ProductCatalog";
+import { formatDay } from "@/lib/dates";
 import { SiteHeader } from "@/components/SiteHeader";
-import {
-  FeatureCarousel,
-  type FeatureItem,
-} from "@/components/site/FeatureCarousel";
 import { Flow, type FlowColours } from "@/components/site/Flow";
 import { Reveal } from "@/components/site/Reveal";
 import { accentField, accentStyle } from "@/lib/brand-colours";
-import { getHomeMessages, productLine } from "@/lib/home-messages";
+import { getHomeMessages } from "@/lib/home-messages";
 import { getLocale } from "@/lib/locale.server";
 import { getMessages } from "@/lib/localization";
 import { articles, articleUrl, releaseNotes, articleText } from "@/lib/news";
 import { policyUrls } from "@/lib/policies";
-import { productFacts, productSlugs } from "@/lib/products";
+import { productFacts } from "@/lib/products";
 import { organizationData, websiteData } from "@/lib/structured-data";
 import "./site.css";
 
@@ -43,56 +39,16 @@ const principleFields: Field[] = [
   ["#5a2a12", "#dc7644", "#f2c39c", "#f6efe3"],
 ];
 
-/** Where each product lands as the page scrolls; the sequence repeats. */
-const placements = [
-  "left",
-  "right",
-  "centre",
-  "far-right",
-  "left-low",
-  "right-high",
-];
-
 const step = (index: number) => ({ "--i": index }) as CSSProperties;
-const fill = (text: string, values: Record<string, string>) =>
-  text.replace(
-    /\{(\w+)\}/g,
-    (_, key: string) =>
-      Object.entries(values).find(([name]) => name === key)?.[1] ?? "",
-  );
 
 /**
- * progmasoft.com: a statement of what Progmasoft is, every product in turn over
- * a moving field, the news, what it makes, how it works and how to reach it.
+ * progmasoft.com: a statement of what Progmasoft is, the news, how it works and
+ * how to reach it. Products are not shown here: they have moved to Canonique.
  */
 export default async function Homepage() {
   const locale = await getLocale();
   const home = getHomeMessages(locale);
   const news = articles.slice(0, 3);
-  const made = [
-    ...productSlugs.filter((slug) => productFacts(slug).status === "released"),
-    ...productSlugs.filter((slug) => productFacts(slug).status !== "released"),
-  ];
-  const feature: FeatureItem[] = made.map((slug) => {
-    const product = productFacts(slug);
-    const release = product.latestRelease;
-    return {
-      slug,
-      name: product.name,
-      line: productLine(locale, slug),
-      colours: accentField(product.accent),
-      more: {
-        label: home.feature.readMore,
-        href: `https://product.progmasoft.com/${slug}`,
-      },
-      action: release
-        ? {
-            label: fill(home.feature.get, { name: product.name }),
-            href: release.url,
-          }
-        : { label: home.feature.follow, href: product.source },
-    };
-  });
   const contactLinks = [
     "mailto:support@progmasoft.com",
     policyUrls.security,
@@ -109,15 +65,6 @@ export default async function Homepage() {
           <h1 className="pm-statement-text">
             <strong>{home.statement.lead}</strong> {home.statement.rest}
           </h1>
-        </section>
-
-        <section className="pm-shell pm-feature-wrap">
-          <FeatureCarousel
-            items={feature}
-            label={home.feature.label}
-            pause={home.feature.pause}
-            play={home.feature.play}
-          />
         </section>
 
         <section
@@ -163,9 +110,7 @@ export default async function Homepage() {
                     <div>
                       <dt>{home.news.product}</dt>
                       <dd>
-                        <a
-                          href={`https://product.progmasoft.com/${article.product}`}
-                        >
+                        <a href={productFacts(article.product).site}>
                           {productFacts(article.product).name} →
                         </a>
                       </dd>
@@ -186,36 +131,6 @@ export default async function Homepage() {
               );
             })}
           </ul>
-        </section>
-
-        <section
-          className="pm-shell pm-made"
-          id="products"
-          aria-labelledby="pm-made-title"
-        >
-          <h2 id="pm-made-title" className="pm-section-title" data-reveal>
-            {home.showcase.title}
-          </h2>
-          <ol className="pm-scatter">
-            {made.map((slug, index) => (
-              <li
-                key={slug}
-                className={`pm-scatter-item pm-scatter-${placements[index % placements.length]}`}
-                data-reveal
-                style={accentStyle(productFacts(slug).accent)}
-              >
-                <h3 className="pm-scatter-name pm-serif">
-                  {productFacts(slug).name}
-                </h3>
-                <p className="pm-scatter-line">{productLine(locale, slug)}</p>
-                <p className="pm-more">
-                  <a href={`https://product.progmasoft.com/${slug}`}>
-                    {home.showcase.learnMore} →
-                  </a>
-                </p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section className="pm-shell pm-learn" aria-labelledby="pm-learn-title">

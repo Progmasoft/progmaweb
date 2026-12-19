@@ -112,13 +112,6 @@ export function SignInForm({ locale, returnUrl }: SignInFormProps) {
       <button className="button auth-submit" type="submit" disabled={pending}>
         {pending ? signIn.working : signIn.submit}
       </button>
-
-      <p className="form-switch">
-        {signIn.noAccount}{" "}
-        <a href="https://account.progmasoft.com/register">
-          {signIn.createAccount}
-        </a>
-      </p>
     </form>
   );
 }

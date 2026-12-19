@@ -1,55 +1,41 @@
 // SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { catalogMessages } from "./catalog-messages.ts";
 import { productSlugs, products } from "./products.ts";
 
 /**
- * progmasoft.com/llms.txt: what Progmasoft makes, in the Markdown form of
- * llmstxt.org, for language models and the tools that read the site for
- * them. It is written from the product catalog, so a project's status, its
- * latest release and its license are the ones the catalog shows.
+ * progmasoft.com/llms.txt: what Progmasoft is today, in the Markdown form of
+ * llmstxt.org, for language models and the tools that read the site for them.
+ * Progmasoft's projects moved to the Canonique organization on GitHub on
+ * 2026-12-20, so they are named with their own sites, not described here.
  */
 export function llmsText(): string {
-  const english = catalogMessages["en-US"].products;
   const projects = productSlugs.map((slug) => {
     const product = products[slug];
-    const release = product.latestRelease
-      ? `latest release ${product.latestRelease.version} (${product.latestRelease.date})`
-      : "in development, no release";
-    const site = product.site ? `; site ${product.site}` : "";
-    return (
-      `- [${product.name}](https://product.progmasoft.com/${slug}): ${english[slug].tagline} ` +
-      `${english[slug].description} Written in ${product.language}; ${release}; ` +
-      `license ${product.license}; source ${product.source}${site}.`
-    );
+    const site = product.site ? `${product.site}, ` : "";
+    return `- ${product.name}: ${site}source ${product.source}.`;
   });
   return `# Progmasoft
 
-> Progmasoft makes open-source developer tools and data infrastructure: a build system, a C++ test framework, an
-> agentic IDE, and a columnar data format with a data engine for the JVM. Every project is developed in public on
-> GitHub under github.com/Progmasoft.
+> Progmasoft is not a company. Its projects moved to the Canonique organization on GitHub
+> (github.com/Canonique) on 2026-12-20 and are developed there; this site keeps Progmasoft's account service, its news
+> and its licenses.
 
-Progmasoft is not a company. Only the projects listed below are developed. Repositories of the Progmasoft organization
-on GitHub that are archived are no longer developed, and so are packages of Progmasoft marked deprecated on a package
-registry.
-
-## Projects
+## Projects, now at Canonique
 
 ${projects.join("\n")}
 
 ## Services
 
-- [Progmasoft Account](https://account.progmasoft.com/): one account for the services of Progmasoft.
+- [Progmasoft Account](https://account.progmasoft.com/): existing accounts keep working; new accounts are no longer
+  accepted.
 - [Progmasoft Console](https://console.progmasoft.com/): OAuth 2.1 and OpenID Connect clients for applications that
   sign people in with their Progmasoft Account.
-- [Progmasoft Git](https://git.progmasoft.com/): read-only mirrors of the public repositories; issues and pull
-  requests are on GitHub.
 
 ## Optional
 
-- [Product catalog](https://product.progmasoft.com/): every project with its category, language, status and release.
-- [Progmasoft Public Licenses](https://license.progmasoft.com/): permissive public licenses (PMP-BsSL 1.0, PMP-SBsSL 1.0) in canonical en-US and official fr-FR translations.
+- [Progmasoft Public Licenses](https://license.progmasoft.com/): the PMP licenses, in canonical en-US and official
+  fr-FR translations.
 - [Privacy Policy](https://progmasoft.com/privacy)
 - [Security Policy](https://progmasoft.com/security)
 `;

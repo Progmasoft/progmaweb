@@ -3,7 +3,7 @@
 
 import type { ReactNode } from "react";
 import "../site.css";
-import "../products/catalog.css";
+import "./catalog.css";
 import "./licenses.css";
 
 export default function LicensesLayout({
