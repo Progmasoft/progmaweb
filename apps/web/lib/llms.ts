@@ -30,7 +30,7 @@ ${projects.join("\n")}
 - [Progmasoft Account](https://account.progmasoft.com/): existing accounts keep working; new accounts are no longer
   accepted.
 - [Progmasoft Console](https://console.progmasoft.com/): OAuth 2.1 and OpenID Connect clients for applications that
-  sign people in with their Progmasoft Account.
+  sign people in with their Progmasoft Account. The Console and signing in with Progmasoft end on 2027-08-15.
 
 ## Optional
 
