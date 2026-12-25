@@ -41,7 +41,7 @@ test("nothing reaches Google before the visitor answers, nor after a refusal", a
   await expect(prompt).toBeHidden();
   expect(await answer(page)).toBe("denied");
 
-  await page.goto("http://product.progmasoft.com/");
+  await page.goto("http://news.progmasoft.com/");
   await expect(page.getByRole("dialog")).toBeHidden();
   await page.waitForTimeout(500);
   expect(google).toStrictEqual([]);

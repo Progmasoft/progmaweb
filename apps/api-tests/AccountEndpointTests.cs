@@ -49,6 +49,27 @@ public sealed class AccountEndpointTests
     }
 
     [Fact]
+    public async Task ClosedRegistrationRefusesPasswordAndGoogleAccounts()
+    {
+        await using AccountApiFactory factory = new(registrationOpen: false);
+        using HttpClient client = factory.CreateAccountClient(handleCookies: false);
+
+        HttpResponseMessage password = await RegisterAsync(client, "ClosedUser", "closed@example.com");
+        Assert.Equal(HttpStatusCode.Forbidden, password.StatusCode);
+
+        HttpResponseMessage google = await client.GetAsync(
+            "/api/v1/accounts/oauth/google/start?accountName=ClosedUser&acceptPolicies=true",
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Redirect, google.StatusCode);
+        Assert.Equal("/register?google=registration-closed", google.Headers.Location?.OriginalString);
+
+        // Signing in to an existing account through Google still leaves for the provider.
+        HttpResponseMessage signIn = await client.GetAsync(
+            "/api/v1/accounts/oauth/google/start", TestContext.Current.CancellationToken);
+        Assert.NotEqual("/register?google=registration-closed", signIn.Headers.Location?.OriginalString);
+    }
+
+    [Fact]
     public async Task GoogleStartRejectsInvalidAccountNameBeforeLeavingTheSite()
     {
         await using AccountApiFactory factory = new();

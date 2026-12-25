@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { getCredentialsMessages } from "@/lib/credentials-messages";
 import { siteOrigin, type OAuthSite } from "@/lib/hosts.server";
 import { getMessages, type Locale } from "@/lib/localization";
+import { AccountNotice } from "../AccountNotice";
 import { Brand } from "../Brand";
 import { HeaderMenu } from "../HeaderMenu";
 import { PreferenceControls } from "../PreferenceControls";
@@ -78,6 +79,9 @@ export async function CredentialsShell({
           </HeaderMenu>
         </div>
       </header>
+      <div className="shell">
+        <AccountNotice locale={locale} />
+      </div>
       {layout === "split" ? (
         <main className="account-main">
           <section className="account-intro">{heading}</section>

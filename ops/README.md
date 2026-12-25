@@ -335,69 +335,10 @@ index = "sparse+https://rustreg.progmasoft.com/index/"
 
 The certificate of `progmasoft.com` must name `rustreg.progmasoft.com`.
 
-## Git mirrors
+## Removed hosts
 
-`git.progmasoft.com` shows read-only mirrors of the public repositories under development, such as
-`https://git.progmasoft.com/tazel`. GitHub stays where development happens: issues, pull requests and CI, and the source
-links of the sites. Private and archived repositories are not mirrored.
+`product.progmasoft.com` (the product catalog) and `git.progmasoft.com` (read-only mirrors) were removed on
+2026-12-20, when Progmasoft's projects moved to the Canonique organization on GitHub. nginx answers both with 410 Gone
+(`ops/nginx/progmaweb.conf`). On the server, stop and disable `git-mirror.timer`, `git-daemon` and
+`fcgiwrap@githttp.socket`, and remove `/srv/git` after a last backup; then delete both DNS records.
 
-The pages are the Next.js site (`apps/web/app/git`, host `git.progmasoft.com`, internal tree `/git`): the listing, and
-for each repository its files (`/<name>`, `/<name>/tree?path=&ref=`), its log (`/<name>/log`), its branches and tags
-(`/<name>/refs`) and its commits (`/<name>/commit/<sha>`). They read the API on loopback
-(`/api/v1/git/repositories/...`, `apps/api/Git`), which runs `git` on the mirrors: every argument is a resolved commit,
-a checked name or a checked path, options end before anything a request gave, and Git runs without the system and
-global configuration for at most 15 seconds. Nginx sends `/<name>/raw` and `/<name>/archive` to the API, which answers
-raw files as plain text or a download and archives as `.tar.gz`, and the clone paths to git-http-backend. The API
-answers the Git endpoints only on this host and on loopback, and nothing else on this host.
-
-The files are in `ops/git`:
-
-| File | Installed as |
-| --- | --- |
-| `catalog.json` | `/etc/git-mirror/catalog.json`: the sections, the repositories and their descriptions, which the API reads |
-| `repositories` | `/etc/git-mirror/repositories`: what is mirrored, one name per line |
-| `git-mirror.sh` | `/usr/local/libexec/git-mirror`, labelled `bin_t` |
-| `systemd/git-mirror.service`, `.timer` | `/etc/systemd/system/`: every ten minutes, as `gitmirror` |
-| `systemd/fcgiwrap@githttp.*.d/` | `/etc/systemd/system/`: git-http-backend as `githttp`, socket for `nginx` only |
-| `selinux/progmasoft_githttp.te` | the module `progmasoft_githttp` |
-| `nginx/git.conf` | `/etc/nginx/conf.d/git.conf` |
-
-Packages: `git-core`, and `fcgiwrap` from EPEL; `checkpolicy` builds the module. `githttp` is a system user without a
-shell, whose home does not exist (`useradd --system --shell /sbin/nologin --home-dir /nonexistent --no-create-home
-githttp`): with a home under `/home`, which `ProtectHome` hides, git-http-backend warns every clone that it cannot read
-`~/.config/git/attributes`. The fcgiwrap sockets share `/run/fcgiwrap`, which systemd removes when one of them stops:
-after stopping another instance, restart `fcgiwrap@githttp.socket`. The API reads the mirrors as
-`progmaweb`; `ProtectSystem=strict` leaves `/srv` readable.
-
-- **Mirrors.** `git-mirror` fetches only branches and tags from `https://github.com/Progmasoft/<name>.git` (never the
-  pull-request refs), prunes what GitHub removed, follows its default branch, and repacks into one pack with a bitmap
-  when something changed, so a clone starts sending at once. It needs no credentials. A new repository needs a line in
-  `repositories` and an entry in `catalog.json` (a test checks that both name the same repositories). git-http-backend
-  serves only the mirrors `git-mirror` marks with `git-daemon-export-ok`; a mirror taken off `repositories` loses the
-  mark and is deleted on the next run, so a repository that becomes private or archived stops being cloned within ten
-  minutes, and the API shows only repositories whose mirror exists.
-- **Read only.** Nginx answers 403 to `git-receive-pack` and to the dumb protocol; git-http-backend gets no user; the
-  mirrors belong to `gitmirror` and are read as `githttp` and `progmaweb`, each trusting them through `safe.directory`
-  for its own runs only.
-- **SELinux.** `/srv/git/mirrors` is `git_sys_content_t`. `/usr/bin/fcgiwrap` is `httpd_exec_t`, so fcgiwrap runs in
-  `httpd_t` and Nginx may connect to it, and `git-http-backend` is `git_script_exec_t`, so it moves into
-  `git_script_t`. systemd's sandboxing sets NoNewPrivileges; the module `progmasoft_githttp` allows exactly that one
-  move under it.
-
-  ```sh
-  semanage fcontext -a -t git_sys_content_t '/srv/git/mirrors(/.*)?'
-  semanage fcontext -a -t bin_t /usr/local/libexec/git-mirror
-  # /usr/sbin is an equivalence of /usr/bin, so semanage takes the /usr/bin spelling; restorecon on
-  # /usr/sbin/fcgiwrap then gives it httpd_exec_t (check with ls -Z).
-  semanage fcontext -a -t httpd_exec_t /usr/bin/fcgiwrap
-  semanage fcontext -a -t git_script_exec_t /usr/libexec/git-core/git-http-backend
-  restorecon -RF /srv/git /usr/local/libexec/git-mirror /usr/sbin/fcgiwrap /usr/libexec/git-core/git-http-backend
-  ```
-- **No Cloudflare proxy.** `git.progmasoft.com` is a DNS-only A record: through the proxy, a clone of a large repository
-  (catch3, about 25 MB) never reached the client, while the origin served it in under a minute. The address of the server
-  is public through `mail.progmasoft.com` anyway; Nginx limits requests and connections per address itself, and the
-  API limits its Git endpoints to 600 requests a minute per address. The record is in
-  `cloudflarectl/config.progmasoft.json`.
-- **Look.** The pages are those of progmasoft.com: the same header, footer, languages and theme, and their content
-  security policy. A README is not rendered; files are shown as text.
-- **Certificate.** The certificate of `progmasoft.com` names `git.progmasoft.com` (webroot, `--expand`).

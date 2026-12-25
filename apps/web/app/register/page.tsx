@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AccountShell } from "@/components/AccountShell";
-import { AuthForm } from "@/components/AuthForm";
+import { accountNotice } from "@/components/AccountNotice";
 import { getLocale } from "@/lib/locale.server";
 import { getMessages } from "@/lib/localization";
 
@@ -15,36 +16,26 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-interface RegisterPageProps {
-  searchParams: Promise<{ google?: string }>;
-}
-
-export default async function RegisterPage({
-  searchParams,
-}: RegisterPageProps) {
-  const { google } = await searchParams;
+/**
+ * Progmasoft stopped accepting new accounts on 2026-12-20: the page keeps its
+ * address, for old links and for Google sign-ins of unknown accounts, and says
+ * so instead of offering a form. The notice above it says the same.
+ */
+export default async function RegisterPage() {
   const locale = await getLocale();
-  const { account, auth } = getMessages(locale);
-  const googleMessages: Record<string, string> = {
-    "account-name-required": auth.googleAccountNameRequired,
-    "account-name-unavailable": auth.googleAccountNameUnavailable,
-    "invalid-account-name": auth.googleInvalidAccountName,
-    "policies-required": auth.googlePoliciesRequired,
-  };
-  const initialMessage = google ? googleMessages[google] : undefined;
-
+  const { account, navigation } = getMessages(locale);
   return (
     <AccountShell
       eyebrow={account.registerEyebrow}
-      title={account.registerTitle}
-      description={account.registerDescription}
+      title={accountNotice[locale].title}
+      description={accountNotice[locale].text}
       locale={locale}
     >
-      <AuthForm
-        initialMessage={initialMessage}
-        locale={locale}
-        mode="register"
-      />
+      <div className="auth-form">
+        <Link className="button auth-submit" href="/login">
+          {navigation.signIn}
+        </Link>
+      </div>
     </AccountShell>
   );
 }

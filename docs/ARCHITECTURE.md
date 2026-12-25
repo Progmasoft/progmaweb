@@ -27,9 +27,7 @@ ASP.NET Core API (apps/api)
 ```
 
 On `credentials.progmasoft.com` Nginx sends `/connect/`, `/.well-known/` and `/api/` to the API; on
-`authorize.progmasoft.com` `/connect/` and `/api/`; on `console.progmasoft.com` `/api/`; on `git.progmasoft.com`
-`/<repo>/raw` and `/<repo>/archive`, and the clone paths to git-http-backend. The pages of the git host read the Git
-endpoints of the API on loopback, the only other place they answer. Every other path of those
+`authorize.progmasoft.com` `/connect/` and `/api/`; on `console.progmasoft.com` `/api/`. Every other path of those
 hosts, and every path of the other hosts, goes to Next.js, which forwards `/api/*` itself.
 
 ## Hosts
@@ -44,9 +42,7 @@ One build serves every host. The host of a request, not a separate deployment, d
 | `credentials.progmasoft.com` | the OAuth issuer: its page, and through the API the discovery documents, key set and token endpoints | `/issuer` |
 | `authorize.progmasoft.com` | the authorization endpoint, sign-in (`/signin`), consent (`/consent`) and the allowed applications (`/account/applications`) | `/authorize` |
 | `console.progmasoft.com` | the Progmasoft Console: OAuth 2.1 tokens of the account's applications (`/credentials`, `/credentials/new`, `/credentials/<clientId>`) | `/console` |
-| `product.progmasoft.com` | the product catalog: `/`, `/<product>`, `/categories`, `/languages`, `/releases` | `/products` |
 | `license.progmasoft.com` | the Progmasoft Source License 1.0 and its pages | `/license` |
-| `git.progmasoft.com` | the read-only mirrors: the listing, and the files, log, branches, tags and commits of each | `/git` |
 
 Nginx alone answers three more names from the same file: `viget.progmasoft.com` with 410 Gone (ViGet was closed),
 `catch3.progmasoft.com` with a permanent redirect to `catch3.uk`, and `maven.progmasoft.com` with the static Maven
@@ -92,7 +88,6 @@ The host is read from `X-Forwarded-Host` first and `Host` second, without the po
 | `/`, `/credentials`, `/credentials/new[/<kind>]`, `/credentials/<clientId>` (console host) | the Progmasoft Console | no |
 | `/`, `/<product>`, `/categories`, `/languages`, `/releases` (product host) | the product catalog | yes |
 | `/`, `/pm-spl/1.0/<page>` (license host) | the Progmasoft Source License | yes |
-| `/`, `/<repo>` (git host) | the mirrors and each repository | yes |
 | `/<repo>/tree`, `/<repo>/log`, `/<repo>/refs`, `/<repo>/commit/<sha>` (git host) | files, log, branches and tags, a commit | no |
 
 `robots.txt` and `sitemap.xml` are generated per host: the product and license hosts list their own pages, every

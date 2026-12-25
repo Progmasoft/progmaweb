@@ -1,14 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Progmasoft <support@progmasoft.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { catalogMessages, type CatalogMessages } from "./catalog-messages.ts";
-import type { Locale } from "./localization";
-
 export { catalogMessages, type CatalogMessages } from "./catalog-messages.ts";
 
 /**
- * The projects of product.progmasoft.com, in the order the catalog lists
- * them. Each has a page there; the catalog introduces it and leads on.
+ * Progmasoft's former projects, now at Canonique, in the order the news lists
+ * them. Each has its own site.
  */
 export const productSlugs = ["tazel", "catch3"] as const;
 export type ProductSlug = (typeof productSlugs)[number];
@@ -51,18 +48,12 @@ export interface ProductFacts {
   /** The newest release, when there is one. */
   latestRelease?: ProductRelease;
   accent: "violet" | "blue" | "green" | "orange" | "teal" | "slate";
-  /**
-   * The clip of its page's hero, when it has one: the name of the files under
-   * public/media/, `<hero>.webm` (AV1), `<hero>.mp4` (H.264) and
-   * `<hero>-poster.webp` (its last frame).
-   */
-  hero?: string;
 }
 
 function github(name: string) {
   return {
-    source: `https://github.com/Progmasoft/${name}`,
-    issues: `https://github.com/Progmasoft/${name}/issues`,
+    source: `https://github.com/Canonique/${name}`,
+    issues: `https://github.com/Canonique/${name}/issues`,
   };
 }
 
@@ -79,10 +70,9 @@ export const products: Record<ProductSlug, ProductFacts> = {
     latestRelease: {
       version: "0.7.0",
       date: "2026-12-07",
-      url: "https://github.com/Progmasoft/tazel/releases/tag/tazel-0.7.0",
+      url: "https://github.com/Canonique/tazel/releases/tag/tazel-0.7.0",
     },
     accent: "orange",
-    hero: "tazel-hero",
   },
   catch3: {
     name: "Catch3",
@@ -98,15 +88,11 @@ export const products: Record<ProductSlug, ProductFacts> = {
     latestRelease: {
       version: "0.5.0",
       date: "2026-11-30",
-      url: "https://github.com/Progmasoft/catch3/releases/tag/catch3-0.5.0",
+      url: "https://github.com/Canonique/catch3/releases/tag/catch3-0.5.0",
     },
     accent: "green",
   },
 };
-
-export function getCatalogMessages(locale: Locale): CatalogMessages {
-  return catalogMessages[locale];
-}
 
 /** What the catalog's search form asks for; an empty field asks for anything. */
 export interface ProductFilter {
@@ -114,67 +100,6 @@ export interface ProductFilter {
   category?: ProductCategory;
   language?: ProductLanguage;
   status?: ProductStatus;
-}
-
-function one(value: string | string[] | undefined): string {
-  return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
-}
-
-function member<T extends string>(
-  values: readonly T[],
-  value: string,
-): T | undefined {
-  return values.includes(value as T) ? (value as T) : undefined;
-}
-
-/**
- * The filter of the catalog's query string: `q`, `category`, `language` and
- * `status`. A value the catalog does not know is the same as no value.
- */
-export function parseProductFilter(
-  search: Record<string, string | string[] | undefined>,
-): ProductFilter {
-  return {
-    query: one(search.q).slice(0, 100),
-    category: member(productCategories, one(search.category)),
-    language: member(productLanguages, one(search.language)),
-    status: member(productStatuses, one(search.status)),
-  };
-}
-
-/**
- * The projects that match `filter`, in catalog order. The query matches the
- * name, the category, the tagline and the description in `locale`, without
- * regard to case.
- */
-export function filterProducts(
-  locale: Locale,
-  filter: ProductFilter,
-): ProductSlug[] {
-  const messages = getCatalogMessages(locale);
-  const query = filter.query.toLocaleLowerCase(locale);
-  return productSlugs.filter((slug) => {
-    const product = products[slug];
-    if (filter.category && product.category !== filter.category) {
-      return false;
-    }
-    if (filter.language && product.language !== filter.language) {
-      return false;
-    }
-    if (filter.status && product.status !== filter.status) {
-      return false;
-    }
-    if (query === "") {
-      return true;
-    }
-    const text = messages.products[slug];
-    return [
-      product.name,
-      messages.categories[product.category],
-      text.tagline,
-      text.description,
-    ].some((field) => field.toLocaleLowerCase(locale).includes(query));
-  });
 }
 
 /** The releases of every project, newest first. */

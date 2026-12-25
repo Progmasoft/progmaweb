@@ -15,7 +15,7 @@ test("the theme comes from its cookie and nothing else", () => {
 });
 
 test("the theme cookie is shared by the Progmasoft hosts and secure over HTTPS", () => {
-  expect(themeCookie("dark", "product.progmasoft.com", true)).toBe(
+  expect(themeCookie("dark", "news.progmasoft.com", true)).toBe(
     "progmasoft_theme=dark; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.progmasoft.com; Secure",
   );
   expect(themeCookie("light", "progmasoft.com", false)).toBe(

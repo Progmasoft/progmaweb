@@ -3,6 +3,7 @@
 
 import type { ReactNode } from "react";
 import { getMessages, type Locale } from "@/lib/localization";
+import { AccountNotice } from "./AccountNotice";
 import { SiteHeader } from "./SiteHeader";
 
 interface AccountShellProps {
@@ -24,6 +25,9 @@ export function AccountShell({
   return (
     <div className="account-page">
       <SiteHeader account locale={locale} />
+      <div className="shell">
+        <AccountNotice locale={locale} />
+      </div>
       <main className="account-main">
         <section className="account-intro">
           <p className="eyebrow">{eyebrow}</p>

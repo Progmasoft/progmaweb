@@ -3,7 +3,7 @@
 
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { formatDay } from "@/components/ProductCatalog";
+import { formatDay } from "@/lib/dates";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Flow } from "@/components/site/Flow";
 import { Reveal } from "@/components/site/Reveal";

@@ -14,7 +14,7 @@ import { consentMessages } from "../lib/consent-messages.ts";
 import { supportedLocales } from "../lib/localization.ts";
 
 test("analytics may run only on the public content hosts", () => {
-  for (const host of ["progmasoft.com", "product.progmasoft.com", "news.progmasoft.com", "blog.progmasoft.com"]) {
+  for (const host of ["progmasoft.com", "news.progmasoft.com", "blog.progmasoft.com"]) {
     expect(analyticsAllowed(host), host).toBe(true);
   }
   for (const host of [
@@ -22,7 +22,6 @@ test("analytics may run only on the public content hosts", () => {
     "credentials.progmasoft.com",
     "authorize.progmasoft.com",
     "console.progmasoft.com",
-    "git.progmasoft.com",
     "www.progmasoft.com",
     "progmasoft.com.example.com",
     "localhost",

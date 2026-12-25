@@ -1,7 +1,0 @@
-# The repositories git-mirror.service mirrors from https://github.com/Progmasoft, one per line.
-# Each must also be in catalog.json, which the pages read. Installed as /etc/git-mirror/repositories.
-tazel
-tazelish
-catch3
-progmasoft-cpp
-progmaweb

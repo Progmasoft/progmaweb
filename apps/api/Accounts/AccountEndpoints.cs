@@ -44,6 +44,15 @@ internal static class AccountEndpoints
         return endpoints;
     }
 
+    /// <summary>
+    /// Whether new accounts are accepted. Progmasoft stopped accepting them on 2026-12-20, so the default is closed;
+    /// the tests open it to create the accounts they sign in with.
+    /// </summary>
+    /// <param name="configuration">Application configuration.</param>
+    /// <returns><see langword="true"/> when <c>Accounts:RegistrationOpen</c> is <c>true</c>.</returns>
+    private static bool RegistrationOpen(IConfiguration configuration) =>
+        configuration.GetValue("Accounts:RegistrationOpen", false);
+
     /// <summary>Begins sign-in with Google.</summary>
     /// <param name="accountName">
     /// Account name to create when the Google identity is new; omitted when signing in to an existing account.
@@ -58,6 +67,12 @@ internal static class AccountEndpoints
     /// </returns>
     private static IResult StartGoogleAsync(string? accountName, bool? acceptPolicies, IConfiguration configuration)
     {
+        // A new account through Google is a registration too; signing in to an existing account still works.
+        if (accountName is not null && !RegistrationOpen(configuration))
+        {
+            return Results.Redirect("/register?google=registration-closed");
+        }
+
         if (string.IsNullOrWhiteSpace(configuration["Authentication:Google:ClientId"]) ||
             string.IsNullOrWhiteSpace(configuration["Authentication:Google:ClientSecret"]))
         {
@@ -144,14 +159,26 @@ internal static class AccountEndpoints
     /// <param name="sessions">Session service.</param>
     /// <param name="context">The current request; receives the session cookie.</param>
     /// <param name="cancellationToken">Cancels the operation.</param>
-    /// <returns>201 with the account, or a validation problem that names each refused field.</returns>
+    /// <param name="configuration">Application configuration; <c>Accounts:RegistrationOpen</c> allows new accounts.</param>
+    /// <returns>
+    /// 201 with the account, 403 when registration is closed, or a validation problem that names each refused field.
+    /// </returns>
     private static async Task<IResult> RegisterAsync(
         RegisterAccountRequest request,
         AccountService accounts,
         SessionService sessions,
         HttpContext context,
+        IConfiguration configuration,
         CancellationToken cancellationToken)
     {
+        if (!RegistrationOpen(configuration))
+        {
+            return Results.Problem(
+                title: "Registration is closed",
+                detail: "Progmasoft no longer accepts new accounts. Existing accounts keep working.",
+                statusCode: StatusCodes.Status403Forbidden);
+        }
+
         (AuthenticatedAccount? authentication, Dictionary<string, string[]> errors) =
             await accounts.RegisterAsync(request, sessions, cancellationToken);
 

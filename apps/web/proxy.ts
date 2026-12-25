@@ -12,8 +12,6 @@ import {
   requestHost,
 } from "@/lib/localization";
 import { authorizeRoute, consoleRoute, issuerRoute } from "@/lib/credentials";
-import { productRoute } from "@/lib/sites";
-import { gitRoute } from "@/lib/git-messages";
 import { licenseRoute } from "@/lib/licenses";
 import { newsRoute } from "@/lib/news";
 import {
@@ -56,21 +54,9 @@ const ownSites: OwnSite[] = [
     api: true,
   },
   {
-    hosts: hostsOf("product"),
-    root: "/products",
-    route: productRoute,
-    api: false,
-  },
-  {
     hosts: hostsOf("news"),
     root: "/news",
     route: newsRoute,
-    api: false,
-  },
-  {
-    hosts: hostsOf("git"),
-    root: "/git",
-    route: gitRoute,
     api: false,
   },
   {

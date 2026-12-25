@@ -5,11 +5,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { formatDay } from "@/components/ProductCatalog";
+import { formatDay } from "@/lib/dates";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Flow } from "@/components/site/Flow";
 import { accentColour, accentField } from "@/lib/brand-colours";
 import { getLocale } from "@/lib/locale.server";
+import { getMessages } from "@/lib/localization";
 import {
   articleUrl,
   findArticle,
@@ -28,7 +29,9 @@ export async function generateMetadata({
 }: ArticlePageProps): Promise<Metadata> {
   const article = findArticle((await params).slug);
   if (!article) {
-    return {};
+    // The page answers 404: its title is that of every unknown address.
+    const { notFound: missing } = getMessages(await getLocale());
+    return { title: missing.pageTitle, robots: { index: false } };
   }
   const text = articleText(article, await getLocale());
   return {
@@ -76,7 +79,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             about: {
               "@type": "SoftwareApplication",
               name: product.name,
-              url: `https://product.progmasoft.com/${article.product}`,
+              url: product.site,
             },
           },
         ]}
@@ -91,9 +94,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 style={{ background: accentColour(product.accent) }}
                 aria-hidden="true"
               />
-              <a href={`https://product.progmasoft.com/${article.product}`}>
-                {product.name}
-              </a>
+              <a href={product.site}>{product.name}</a>
               <time dateTime={article.date}>
                 {formatDay(locale, article.date)}
               </time>
@@ -121,10 +122,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   {news.notes} ↗
                 </a>
               ) : null}
-              <a
-                className="pm-pill pm-pill-outline"
-                href={`https://product.progmasoft.com/${article.product}`}
-              >
+              <a className="pm-pill pm-pill-outline" href={product.site}>
                 {news.product.replace("{name}", product.name)}
               </a>
             </p>
