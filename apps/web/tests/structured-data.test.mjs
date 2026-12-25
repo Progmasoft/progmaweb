@@ -49,7 +49,7 @@ test("JSON-LD text cannot close its script element", () => {
 test("llms.txt names every project at its new home and no former project", () => {
   const text = llmsText();
   expect(text).toMatch(/^# Progmasoft\n\n> /);
-  expect(text.includes("product.progmasoft.com")).toBeFalsy();
+  expect(text).not.toMatch(/product\.progmasoft\.com/);
   for (const slug of productSlugs) {
     expect(text.includes(products[slug].source), slug).toBeTruthy();
     expect(

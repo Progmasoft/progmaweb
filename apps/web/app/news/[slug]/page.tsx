@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Flow } from "@/components/site/Flow";
 import { accentColour, accentField } from "@/lib/brand-colours";
 import { getLocale } from "@/lib/locale.server";
+import { getMessages } from "@/lib/localization";
 import {
   articleUrl,
   findArticle,
@@ -28,7 +29,9 @@ export async function generateMetadata({
 }: ArticlePageProps): Promise<Metadata> {
   const article = findArticle((await params).slug);
   if (!article) {
-    return {};
+    // The page answers 404: its title is that of every unknown address.
+    const { notFound: missing } = getMessages(await getLocale());
+    return { title: missing.pageTitle, robots: { index: false } };
   }
   const text = articleText(article, await getLocale());
   return {
