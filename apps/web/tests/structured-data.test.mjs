@@ -49,7 +49,11 @@ test("JSON-LD text cannot close its script element", () => {
 test("llms.txt names every project at its new home and no former project", () => {
   const text = llmsText();
   expect(text).toMatch(/^# Progmasoft\n\n> /);
-  expect(text).not.toMatch(/product\.progmasoft\.com/);
+  const hosts = (text.match(/https?:\/\/[^\s)>]+/g) ?? []).map(
+    (address) => new URL(address).hostname,
+  );
+  expect(hosts).toContain("github.com");
+  expect(hosts).not.toContain("product.progmasoft.com");
   for (const slug of productSlugs) {
     expect(text.includes(products[slug].source), slug).toBeTruthy();
     expect(
