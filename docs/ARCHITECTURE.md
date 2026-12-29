@@ -44,9 +44,8 @@ One build serves every host. The host of a request, not a separate deployment, d
 | `console.progmasoft.com` | the Progmasoft Console: OAuth 2.1 tokens of the account's applications (`/credentials`, `/credentials/new`, `/credentials/<clientId>`) | `/console` |
 | `license.progmasoft.com` | the Progmasoft Source License 1.0 and its pages | `/license` |
 
-Nginx alone answers three more names from the same file: `viget.progmasoft.com` with 410 Gone (ViGet was closed),
-`catch3.progmasoft.com` with a permanent redirect to `catch3.uk`, and `maven.progmasoft.com` with the static Maven
-repository of `/srv/maven`.
+Nginx alone answers two more names from the same file: `viget.progmasoft.com` with 410 Gone (ViGet was closed),
+and `catch3.progmasoft.com` with a permanent redirect to `catch3.uk`.
 
 `*.localhost` names (`account.localhost`, `authorize.localhost`, `product.localhost`, ...) behave like the production
 hosts during development.

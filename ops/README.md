@@ -252,29 +252,6 @@ semanage fcontext -d -t httpd_sys_content_t '/srv/viget/files(/.*)?'
 
 `ViGet__*` values go out of `/etc/progmaweb/account.env`.
 
-## Maven repository
-
-`maven.progmasoft.com/tazel` is a static Maven repository: it holds `com.progmasoft.tazel:tazel-api`, which plugins of
-Tazel compile against. It lives in `/srv/maven/tazel`, labelled so that Nginx may read it:
-
-```sh
-install -d -m 0755 /srv/maven /srv/maven/tazel
-semanage fcontext -a -t httpd_sys_content_t '/srv/maven(/.*)?'
-restorecon -R /srv/maven
-```
-
-A release of Tazel publishes the API into a local copy of the repository and copies it back, so that
-`maven-metadata.xml` keeps the versions published before:
-
-```sh
-scp -r root@91.151.88.130:/srv/maven/tazel/. build/maven/        # in the Tazel checkout
-./gradlew :tazel-api:publishAllPublicationsToStagingRepository
-scp -r build/maven/. root@91.151.88.130:/srv/maven/tazel/
-ssh root@91.151.88.130 'chown -R root:root /srv/maven && restorecon -R /srv/maven'
-```
-
-Published versions are never changed. The certificate of `progmasoft.com` must name `maven.progmasoft.com`.
-
 ## JSON Schemas
 
 `schemastore.progmasoft.com/json/` serves the JSON Schemas of Progmasoft's file formats, such as

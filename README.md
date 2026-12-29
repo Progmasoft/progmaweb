@@ -18,8 +18,7 @@ the ASP.NET Core API.
 - `license.progmasoft.com` serves the Progmasoft licenses.
 
 The same Nginx file also answers `viget.progmasoft.com`, `product.progmasoft.com` and `git.progmasoft.com` (removed
-2026-12-20) with 410 Gone, sends `catch3.progmasoft.com` to `catch3.uk`,
-and serves the Maven repository on `maven.progmasoft.com`; [Operations](ops/README.md) describes those and the other
+2026-12-20) with 410 Gone and sends `catch3.progmasoft.com` to `catch3.uk`; [Operations](ops/README.md) describes those and the other
 sites of the server.
 
 Account names preserve their original display case but reserve names case-insensitively, preventing visually confusing
