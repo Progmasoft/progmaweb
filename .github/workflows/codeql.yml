@@ -35,7 +35,7 @@ jobs:
         if: matrix.language == 'csharp'
         with:
           dotnet-version: 10.0.x
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build_mode }}
@@ -46,7 +46,7 @@ jobs:
         run: |
           dotnet restore Progmaweb.slnx --locked-mode
           dotnet build Progmaweb.slnx --configuration Release --no-restore
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: /language:${{ matrix.language }}
 
